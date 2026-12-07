@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" width="100%" height="300" role="img" aria-label="PDF and Zip Maker Toolkit Bot animated banner">
+<title>PDF &amp; Zip Maker Toolkit Bot</title>
+<desc>Animated banner: shifting cyan-violet-pink gradient background, floating PDF / ZIP / gear icons, pulsing glow, bot name.</desc>
+<defs>
+  <linearGradient id="bannerGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+    <stop offset="0%" stop-color="#0ea5e9">
+      <animate attributeName="stop-color" values="#0ea5e9;#8b5cf6;#ec4899;#0ea5e9" dur="10s" repeatCount="indefinite"/>
+    </stop>
+    <stop offset="50%" stop-color="#8b5cf6">
+      <animate attributeName="stop-color" values="#8b5cf6;#ec4899;#0ea5e9;#8b5cf6" dur="10s" repeatCount="indefinite"/>
+    </stop>
+    <stop offset="100%" stop-color="#ec4899">
+      <animate attributeName="stop-color" values="#ec4899;#0ea5e9;#8b5cf6;#ec4899" dur="10s" repeatCount="indefinite"/>
+    </stop>
+  </linearGradient>
+  <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+    <stop offset="0%" stop-color="#ffffff" stop-opacity="0.55"/>
+    <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+  </radialGradient>
+  <style>
+    @keyframes floatY { 0%,100% { transform: translateY(0px); } 50% { transform: translateY(-14px); } }
+    @keyframes floatY2 { 0%,100% { transform: translateY(0px); } 50% { transform: translateY(12px); } }
+    @keyframes pulseGlow { 0%,100% { opacity: 0.25; r: 70px; } 50% { opacity: 0.55; r: 95px; } }
+    @keyframes rotateGear { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    @keyframes fadeInTitle { 0% { opacity: 0; } 100% { opacity: 1; } }
+    .float-a { animation: floatY 4.2s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+    .float-b { animation: floatY2 5.1s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+    .float-c { animation: floatY 4.7s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+    .gear { animation: rotateGear 14s linear infinite; transform-box: fill-box; transform-origin: center; }
+    .glowpulse { animation: pulseGlow 3.6s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+    .title { animation: fadeInTitle 1.6s ease-out 1; }
+    @media (prefers-reduced-motion: reduce) {
+      .float-a, .float-b, .float-c, .gear, .glowpulse, .title { animation: none !important; }
+    }
+  </style>
+</defs>
+
+<rect x="0" y="0" width="1200" height="300" rx="22" fill="url(#bannerGrad)"/>
+<rect x="0" y="0" width="1200" height="300" rx="22" fill="#020617" opacity="0.28"/>
+
+<circle class="glowpulse" cx="600" cy="130" r="80" fill="url(#glow)"/>
+
+<!-- floating PDF document icon -->
+<g class="float-a" transform="translate(120,70)">
+  <rect x="0" y="0" width="72" height="92" rx="8" fill="#ffffff" opacity="0.92"/>
+  <path d="M46 0 L72 26 L46 26 Z" fill="#dbeafe"/>
+  <rect x="14" y="40" width="44" height="7" rx="3" fill="#ef4444"/>
+  <rect x="14" y="56" width="44" height="7" rx="3" fill="#94a3b8"/>
+  <rect x="14" y="72" width="30" height="7" rx="3" fill="#94a3b8"/>
+</g>
+
+<!-- floating ZIP/archive icon -->
+<g class="float-b" transform="translate(995,150)">
+  <rect x="0" y="0" width="86" height="66" rx="10" fill="#ffffff" opacity="0.92"/>
+  <rect x="0" y="0" width="86" height="18" rx="10" fill="#22d3ee"/>
+  <rect x="36" y="22" width="14" height="10" fill="#0ea5e9"/>
+  <rect x="36" y="38" width="14" height="10" fill="#0ea5e9"/>
+</g>
+
+<!-- floating gear icon -->
+<g class="float-c gear" transform="translate(980,40)">
+  <path transform="translate(-24,-24)" d="M24 10a14 14 0 0 1 0 28 14 14 0 0 1 0-28zm0 8a6 6 0 1 0 0 12 6 6 0 0 0 0-12z" fill="#ffffff" opacity="0.85"/>
+</g>
+
+<g class="float-a" transform="translate(70,190)">
+  <circle cx="0" cy="0" r="16" fill="#fbbf24" opacity="0.85"/>
+</g>
+
+<text x="600" y="150" text-anchor="middle" class="title"
+      font-family="Verdana, Geneva, DejaVu Sans, sans-serif" font-size="46" font-weight="700" fill="#ffffff">
+  PDF &amp; Zip Maker Toolkit Bot
+</text>
+<text x="600" y="192" text-anchor="middle" class="title"
+      font-family="Verdana, Geneva, DejaVu Sans, sans-serif" font-size="19" fill="#e0f2fe">
+  Archive. Extract. Convert. OCR. Secure. All in one Telegram bot.
+</text>
+</svg>

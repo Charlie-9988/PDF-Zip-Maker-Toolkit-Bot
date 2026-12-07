@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" width="100%" height="520" role="img" aria-label="Animated workflow diagrams: general tool flow and unzip flow">
+<title>How It Works</title>
+<desc>Two animated flows: the general send-file-choose-tool-get-result flow, and the /unzip send-archive-password-format-extract-receive flow.</desc>
+<defs><style>
+@keyframes flowA0 { 0% { cx: 220; opacity:0; } 10% {opacity:1;} 90% {opacity:1;} 100% { cx: 320; opacity:0; } }
+.flow-a0 { animation: flowA0 1.8s ease-in-out infinite; animation-delay: 0.0s; }
+@keyframes flowA1 { 0% { cx: 420; opacity:0; } 10% {opacity:1;} 90% {opacity:1;} 100% { cx: 520; opacity:0; } }
+.flow-a1 { animation: flowA1 1.8s ease-in-out infinite; animation-delay: 0.45s; }
+@keyframes flowA2 { 0% { cx: 620; opacity:0; } 10% {opacity:1;} 90% {opacity:1;} 100% { cx: 720; opacity:0; } }
+.flow-a2 { animation: flowA2 1.8s ease-in-out infinite; animation-delay: 0.9s; }
+@keyframes flowA3 { 0% { cx: 820; opacity:0; } 10% {opacity:1;} 90% {opacity:1;} 100% { cx: 920; opacity:0; } }
+.flow-a3 { animation: flowA3 1.8s ease-in-out infinite; animation-delay: 1.35s; }
+@keyframes flowB0 { 0% { cx: 220; opacity:0; } 10% {opacity:1;} 90% {opacity:1;} 100% { cx: 320; opacity:0; } }
+.flow-b0 { animation: flowB0 1.8s ease-in-out infinite; animation-delay: 0.0s; }
+@keyframes flowB1 { 0% { cx: 420; opacity:0; } 10% {opacity:1;} 90% {opacity:1;} 100% { cx: 520; opacity:0; } }
+.flow-b1 { animation: flowB1 1.8s ease-in-out infinite; animation-delay: 0.45s; }
+@keyframes flowB2 { 0% { cx: 620; opacity:0; } 10% {opacity:1;} 90% {opacity:1;} 100% { cx: 720; opacity:0; } }
+.flow-b2 { animation: flowB2 1.8s ease-in-out infinite; animation-delay: 0.9s; }
+@keyframes flowB3 { 0% { cx: 820; opacity:0; } 10% {opacity:1;} 90% {opacity:1;} 100% { cx: 920; opacity:0; } }
+.flow-b3 { animation: flowB3 1.8s ease-in-out infinite; animation-delay: 1.35s; }
+@media (prefers-reduced-motion: reduce) { [class^="flow-"] { animation: none !important; opacity: 0 !important; } }
+</style></defs>
+<rect x="0" y="0" width="1200" height="520" fill="none"/>
+<text x="40" y="60" font-family="Verdana, Geneva, DejaVu Sans, sans-serif" font-size="18" font-weight="700" fill="#38bdf8">General Tool Flow</text>
+<text x="40" y="300" font-family="Verdana, Geneva, DejaVu Sans, sans-serif" font-size="18" font-weight="700" fill="#f472b6">/unzip Advanced Extraction Flow</text>
+<g><rect x="40" y="90" width="240" height="90" rx="12" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/><text x="160.0" y="131.0" text-anchor="middle" font-family="Verdana, Geneva, DejaVu Sans, sans-serif" font-size="13" font-weight="700" fill="#e2e8f0">1. Send File</text><text x="160.0" y="151.0" text-anchor="middle" font-family="Verdana, Geneva, DejaVu Sans, sans-serif" font-size="10.5" fill="#94a3b8">any document, photo, archive</text></g>
+<g><rect x="320" y="90" width="240" height="90" rx="12" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/><text x="440.0" y="131.0" text-anchor="middle" font-family="Verdana, Geneva, DejaVu Sans, sans-serif" font-size="13" font-weight="700" fill="#e2e8f0">2. Bot Detects Type</text><text x="440.0" y="151.0" text-anchor="middle" font-family="Verdana, Geneva, DejaVu Sans, sans-serif" font-size="10.5" fill="#94a3b8">PDF keyboard / archive queue</text></g>
+<g><rect x="600" y="90" width="240" height="90" rx="12" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/><text x="720.0" y="131.0" text-anchor="middle" font-family="Verdana, Geneva, DejaVu Sans, sans-serif" font-size="13" font-weight="700" fill="#e2e8f0">3. Choose Tool</text><text x="720.0" y="151.0" text-anchor="middle" font-family="Verdana, Geneva, DejaVu Sans, sans-serif" font-size="10.5" fill="#94a3b8">44+ PDF ops or /create</text></g>
+<g><rect x="880" y="90" width="240" height="90" rx="12" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/><text x="1000.0" y="131.0" text-anchor="middle" font-family="Verdana, Geneva, DejaVu Sans, sans-serif" font-size="13" font-weight="700" fill="#e2e8f0">4. Get Result</text><text x="1000.0" y="151.0" text-anchor="middle" font-family="Verdana, Geneva, DejaVu Sans, sans-serif" font-size="10.5" fill="#94a3b8">download instantly</text></g>
+<g><line x1="280" y1="135" x2="320" y2="135" stroke="#475569" stroke-width="2" stroke-dasharray="6 6"/><polygon points="320,135 310,130 310,140" fill="#475569"/><circle class="flow-a0" cy="135" r="4" fill="#22d3ee"/></g>
+<g><line x1="560" y1="135" x2="600" y2="135" stroke="#475569" stroke-width="2" stroke-dasharray="6 6"/><polygon points="600,135 590,130 590,140" fill="#475569"/><circle class="flow-a1" cy="135" r="4" fill="#22d3ee"/></g>
+<g><line x1="840" y1="135" x2="880" y2="135" stroke="#475569" stroke-width="2" stroke-dasharray="6 6"/><polygon points="880,135 870,130 870,140" fill="#475569"/><circle class="flow-a2" cy="135" r="4" fill="#22d3ee"/></g>
+<g><rect x="10" y="330" width="190" height="90" rx="12" fill="#1e1b2e" stroke="#f472b6" stroke-width="2"/><text x="105.0" y="371.0" text-anchor="middle" font-family="Verdana, Geneva, DejaVu Sans, sans-serif" font-size="13" font-weight="700" fill="#e2e8f0">1. /unzip</text><text x="105.0" y="391.0" text-anchor="middle" font-family="Verdana, Geneva, DejaVu Sans, sans-serif" font-size="10.5" fill="#94a3b8">send or reply to archive</text></g>
+<g><rect x="260" y="330" width="190" height="90" rx="12" fill="#1e1b2e" stroke="#f472b6" stroke-width="2"/><text x="355.0" y="371.0" text-anchor="middle" font-family="Verdana, Geneva, DejaVu Sans, sans-serif" font-size="13" font-weight="700" fill="#e2e8f0">2. Password?</text><text x="355.0" y="391.0" text-anchor="middle" font-family="Verdana, Geneva, DejaVu Sans, sans-serif" font-size="10.5" fill="#94a3b8">auto-detect + retries</text></g>
+<g><rect x="510" y="330" width="190" height="90" rx="12" fill="#1e1b2e" stroke="#f472b6" stroke-width="2"/><text x="605.0" y="371.0" text-anchor="middle" font-family="Verdana, Geneva, DejaVu Sans, sans-serif" font-size="13" font-weight="700" fill="#e2e8f0">3. Photo or Document</text><text x="605.0" y="391.0" text-anchor="middle" font-family="Verdana, Geneva, DejaVu Sans, sans-serif" font-size="10.5" fill="#94a3b8">format question + Remember</text></g>
+<g><rect x="760" y="330" width="190" height="90" rx="12" fill="#1e1b2e" stroke="#f472b6" stroke-width="2"/><text x="855.0" y="371.0" text-anchor="middle" font-family="Verdana, Geneva, DejaVu Sans, sans-serif" font-size="13" font-weight="700" fill="#e2e8f0">4. Extraction Panel</text><text x="855.0" y="391.0" text-anchor="middle" font-family="Verdana, Geneva, DejaVu Sans, sans-serif" font-size="10.5" fill="#94a3b8">preview, select, safety limits</text></g>
+<g><rect x="1010" y="330" width="190" height="90" rx="12" fill="#1e1b2e" stroke="#f472b6" stroke-width="2"/><text x="1105.0" y="371.0" text-anchor="middle" font-family="Verdana, Geneva, DejaVu Sans, sans-serif" font-size="13" font-weight="700" fill="#e2e8f0">5. Receive Files</text><text x="1105.0" y="391.0" text-anchor="middle" font-family="Verdana, Geneva, DejaVu Sans, sans-serif" font-size="10.5" fill="#94a3b8">albums, docs, summary card</text></g>
+<g><line x1="200" y1="375" x2="260" y2="375" stroke="#475569" stroke-width="2" stroke-dasharray="6 6"/><polygon points="260,375 250,370 250,380" fill="#475569"/><circle class="flow-b0" cy="375" r="4" fill="#22d3ee"/></g>
+<g><line x1="450" y1="375" x2="510" y2="375" stroke="#475569" stroke-width="2" stroke-dasharray="6 6"/><polygon points="510,375 500,370 500,380" fill="#475569"/><circle class="flow-b1" cy="375" r="4" fill="#22d3ee"/></g>
+<g><line x1="700" y1="375" x2="760" y2="375" stroke="#475569" stroke-width="2" stroke-dasharray="6 6"/><polygon points="760,375 750,370 750,380" fill="#475569"/><circle class="flow-b2" cy="375" r="4" fill="#22d3ee"/></g>
+<g><line x1="950" y1="375" x2="1010" y2="375" stroke="#475569" stroke-width="2" stroke-dasharray="6 6"/><polygon points="1010,375 1000,370 1000,380" fill="#475569"/><circle class="flow-b3" cy="375" r="4" fill="#22d3ee"/></g>
+</svg>

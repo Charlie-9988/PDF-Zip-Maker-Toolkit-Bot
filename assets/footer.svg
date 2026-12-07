@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 140" width="100%" height="140" role="img" aria-label="PDF and Zip Maker Toolkit Bot animated footer">
+<title>Thanks for using PDF &amp; Zip Maker Toolkit Bot</title>
+<defs>
+  <linearGradient id="footGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+    <stop offset="0%" stop-color="#ec4899">
+      <animate attributeName="stop-color" values="#ec4899;#8b5cf6;#0ea5e9;#ec4899" dur="12s" repeatCount="indefinite"/>
+    </stop>
+    <stop offset="100%" stop-color="#0ea5e9">
+      <animate attributeName="stop-color" values="#0ea5e9;#ec4899;#8b5cf6;#0ea5e9" dur="12s" repeatCount="indefinite"/>
+    </stop>
+  </linearGradient>
+  <style>
+    @keyframes waveMove { from { transform: translateX(0); } to { transform: translateX(-300px); } }
+    .wave { animation: waveMove 8s linear infinite; }
+    @keyframes fadeText { 0%,100% { opacity: 0.85; } 50% { opacity: 1; } }
+    .msg { animation: fadeText 3s ease-in-out infinite; }
+    @media (prefers-reduced-motion: reduce) { .wave, .msg { animation: none !important; } }
+  </style>
+</defs>
+<rect x="0" y="0" width="1200" height="140" fill="url(#footGrad)" opacity="0.18"/>
+<g class="wave">
+  <path d="M0 110 Q 75 90 150 110 T 300 110 T 450 110 T 600 110 T 750 110 T 900 110 T 1050 110 T 1200 110 T 1350 110 T 1500 110"
+        fill="none" stroke="url(#footGrad)" stroke-width="3" opacity="0.6"/>
+</g>
+<text x="600" y="55" text-anchor="middle" class="msg"
+      font-family="Verdana, Geneva, DejaVu Sans, sans-serif" font-size="26" font-weight="700" fill="#a78bfa">
+  Thanks for using PDF &amp; Zip Maker Toolkit Bot
+</text>
+<text x="600" y="82" text-anchor="middle"
+      font-family="Verdana, Geneva, DejaVu Sans, sans-serif" font-size="15" fill="#94a3b8">
+  Star the repo - Share with friends - Report issues - Contribute
+</text>
+</svg>

@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 50" width="640" height="50" role="img" aria-label="Typing effect tagline fallback">
+<title>PDF &amp; Zip Maker Toolkit Bot - taglines</title>
+<desc>Self-hosted static fallback for the readme-typing-svg service, cycling through bot taglines using CSS keyframes.</desc>
+<defs><style>
+text { font-family: "Courier New", Courier, monospace; font-size: 20px; font-weight: 600; fill: #22d3ee; }
+@keyframes show0 { 0%, 0.0% { opacity: 0; } 3.33%, 16.67% { opacity: 1; } 20.0%, 100% { opacity: 0; } }
+.phrase0 { animation: show0 15.0s linear infinite; }
+@keyframes show1 { 0%, 20.0% { opacity: 0; } 23.33%, 36.67% { opacity: 1; } 40.0%, 100% { opacity: 0; } }
+.phrase1 { animation: show1 15.0s linear infinite; }
+@keyframes show2 { 0%, 40.0% { opacity: 0; } 43.33%, 56.67% { opacity: 1; } 60.0%, 100% { opacity: 0; } }
+.phrase2 { animation: show2 15.0s linear infinite; }
+@keyframes show3 { 0%, 60.0% { opacity: 0; } 63.33%, 76.67% { opacity: 1; } 80.0%, 100% { opacity: 0; } }
+.phrase3 { animation: show3 15.0s linear infinite; }
+@keyframes show4 { 0%, 80.0% { opacity: 0; } 83.33%, 96.67% { opacity: 1; } 100.0%, 100% { opacity: 0; } }
+.phrase4 { animation: show4 15.0s linear infinite; }
+@keyframes blinkCursor { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+.cursor { animation: blinkCursor 0.9s steps(1) infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .phrase0 { animation: none !important; opacity: 1 !important; }
+  .phrase1 { animation: none !important; opacity: 0 !important; }
+  .phrase2 { animation: none !important; opacity: 0 !important; }
+  .phrase3 { animation: none !important; opacity: 0 !important; }
+  .phrase4 { animation: none !important; opacity: 0 !important; }
+  .cursor { animation: none !important; opacity: 1 !important; }
+}
+</style></defs>
+<rect x="0" y="0" width="640" height="50" fill="none"/>
+<text x="4" y="30" class="phrase0">Create ZIP, TAR and 7z Archives</text>
+<text x="4" y="30" class="phrase1">Unzip Anything - Photo or Document Format</text>
+<text x="4" y="30" class="phrase2">44+ Powerful PDF Tools</text>
+<text x="4" y="30" class="phrase3">OCR, Convert, Compress, Watermark and More</text>
+<text x="4" y="30" class="phrase4">Fast, Secure, Multi-Language</text>
+<rect class="cursor" x="4" y="12" width="3" height="24" fill="#ec4899"/>
+</svg>

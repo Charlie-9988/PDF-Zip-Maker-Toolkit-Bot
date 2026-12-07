@@ -1,0 +1,66 @@
+# ================================================================
+# PDF & Zip Maker Toolkit Bot - Unified requirements (rule F)
+# Merge of ZIP BOT's requirements.txt + PDF BOT's requirements.txt.
+# Kurigram is the ONLY Pyrogram-family package (rule C10) - do not
+# install pyrofork/pyrogram alongside it.
+# ================================================================
+
+# ── Telegram client (Kurigram only, rule C10) ────────────────────
+kurigram>=2.2.0            # installs as "pyrogram" - API-compatible fork
+TgCrypto>=1.2.3
+pytelegrambotapi>=4.11.0   # used by scriptorium.py (telebot helper)
+
+# ── Bot-to-bot bridge ────────────────────────────────────────────────────────
+aiogram>=3.7.0
+
+# ── Archive engines (rule C12 / F / Phase 2 /unzip, rule N2) ─────────────
+pyzipper>=0.3.6             # AES-256/128 + ZipCrypto ZIP encryption + extraction
+py7zr>=0.21.0                # 7z creation + encrypted 7z extraction (/unzip)
+rarfile>=4.1                 # RAR / RAR5 extraction (/unzip) - needs unrar/p7zip binary
+patool>=1.12                 # fallback extractor for misc. archive types (/unzip, e.g. ISO)
+libarchive-c>=5.1             # libarchive bindings (/unzip fallback, e.g. ISO) - needs libarchive13
+cryptography>=42.0.0          # Fernet encryption for /unzip's saved-password vault (rule N3);
+                               # degrades to a reversible base64 fallback if not installed, never crashes
+ffmpeg-python>=0.2.0           # best-effort auto video thumbnail/duration for /unzip (rule N5);
+                               # entirely optional, guarded by try/except, needs the ffmpeg binary
+
+# ── PDF operations & conversions ────────────────────────────────────────
+PyMuPDF>=1.23.0
+PyPDF2>=3.0.1
+fpdf2>=2.7.4
+pdf2docx>=0.5.6
+pdfplumber>=0.10.0
+pdfkit>=1.0.0
+ocrmypdf>=13.6.0
+reportlab>=4.0.0
+pillow>=10.0.0
+qrcode>=7.4.2
+
+# ── Office format handlers ────────────────────────────────────────────────────────
+openpyxl>=3.1.0
+python-pptx>=0.6.21
+aspose-words>=24.1.0        # optional - word2pdf fallback, degrades gracefully if missing
+
+# ── Web / HTTP stack ────────────────────────────────────────────────────────────────────
+aiohttp>=3.9.0
+aiofiles>=23.0.0
+requests>=2.31.0
+flask>=3.0.0
+werkzeug>=3.0.0
+
+# ── Database layer ────────────────────────────────────────────────────────────────────
+motor>=3.3.0
+pymongo[srv]>=4.6.0
+
+# ── Utilities ────────────────────────────────────────────────────────────────────────
+python-dotenv>=1.0.0
+psutil>=5.9.0
+hachoir>=3.2.0
+arabic-reshaper>=3.0.0
+python-bidi>=0.4.2
+convertapi>=1.6.0
+
+# ── LibGen / inline-search dependencies ────────────────────────────────────────────────
+beautifulsoup4>=4.12.0
+lxml>=5.0.0
+tldextract>=5.0.0

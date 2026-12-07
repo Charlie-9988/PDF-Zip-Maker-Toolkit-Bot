@@ -1,0 +1,14 @@
+version: "3.9"
+services:
+  pdf-zip-maker-toolkit-bot:
+    build: .
+    container_name: pdf-zip-maker-toolkit-bot
+    restart: always
+    env_file:
+      - .env
+    ports:
+      - "${PORT:-8080}:${PORT:-8080}"
+    volumes:
+      - ./work:/app/work
+      - ./downloads:/app/downloads
+      - ./archives:/app/archives

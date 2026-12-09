@@ -43,7 +43,7 @@ def get_legacy_dict(var_name: str, lang_code: str):
         "op" : { get_text('WATER_OP', lang_code) : "roxybasicneedbot", "𝟙𝟘" : "pdf|wa|{}|o01", "𝟚𝟘" : "pdf|wa|{}|o02", "𝟛𝟘" : "pdf|wa|{}|o03", "𝟜𝟘" : "pdf|wa|{}|o04",
             "𝟝𝟘" : "pdf|wa|{}|o05", "𝟞𝟘" : "pdf|wa|{}|o06", "𝟟𝟘" : "pdf|wa|{}|o07", "𝟠𝟘" : "pdf|wa|{}|o08", "𝟡𝟘" : "pdf|wa|{}|o09",
             "𝟙𝟘𝟘" : "pdf|wa|{}|o10", get_text('BACK', lang_code) : "pdf|wa" },
-        "po" : { get_text('WATER_PO', lang_code) : "roxybasicneedbot", get_text('TOP', lang_code) : "wa|{0}|{1}|pT", get_text('MIDDLE', lang_code) : "wa|{0}|{1}|pM", get_text('BOTTOM', lang_code) : "wa|{0}|{1}|pB", get_text('BACK', lang_code) : "pdf|wa|{0}" },
+        "po" : { get_text('WATER_PO', lang_code) : "roxybasicneedbot", get_text('TOP', lang_code) : "#wa|{0}|{1}|pT", get_text('MIDDLE', lang_code) : "#wa|{0}|{1}|pM", get_text('BOTTOM', lang_code) : "#wa|{0}|{1}|pB", get_text('BACK', lang_code) : "pdf|wa|{0}" },
         "poTXT" : { get_text('WATER_PO', lang_code) : "roxybasicneedbot", get_text('TOP', lang_code) : "pdf|wa|{0}|{1}|pT", get_text('MIDDLE', lang_code) : "pdf|wa|{0}|{1}|pM", get_text('BOTTOM', lang_code) : "pdf|wa|{0}|{1}|pB", get_text('BACK', lang_code) : "pdf|wa|{0}" },
         "color" : { get_text('WATER_COLOR', lang_code) : "roxybasicneedbot", "᠎᠎᠎⚪️" : "#wa|{0}|{1}|{2}|W", "᠎⚫️" : "#wa|{0}|{1}|{2}|B", "᠎᠎🟤" : "#wa|{0}|{1}|{2}|C",
             "᠎🔴" : "#wa|{0}|{1}|{2}|R", "᠎᠎🟢" : "#wa|{0}|{1}|{2}|G", "🔵" : "#wa|{0}|{1}|{2}|N", "᠎᠎🟡" : "#wa|{0}|{1}|{2}|Y",

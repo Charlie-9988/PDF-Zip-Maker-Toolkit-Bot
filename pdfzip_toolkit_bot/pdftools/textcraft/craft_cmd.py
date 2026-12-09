@@ -8,6 +8,8 @@
 from modules import *
 from sentinel import *
 
+file_name = "pdfzip_toolkit_bot/pdftools/textcraft/craft_cmd.py"
+
 
 @RoxyBot.on_message(filters.private & filters.command(["txt2pdf"]) & filters.incoming, group=0)
 async def text2PDF(bot, message):
@@ -27,4 +29,4 @@ async def text2PDF(bot, message):
         )
         await message.delete()
     except Exception as e:
-        logger.error("🐞 %s: %s" % (file_name, Error), exc_info=True)
+        logger.error("🐞 %s: %s" % (file_name, e), exc_info=True)

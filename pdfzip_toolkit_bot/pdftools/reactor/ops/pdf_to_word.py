@@ -114,7 +114,7 @@ async def pdfToWord(input_file: str, cDIR: str) -> (bool, str):
         
     except Exception as e:
         logger.error(f"🐞 Error: {e}", exc_info=True)
-        error_str = str(Error)
+        error_str = str(e)
         
         # Provide user-friendly messages for common errors
         if "NoneType" in error_str and "len" in error_str:

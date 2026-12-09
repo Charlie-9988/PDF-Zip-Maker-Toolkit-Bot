@@ -159,6 +159,8 @@ async def stop_bot_toggle(bot_client: RoxyBot, message: Message):
                 await bot_client.send_message(chat_id=user, text="💡")
             except Exception:
                 pass
+        # one-shot: everyone who asked to be pinged has now been notified
+        ping_list.clear()
 
 
 @RoxyBot.on_message(filters.command("set") & filters.user(dm.ADMINS) & filters.private, group=0)
@@ -172,3 +174,28 @@ async def set_commands_admin(bot_client: RoxyBot, message: Message):
     except Exception as error:
         logger.error(f"Error in set_commands_admin: {error}")
         await message.reply(f"❌ Error setting commands: {error}", quote=True)
+
+
+@RoxyBot.on_callback_query(filters.regex(r"^log$"))
+async def refresh_log_callback(bot_client: RoxyBot, callbackQuery: CallbackQuery):
+    """'♻️ refresh log ♻️' button on the startup log document posted to
+    LOG_CHANNEL (see __main__.py). Telegram cannot replace a document's
+    file in place, so refresh = post a fresh copy of the log file.
+    Previously this callback had no handler at all (dead button)."""
+    try:
+        if callbackQuery.from_user.id not in dm.ADMINS:
+            return await callbackQuery.answer("🧡")
+        from core.ledger import log
+        if not (log.LOG_FILE and str(log.LOG_FILE).endswith(".log")):
+            return await callbackQuery.answer("No log file configured.")
+        await callbackQuery.answer("♻️ Sending the latest log…")
+        return await callbackQuery.message.reply_document(
+            document=f"./{log.LOG_FILE}",
+            caption=f"♻️ Latest log · {datetime.now().strftime('%Y-%m-%d %H:%M:%S')} UTC",
+        )
+    except Exception as error:
+        logger.error(f"Error in refresh_log_callback: {error}")
+        try:
+            await callbackQuery.answer("⚠️ Could not load the log file.")
+        except Exception:
+            pass

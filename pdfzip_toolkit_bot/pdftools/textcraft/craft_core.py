@@ -124,7 +124,7 @@ async def text_to_pdf(bot, callbackQuery):
                 return await work.work(callbackQuery, "delete", False)
             elif isSuccess and isinstance(paragraph, str) and paragraph == "/create":
                 if (
-                    TXT[callbackQuery.message.chat.id][0] == None
+                    TXT[callbackQuery.message.chat.id][0] is None
                     and len(TXT[callbackQuery.message.chat.id]) == 1
                 ):
                     await callbackQuery.message.reply(CHUNK["nothing"], quote=True)
@@ -169,7 +169,7 @@ async def text_to_pdf(bot, callbackQuery):
         else:
             POSITION = ["w", 20, "w", 10]
 
-        if TXT[callbackQuery.message.chat.id][0] != None:
+        if TXT[callbackQuery.message.chat.id][0] is not None:
             pdf.multi_cell(
                 pdf.w - 40 if POSITION[0] == "w" else POSITION[0],
                 POSITION[1],
@@ -234,7 +234,7 @@ async def text_to_pdf(bot, callbackQuery):
 
         pdf.output(f"{cDIR}/{callbackQuery.message.chat.id}.pdf")
 
-        FILE_NAME, FILE_CAPT, THUMBNAIL = await fncta.thumbName(
+        FILE_NAME, FILE_CAPT, THUMBNAIL = await thumbName(
             callbackQuery.message, f"{callbackQuery.message.chat.id}.pdf"
         )
         if images.PDF_THUMBNAIL != THUMBNAIL:
@@ -259,8 +259,8 @@ async def text_to_pdf(bot, callbackQuery):
         await processMessage.delete()
         await log.footer(callbackQuery.message, output=logFile, lang_code=lang_code)
     except Exception as e:
-        logger.error("🐞 %s: %s" % (file_name, Error), exc_info=True)
-        await processMessage.edit(CHUNK["error"].format(Error))
+        logger.error("🐞 %s: %s" % (file_name, e), exc_info=True)
+        await processMessage.edit(CHUNK["error"].format(e))
     finally:
         del TXT[callbackQuery.message.chat.id]
         await work.work(callbackQuery, "delete", False)

@@ -18,7 +18,7 @@ from pyrogram.types import Message, CallbackQuery, InputMediaPhoto, InlineKeyboa
 from pyrogram.enums import ChatType, ChatMemberStatus
 from core.nexus import settings, dm, images
 from core.corestate import CUSTOM_THUMBNAIL_U, CUSTOM_THUMBNAIL_C, DATA, dataBASE, myID
-from sentinel import util, getLang, translate, createBUTTON, ask
+from sentinel import util, getLang, translate, createBUTTON, ask, render
 from core.i18n import disLang
 from tracer import logger
 
@@ -65,9 +65,10 @@ async def _settings(bot_client: RoxyBot, callbackQuery: CallbackQuery):
                     defalt,
                     defalt,
                 ]
-                await callbackQuery.edit_message_media(
-                    InputMediaPhoto(images.THUMBNAIL_URL)
-                )
+                if getattr(callbackQuery.message, "media", None) is not None:
+                    await callbackQuery.edit_message_media(
+                        InputMediaPhoto(images.THUMBNAIL_URL)
+                    )
 
             else:
                 user_data = await db.get_user_data(callbackQuery.message.chat.id)
@@ -77,8 +78,8 @@ async def _settings(bot_client: RoxyBot, callbackQuery: CallbackQuery):
                         button="SETTINGS['back'][0]",
                         lang_code=lang_code,
                     )
-                    return await callbackQuery.edit_message_caption(
-                        caption=error, reply_markup=errorCB
+                    return await render.edit_ui(
+                        callbackQuery, error, reply_markup=errorCB
                     )
 
                 defalt, _ = await translate(
@@ -97,17 +98,18 @@ async def _settings(bot_client: RoxyBot, callbackQuery: CallbackQuery):
                     f"`{user_data['capt']}`" if user_data.get("capt", 0) else defalt[0],
                     f"`{user_data['fname']}`" if user_data.get("fname", 0) else defalt[0],
                 ]
-                await callbackQuery.edit_message_media(
-                    InputMediaPhoto(user_data["thumb"])
-                    if user_data.get("thumb", 0)
-                    else InputMediaPhoto(images.THUMBNAIL_URL)
-                )
+                if getattr(callbackQuery.message, "media", None) is not None:
+                    await callbackQuery.edit_message_media(
+                        InputMediaPhoto(user_data["thumb"])
+                        if user_data.get("thumb", 0)
+                        else InputMediaPhoto(images.THUMBNAIL_URL)
+                    )
 
             tTXT, tBTN = await translate(
                 text="HOME['HomeB']", button="HOME['HomeBCB']", lang_code=lang_code
             )
-            return await callbackQuery.edit_message_caption(
-                caption=tTXT.format(*args), reply_markup=tBTN
+            return await render.edit_ui(
+                callbackQuery, tTXT.format(*args), reply_markup=tBTN
             )
 
         if data == "B2S":
@@ -145,7 +147,7 @@ async def _settings(bot_client: RoxyBot, callbackQuery: CallbackQuery):
                 if change and hasattr(change, 'inline_keyboard') and change.inline_keyboard:
                     keyboard.append(change.inline_keyboard[0])
                 
-                return await callbackQuery.message.edit(text=tTXT, reply_markup=InlineKeyboardMarkup(keyboard))
+                return await render.edit_ui(callbackQuery, tTXT, reply_markup=InlineKeyboardMarkup(keyboard))
             else:
                 lang = data.split("|", 1)[1]
                 
@@ -195,13 +197,9 @@ async def _settings(bot_client: RoxyBot, callbackQuery: CallbackQuery):
                     order=111,
                     lang_code=lang_code,
                 )
-                await callbackQuery.edit_message_caption(
-                    caption=tTXT[0], reply_markup=tBTN
-                )
+                await render.edit_ui(callbackQuery, tTXT[0], reply_markup=tBTN)
                 await asyncio.sleep(0.5)
-                await callbackQuery.edit_message_caption(
-                    caption=tTXT[1], reply_markup=tBTN
-                )
+                await render.edit_ui(callbackQuery, tTXT[1], reply_markup=tBTN)
                 getThumb = await ask(bot_client, chat_id=user_id, text="Send me the new photo...")
                 if getThumb and getThumb.photo:
                     await db.set_key(user_id, "thumb", getThumb.photo.file_id)
@@ -232,16 +230,12 @@ async def _settings(bot_client: RoxyBot, callbackQuery: CallbackQuery):
                     order=111,
                     lang_code=lang_code,
                 )
-                await callbackQuery.edit_message_caption(
-                    caption=tTXT[0], reply_markup=tBTN
-                )
+                await render.edit_ui(callbackQuery, tTXT[0], reply_markup=tBTN)
                 _, __ = await translate(
                     text="SETTINGS['askApi']", lang_code=lang_code
                 )
                 await asyncio.sleep(0.5)
-                await callbackQuery.edit_message_caption(
-                    caption=tTXT[1] + _, reply_markup=tBTN
-                )
+                await render.edit_ui(callbackQuery, tTXT[1] + _, reply_markup=tBTN)
                 getName = await ask(bot_client, chat_id=user_id, text="Send me the API key...")
                 if getName and getName.text and getName.text != "/cancel":
                     await db.set_key(user_id, "api", f"{getName.text}"[:60])
@@ -280,13 +274,9 @@ async def _settings(bot_client: RoxyBot, callbackQuery: CallbackQuery):
                     order=111,
                     lang_code=lang_code,
                 )
-                await callbackQuery.edit_message_caption(
-                    caption=tTXT[0], reply_markup=tBTN
-                )
+                await render.edit_ui(callbackQuery, tTXT[0], reply_markup=tBTN)
                 await asyncio.sleep(0.5)
-                await callbackQuery.edit_message_caption(
-                    caption=tTXT[1], reply_markup=tBTN
-                )
+                await render.edit_ui(callbackQuery, tTXT[1], reply_markup=tBTN)
                 getName = await ask(bot_client, chat_id=user_id, text="Send me the default filename...")
                 if getName and getName.text and getName.text != "/cancel":
                     await db.set_key(user_id, "fname", f"{getName.text}"[:60])
@@ -325,13 +315,9 @@ async def _settings(bot_client: RoxyBot, callbackQuery: CallbackQuery):
                     order=111,
                     lang_code=lang_code,
                 )
-                await callbackQuery.edit_message_caption(
-                    caption=tTXT[0], reply_markup=tBTN
-                )
+                await render.edit_ui(callbackQuery, tTXT[0], reply_markup=tBTN)
                 await asyncio.sleep(0.5)
-                await callbackQuery.edit_message_caption(
-                    caption=tTXT[1], reply_markup=tBTN
-                )
+                await render.edit_ui(callbackQuery, tTXT[1], reply_markup=tBTN)
                 getName = await ask(bot_client, chat_id=user_id, text="Send me the default caption...")
                 if getName and getName.text and getName.text != "/cancel":
                     await db.set_key(user_id, "capt", f"{getName.text}"[:60])
@@ -352,7 +338,8 @@ async def _settings(bot_client: RoxyBot, callbackQuery: CallbackQuery):
             await callbackQuery.answer(result)
             
         if callbackQuery.message.chat.type == ChatType.PRIVATE:
-            await callbackQuery.edit_message_media(InputMediaPhoto(images.WELCOME_PIC))
+            if getattr(callbackQuery.message, "media", None) is not None:
+                await callbackQuery.edit_message_media(InputMediaPhoto(images.WELCOME_PIC))
             tTXT, tBTN = await translate(
                 text="HOME['HomeA']",
                 lang_code=lang if data.startswith("lang") else lang_code,
@@ -365,10 +352,7 @@ async def _settings(bot_client: RoxyBot, callbackQuery: CallbackQuery):
                 button="HomeG['HomeACB']",
                 lang_code=lang if data.startswith("lang") else lang_code,
             )
-        return await callbackQuery.edit_message_caption(
-            caption=tTXT.format(callbackQuery.from_user.mention, myID[0].mention),
-            reply_markup=tBTN,
-        )
+        return await render.edit_ui(callbackQuery, tTXT.format(callbackQuery.from_user.mention, myID[0].mention), reply_markup=tBTN)
 
     except Exception as Error:
         logger.error(f"Error in prefs: {Error}", exc_info=True)

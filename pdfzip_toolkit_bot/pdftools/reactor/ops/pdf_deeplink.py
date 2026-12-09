@@ -16,6 +16,8 @@ from core.ledger import log
 from core.corestate import myID
 from core.nexus import dm
 
+fileName = "pdfzip_toolkit_bot/pdftools/reactor/ops/pdf_deeplink.py"
+
 
 async def decode(bot, code, message, lang_code, cb=False):
     try:
@@ -68,6 +70,7 @@ async def decode(bot, code, message, lang_code, cb=False):
 @RoxyBot.on_callback_query(filters.regex("link"))
 async def _link(bot, callbackQuery):
     logger.debug(f"🔗 Link callback triggered by user {callbackQuery.from_user.id}: {callbackQuery.data}")
+    dlMSG = None
     try:
         lang_code = await util.getLang(callbackQuery.message.chat.id)
         if await render.header(bot, callbackQuery, lang_code=lang_code):
@@ -147,6 +150,10 @@ async def _link(bot, callbackQuery):
         )
 
     except Exception as e:
-        logger.error("🐞 %s: %s" % (fileName, Error), exc_info=True)
+        logger.error("🐞 %s: %s" % (fileName, e), exc_info=True)
         _, __ = await util.translate(text="LINK['error']", lang_code=lang_code)
-        await dlMSG.edit(_.format(Error))
+        target = dlMSG if dlMSG is not None else callbackQuery.message
+        try:
+            await target.edit(_.format(e))
+        except Exception:
+            pass

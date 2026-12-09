@@ -106,7 +106,9 @@ async def setlang_callback(client: Client, callback_query: CallbackQuery):
         back_btn = get_text("BACK_HOME", lang_code)
         if not isinstance(back_btn, str): back_btn = "🔙 Back to Home"
         
-        markup = InlineKeyboardMarkup([[InlineKeyboardButton(back_btn, callback_data="home")]])
+        # "Home|A" is handled by user/start.py's ^Home callback handler;
+        # a bare "home" callback had no handler at all (dead button).
+        markup = InlineKeyboardMarkup([[InlineKeyboardButton(back_btn, callback_data="Home|A")]])
         await callback_query.message.edit_text(text=home_text, reply_markup=markup)
     except Exception as e:
         logger.error(f"Error editing language picker message: {e}")

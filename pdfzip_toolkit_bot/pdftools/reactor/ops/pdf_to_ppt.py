@@ -98,7 +98,7 @@ async def pdfToPPT(input_file: str, cDIR: str) -> (bool, str):
                 # Clean up temp image
                 try:
                     os.remove(img_path)
-                except:
+                except Exception:
                     pass  # Ignore cleanup errors
                     
             except Exception as page_error:
@@ -123,12 +123,12 @@ async def pdfToPPT(input_file: str, cDIR: str) -> (bool, str):
         
     except Exception as e:
         logger.error(f"🐞 Error: {e}", exc_info=True)
-        return False, str(Error)
+        return False, str(e)
     finally:
         # Clean up any remaining temp images
         try:
             for file in os.listdir(cDIR):
                 if file.startswith("temp_page_") and file.endswith(".png"):
                     os.remove(os.path.join(cDIR, file))
-        except:
+        except Exception:
             pass

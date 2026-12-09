@@ -234,8 +234,8 @@ async def __index__(bot, callbackQuery):
                 return await work.work(callbackQuery, "delete", False)
 
         # getting thumbnail
-        file_name_ref = msg.document.file_name if (msg and msg.document) else (reply_msg.document.file_name if reply_msg and reply_msg.document else "output.pdf")
-        FILE_NAME, FILE_CAPT, THUMBNAIL = await fncta.thumbName(
+        file_name_ref = reply_msg.document.file_name if (reply_msg and reply_msg.document) else "output.pdf"
+        FILE_NAME, FILE_CAPT, THUMBNAIL = await thumbName(
             callbackQuery.message,
             file_name_ref
             if all_data[8] == "{F}"

@@ -11,7 +11,7 @@ import asyncio
 from tracer import tracer
 
 try:
-    import scriptorium as engineplumber
+    import pdfplumber
     from openpyxl import Workbook
     from openpyxl.styles import Font, Alignment
     PDFPLUMBER_AVAILABLE = True
@@ -129,4 +129,4 @@ async def pdfToExcel(input_file: str, cDIR: str) -> (bool, str):
         
     except Exception as e:
         logger.error(f"🐞 Error: {e}", exc_info=True)
-        return False, str(Error)
+        return False, str(e)

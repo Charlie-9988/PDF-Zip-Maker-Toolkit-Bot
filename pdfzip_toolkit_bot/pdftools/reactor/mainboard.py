@@ -24,7 +24,7 @@ from pyrogram import Client as RoxyBot, filters, enums
 from pyrogram.types import CallbackQuery, Message, InputMediaPhoto, ForceReply
 from core.nexus import settings, images
 from core.corestate import myID
-from sentinel import work, getLang, translate, createBUTTON, formatThumb, thumbName, checkPdf, progress, _progress, cbPRO, header, check_memory_for_file, force_cleanup, caption, ensure_reply_to_message
+from sentinel import work, getLang, translate, createBUTTON, formatThumb, thumbName, checkPdf, progress, _progress, cbPRO, header, check_memory_for_file, force_cleanup, caption, ensure_reply_to_message, ask
 from tracer import logger
 
 # Import all operations
@@ -394,7 +394,7 @@ async def main_callback_router(bot_client: RoxyBot, callbackQuery: CallbackQuery
             await callbackQuery.message.reply_document(
                 file_name=FILE_NAME if os.path.splitext(FILE_NAME)[1] else f"{FILE_NAME}.pdf",
                 quote=True,
-                reply_markup=COFFEE,
+                reply_markup=COFFEE if settings.COFFEE else None,
                 document=output_file,
                 thumb=THUMBNAIL,
                 caption=f"{_caption}\n\n{FILE_CAPT}",
@@ -409,3 +409,12 @@ async def main_callback_router(bot_client: RoxyBot, callbackQuery: CallbackQuery
         logger.error(f"Error in main_callback_router: {Error}", exc_info=True)
         await work(callbackQuery, "delete", False)
         force_cleanup()
+        # tell the user instead of leaving the progress message spinning
+        try:
+            if dlMSG:
+                await dlMSG.edit(f"❌ {Error}")
+        except Exception:
+            try:
+                await callbackQuery.answer(f"❌ {Error}", show_alert=True)
+            except Exception:
+                pass

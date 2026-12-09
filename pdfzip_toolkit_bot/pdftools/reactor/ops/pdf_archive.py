@@ -59,12 +59,16 @@ async def zipTarPDF(
                         reply_markup=cancel,
                     )
                     if not await work.work(callbackQuery, "check", False):
-                        return True, await dlMSG.edit(
+                        await dlMSG.edit(
                             text=text["_canceledAT"].format(
                                 convertedPages, len(imageList)
                             ),
                             reply_markup=canceled,
                         )
+                        # "finished" makes mainboard stop here (and, since this
+                        # runs under p2img|zip/tar, keeps dlMSG) instead of
+                        # trying to upload the Message object it would return.
+                        return "finished", "finished"
                 pix.save(f"{cDIR}/pgs/{i}.jpg", jpg_quality=85)
 
             # Phase 2 (rule C12): build the ZIP/TAR through the ONE shared

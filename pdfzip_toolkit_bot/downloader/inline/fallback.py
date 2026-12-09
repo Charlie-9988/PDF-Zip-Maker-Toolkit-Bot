@@ -7,7 +7,7 @@
 
 from . import *
 from sentinel import *
-file_name = "pdfzip_toolkit_bot/dispatch/inline/fallback.py"
+file_name = "pdfzip_toolkit_bot/downloader/inline/fallback.py"
 from pyrogram.types import (
     InputTextMessageContent,
     InlineKeyboardMarkup,

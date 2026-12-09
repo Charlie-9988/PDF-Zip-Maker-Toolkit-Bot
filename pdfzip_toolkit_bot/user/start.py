@@ -138,7 +138,7 @@ async def home_callback(bot_client: RoxyBot, callbackQuery: CallbackQuery):
         if page in ["A", "B2A"]:
             args = [callbackQuery.from_user.mention, myID[0].mention]
             if callbackQuery.message.chat.type == enums.ChatType.PRIVATE:
-                if page == "B2A":
+                if page == "B2A" and getattr(callbackQuery.message, "media", None) is not None:
                     await callbackQuery.edit_message_media(
                         InputMediaPhoto(images.WELCOME_PIC)
                     )
@@ -154,8 +154,8 @@ async def home_callback(bot_client: RoxyBot, callbackQuery: CallbackQuery):
                     button="HomeG['HomeACB']" if callbackQuery.message.chat.id not in dm.ADMINS else "HOME['HomeAdminCB']",
                     lang_code=lang_code,
                 )
-            return await callbackQuery.edit_message_caption(
-                caption=tTXT.format(*args), reply_markup=tBTN
+            return await render.edit_ui(
+                callbackQuery, tTXT.format(*args), reply_markup=tBTN
             )
 
         elif page in ["B", "B2S"]:
@@ -165,17 +165,13 @@ async def home_callback(bot_client: RoxyBot, callbackQuery: CallbackQuery):
             tTXT, tBTN = await translate(
                 text="HOME['HomeC']", button="HOME['HomeCCB']", lang_code=lang_code
             )
-            return await callbackQuery.edit_message_caption(
-                caption=tTXT, reply_markup=tBTN
-            )
+            return await render.edit_ui(callbackQuery, tTXT, reply_markup=tBTN)
 
         elif page == "D":
             tTXT, tBTN = await translate(
                 text="HOME['HomeD']", button="HOME['HomeDCB']", lang_code=lang_code
             )
-            return await callbackQuery.edit_message_caption(
-                caption=tTXT, reply_markup=tBTN
-            )
+            return await render.edit_ui(callbackQuery, tTXT, reply_markup=tBTN)
     except Exception as e:
         logger.error(f"Error in home_callback: {e}", exc_info=True)
 
@@ -203,8 +199,8 @@ async def status_callback(bot_client: RoxyBot, callbackQuery: CallbackQuery):
                 button="STATUS_MSG['BACK']",
                 lang_code=lang_code,
             )
-            return await callbackQuery.edit_message_caption(
-                caption=tTXT.format(total_users, total_chats), reply_markup=tBTN
+            return await render.edit_ui(
+                callbackQuery, tTXT.format(total_users, total_chats), reply_markup=tBTN
             )
 
         elif __ == "server":
@@ -220,8 +216,9 @@ async def status_callback(bot_client: RoxyBot, callbackQuery: CallbackQuery):
                 button="STATUS_MSG['BACK']",
                 lang_code=lang_code,
             )
-            return await callbackQuery.edit_message_caption(
-                caption=tTXT.format(
+            return await render.edit_ui(
+                callbackQuery,
+                tTXT.format(
                     total_str,
                     used_str,
                     disk_usage,
@@ -246,8 +243,8 @@ async def status_callback(bot_client: RoxyBot, callbackQuery: CallbackQuery):
                     msg += f"\n {userINFO.mention}"
                 except Exception:
                     pass
-            return await callbackQuery.message.edit(
-                text=msg.format(len(dm.ADMINS)), reply_markup=tBTN
+            return await render.edit_ui(
+                callbackQuery, msg.format(len(dm.ADMINS)), reply_markup=tBTN
             )
 
         elif __ == "users":
@@ -257,7 +254,7 @@ async def status_callback(bot_client: RoxyBot, callbackQuery: CallbackQuery):
                 button="STATUS_MSG['BACK']",
                 lang_code=lang_code,
             )
-            await callbackQuery.message.edit(text=tTXT, reply_markup=tBTN)
+            await render.edit_ui(callbackQuery, tTXT, reply_markup=tBTN)
             rollnumber = 0
             text = ""
             async for user in users:
@@ -265,14 +262,14 @@ async def status_callback(bot_client: RoxyBot, callbackQuery: CallbackQuery):
                 if rollnumber % 500 == 0 and rollnumber % 1000 != 0:
                     await asyncio.sleep(0.5)
                     try:
-                        await callbackQuery.message.edit(
-                            text=f"{tTXT}.", reply_markup=tBTN
+                        await render.edit_ui(
+                            callbackQuery, f"{tTXT}.", reply_markup=tBTN
                         )
                     except Exception:
                         pass
                 elif rollnumber % 500 == 0 and rollnumber % 1000 == 0:
                     try:
-                        await callbackQuery.message.edit(text=tTXT, reply_markup=tBTN)
+                        await render.edit_ui(callbackQuery, tTXT, reply_markup=tBTN)
                     except Exception:
                         pass
                 try:
@@ -298,7 +295,7 @@ async def status_callback(bot_client: RoxyBot, callbackQuery: CallbackQuery):
                 order=12121,
                 lang_code=lang_code,
             )
-            return await callbackQuery.message.edit(text=tTXT, reply_markup=tBTN)
+            return await render.edit_ui(callbackQuery, tTXT, reply_markup=tBTN)
     except Exception as e:
         logger.error(f"Error in status_callback: {e}", exc_info=True)
 

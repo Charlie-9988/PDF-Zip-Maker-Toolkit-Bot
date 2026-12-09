@@ -6,6 +6,7 @@ import math
 import time
 import asyncio
 import fitz
+from pyrogram import Client as RoxyBot, filters
 from pyrogram.enums import ChatMemberStatus, ChatType, ChatAction
 from pyrogram.types import Message, InlineKeyboardButton, InlineKeyboardMarkup
 from core.nexus import dm, settings
@@ -14,6 +15,15 @@ from sentinel.workspace import work
 from tracer import logger
 
 _REPLY_MESSAGE_CACHE = {}
+
+# Telegram cannot add a caption to a text message, and cannot replace a
+# photo with plain text through the caption API — so always pick the edit
+# method that matches the message's actual type.
+async def edit_ui(callbackQuery, text: str, reply_markup=None):
+    """Edit the callback's message as caption (media) or text (plain)."""
+    if getattr(callbackQuery.message, "media", None) is None:
+        return await callbackQuery.edit_message_text(text=text, reply_markup=reply_markup)
+    return await callbackQuery.edit_message_caption(caption=text, reply_markup=reply_markup)
 
 def register_reply_cache(chat_id: int, reply_msg_id: int, original_msg: Message):
     if not chat_id and original_msg and original_msg.from_user:
@@ -370,3 +380,23 @@ async def cbPRO(current: int, t: int, message, total: int = 0, typ: str = "DOWNL
         await message.edit_reply_markup(reply_markup=markup)
     except Exception:
         pass
+
+
+@RoxyBot.on_callback_query(filters.regex(r"^nabilanavab$"))
+async def progress_label_callback(bot_client: RoxyBot, callbackQuery):
+    """Progress-% label button on upload messages: acknowledge the tap so
+    the spinner stops (previously no handler existed at all)."""
+    try:
+        await callbackQuery.answer("⏳ Work in progress…")
+    except Exception as error:
+        logger.error(f"Error in progress_label_callback: {error}")
+
+
+@RoxyBot.on_callback_query(filters.regex(r"^error$"))
+async def codec_error_callback(bot_client: RoxyBot, callbackQuery):
+    """The '❌ ERROR IN CODEC ❌' label button (PDF_MESSAGE['errorCB']):
+    acknowledge the tap (previously no handler existed at all)."""
+    try:
+        await callbackQuery.answer()
+    except Exception as error:
+        logger.error(f"Error in codec_error_callback: {error}")

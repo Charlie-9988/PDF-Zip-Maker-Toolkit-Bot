@@ -1,7 +1,6 @@
 # downloader/ package - unified URL / cloud-link / LibGen downloader (rule C13)
-# NOTE (Phase 2 TODO): fetcher.py (ZIP BOT cloud hosts) and webnab.py (PDF BOT
-# URL/Google-Drive-to-PDF) both currently react to any text message containing
-# an http(s) link. They are functionally complementary today (webnab targets
-# Telegram message links + generic web pages; fetcher targets direct/cloud
-# file links) but should be merged into ONE dispatcher that inspects the URL
-# once and routes it, to fully satisfy rule C13. Tracked in MERGE_REPORT.md.
+# NOTE: fetcher.py is now the ONE URL dispatcher (Phase 2, rule C13 - see
+# MERGE_REPORT.md section 8.2). webnab.py no longer registers its own
+# filters.text message handler; its Telegram-link / Google-Drive / pdfkit
+# pipeline is called as a plain function (handle_telegram_or_pdf_link) from
+# fetcher.unified_url_handler.

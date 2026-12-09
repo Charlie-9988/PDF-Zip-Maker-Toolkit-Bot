@@ -14,11 +14,11 @@
 
 import asyncio
 from core.nexus import settings, dm, images
-from core.corestate import dataBASE, BANNED_USR_DB, BANNED_GRP_DB, invite_link, myID
+from core.corestate import dataBASE, BANNED_USR_DB, BANNED_GRP_DB, invite_link, myID, ping_list
 from core.i18n import translate, getLang
 from sentinel.gatepass import stop_bot, banned_user, banned_group, set_db, not_subscribed, extract_data
 from pyrogram import Client as RoxyBot, filters, enums, StopPropagation
-from pyrogram.types import Message, InlineKeyboardButton, InlineKeyboardMarkup
+from pyrogram.types import Message, CallbackQuery, InlineKeyboardButton, InlineKeyboardMarkup
 from tracer import logger
 
 if dataBASE.MONGODB_URI:
@@ -160,3 +160,20 @@ async def non_subscriber_handler(bot_client: RoxyBot, message: Message):
         raise
     except Exception as error:
         logger.error(f"Error in non_subscriber_handler: {error}")
+
+
+@RoxyBot.on_callback_query(filters.regex(r"^ping_me$"))
+async def ping_me_callback(bot_client: RoxyBot, callbackQuery: CallbackQuery):
+    """'🔔 Ping me when it's UP 🔔' button on the stopped-bot notice
+    (_STOP_CB_). Registers the user in corestate.ping_list so the /stop
+    toggle in admin/dashboard.py pings everyone when the bot comes back.
+    Previously this callback had no handler at all (dead button)."""
+    try:
+        uid = callbackQuery.from_user.id
+        if not settings.STOP_BOT:
+            return await callbackQuery.answer("✅ I'm already up and running!")
+        if uid not in ping_list:
+            ping_list.append(uid)
+        await callbackQuery.answer("🔔 Sure! I'll ping you when I'm back up.")
+    except Exception as error:
+        logger.error(f"Error in ping_me_callback: {error}")

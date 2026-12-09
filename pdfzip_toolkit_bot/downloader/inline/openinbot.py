@@ -9,7 +9,7 @@ from . import *
 from typing import Union
 from sentinel import *
 from pyrogram.enums import MessageMediaType
-file_name = "pdfzip_toolkit_bot/dispatch/inline/openinbot.py"
+file_name = "pdfzip_toolkit_bot/downloader/inline/openinbot.py"
 
 
 async def download(current, total, bot, message):
@@ -27,7 +27,7 @@ async def download(current, total, bot, message):
         logger.debug("🐞 %s: %s" % (file_name, e))
     except errors.FloodWait as e:
         logger.debug("🐞 %s: %s" % (file_name, e))
-        await asyncio.sleep(e.x)
+        await asyncio.sleep(e.value)
     except Exception as e:
         logger.error("🐞 %s: %s" % (file_name, e), exc_info=True)
 
@@ -42,7 +42,7 @@ async def openInBot(bot, message, md5: Union[str, int]) -> bool:
                 chat_id=int(log.LOG_CHANNEL), message_ids=int(md5)
             )
             if getMSG.empty or getMSG.media != MessageMediaType.PHOTO:
-                return await messaage.reply(trCHUNK["old"])
+                return await message.reply(trCHUNK["old"])
             md5 = getMSG.caption.splitlines()[0].split(":")[1].strip()
 
         if await work.work(message, "check", True):

@@ -5,6 +5,7 @@
 # │        © 2026 RoxyBasicNeedBot. All Rights Reserved.        │
 # └─────────────────────────────────────────────────────────────┘
 
+import asyncio
 import fitz
 from tracer import tracer
 from sentinel import *
@@ -47,7 +48,9 @@ async def messagePDF(
             if doc.page_count >= 3:
                 await dlMSG.pin(disable_notification=True, both_sides=True)
             for page in doc:
-                pageNo = int(str(page).split(" ")[1]) + 1
+                # page.number is the stable 0-based API - parsing str(page)
+                # breaks whenever PyMuPDF changes its Page.__str__ format.
+                pageNo = page.number + 1
                 pdfText = page.get_text()
                 # Sanitize text to remove invalid UTF-8 surrogate characters
                 pdfText = sanitize_text(pdfText)

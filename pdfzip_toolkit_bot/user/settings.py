@@ -477,7 +477,8 @@ async def unzip_passwords_command(client: RoxyBot, message: Message):
         return
     rows = [[InlineKeyboardButton(f"\U0001F5D1 #{i + 1}", callback_data=f"uzpwd_del_{i}")] for i in range(len(saved))]
     rows.append([InlineKeyboardButton("\U0001F5D1 Clear all", callback_data="uzpwd_clear")])
-    masked = "\n".join(f"{i + 1}. {'\u2022' * min(len(p) or 1, 10)}" for i, p in enumerate(saved))
+    _dot = "\u2022"
+    masked = "\n".join(f"{i + 1}. {_dot * min(len(p) or 1, 10)}" for i, p in enumerate(saved))
     await message.reply_text(
         f"\U0001F510 <b>Your saved /unzip passwords</b>\n\n<blockquote>{masked}</blockquote>\n\n"
         f"Tap a number to delete it, or clear them all.",

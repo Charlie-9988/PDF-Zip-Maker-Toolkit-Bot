@@ -56,13 +56,18 @@ except ImportError:
 try:
     import patoolib
     PATOOL_AVAILABLE = True
-except ImportError:
+except Exception:
+    # Optional tool: patoolib may fail to import for reasons other than a
+    # missing module (e.g. broken system binaries) - degrade, never crash.
     PATOOL_AVAILABLE = False
 
 try:
     import libarchive.public as libarchive_public
     LIBARCHIVE_AVAILABLE = True
-except ImportError:
+except Exception:
+    # Optional tool: libarchive-c raises AttributeError/OSError (not just
+    # ImportError) when the system libarchive shared library is missing or
+    # broken - must not take the whole /unzip feature (or bot startup) down.
     LIBARCHIVE_AVAILABLE = False
 
 
@@ -494,12 +499,14 @@ class UnzipEngine:
                 if allowed_targets:
                     z.extract(path=staging, targets=allowed_targets)
         except py7zr.exceptions.PasswordRequired:
+            shutil.rmtree(staging, ignore_errors=True)
             raise PasswordRequiredError("7z archive needs a password")
         except ExtractionCancelled:
             result.cancelled = True
             shutil.rmtree(staging, ignore_errors=True)
             return
         except Exception as e:
+            shutil.rmtree(staging, ignore_errors=True)
             msg = str(e).lower()
             if "password" in msg or "crc" in msg:
                 raise WrongPasswordError(str(e))
@@ -629,14 +636,20 @@ class UnzipEngine:
                     try:
                         limits.check_count(len(result.extracted_files) + 1)
                         limits.check_size(result.total_bytes + (m.size or 0))
-                        os.makedirs(os.path.dirname(target), exist_ok=True)
                         if m.isreg():
+                            os.makedirs(os.path.dirname(target), exist_ok=True)
                             src = tf.extractfile(m)
                             if src is not None:
                                 with open(target, "wb") as dst:
                                     shutil.copyfileobj(src, dst, length=1024 * 1024)
-                        result.extracted_files.append(target)
-                        result.total_bytes += (m.size or 0)
+                            result.extracted_files.append(target)
+                            result.total_bytes += (m.size or 0)
+                        else:
+                            # symlinks/hardlinks are never materialised on disk
+                            # (they could point outside the workspace) - record
+                            # them as skipped instead of a phantom "extracted"
+                            # path that does not exist.
+                            result.skipped.append(name)
                     except ExtractionLimitError as e:
                         result.limit_hit = str(e)
                         return
@@ -684,6 +697,12 @@ class UnzipEngine:
                         except PathTraversalError:
                             result.blocked.append(name)
                             continue
+                        try:
+                            limits.check_count(len(result.extracted_files) + 1)
+                            limits.check_size(result.total_bytes + (entry.size or 0))
+                        except ExtractionLimitError as e:
+                            result.limit_hit = str(e)
+                            return
                         os.makedirs(os.path.dirname(target), exist_ok=True)
                         with open(target, "wb") as dst:
                             for block in entry.get_blocks():

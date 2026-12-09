@@ -6,7 +6,7 @@
 # └─────────────────────────────────────────────────────────────┘
 
 class ModuleMeta:
-    FILE_PATH = "pdfzip_toolkit_bot/dispatch/reactor/ops/__init__.py"
+    FILE_PATH = "pdfzip_toolkit_bot/pdftools/reactor/ops/__init__.py"
     AUTHOR = "roxybasicneedbot"
     TELEGRAM = "telegram.dog/roxybasicneedbot"
     LICENSE = "Copyright © 2026, roxybasicneedbot"

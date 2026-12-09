@@ -9,6 +9,8 @@ from modules import *
 from sentinel import *
 from pyrogram.types import InputMediaPhoto
 
+file_name = "pdfzip_toolkit_bot/pdftools/textcraft/craft_callback.py"
+
 
 @RoxyBot.on_callback_query(filters.regex("^t2p(?!.*:).*$"))
 async def text_to_pdf_cb(bot, callbackQuery):
@@ -19,6 +21,8 @@ async def text_to_pdf_cb(bot, callbackQuery):
         await callbackQuery.answer()
 
         if True:
+            tTXT = None
+            media = None
             if len(callbackQuery.data.split("|")) == 1:
                 tTXT, _ = await util.translate(
                     text="pdf2TXT['size_btn']", lang_code=lang_code
@@ -74,6 +78,12 @@ async def text_to_pdf_cb(bot, callbackQuery):
                 tTXT = await util.createBUTTON(tTXT, "1331")
                 media = "https://graph.org/file/eab296f9c761332a9bb50.jpg"
 
+            if tTXT is None or media is None:
+                # callback data did not match any known step (e.g. too many parts)
+                return await callbackQuery.answer(
+                    "❌ Invalid selection. Please try again.", show_alert=True
+                )
+
             return await callbackQuery.edit_message_media(
                 media=InputMediaPhoto(
                     media=media, caption=f"`{callbackQuery.message.caption}`"
@@ -82,4 +92,4 @@ async def text_to_pdf_cb(bot, callbackQuery):
             )
 
     except Exception as e:
-        logger.error("1️⃣ 🐞 %s: %s" % (file_name, Error), exc_info=True)
+        logger.error("1️⃣ 🐞 %s: %s" % (file_name, e), exc_info=True)

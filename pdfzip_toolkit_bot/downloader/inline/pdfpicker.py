@@ -7,7 +7,7 @@
 
 from . import *
 from pyrogram.types import InputMediaDocument
-file_name = "pdfzip_toolkit_bot/dispatch/inline/pdfpicker.py"
+file_name = "pdfzip_toolkit_bot/downloader/inline/pdfpicker.py"
 
 
 async def download(current, total, bot, callbackQuery):
@@ -29,7 +29,7 @@ async def download(current, total, bot, callbackQuery):
         logger.debug("🐞 %s: %s" % (file_name, e))
     except errors.FloodWait as e:
         logger.debug("🐞 %s: %s" % (file_name, e))
-        await asyncio.sleep(e.x)
+        await asyncio.sleep(e.value)
     except Exception as e:
         logger.debug("🐞 %s: %s" % (file_name, e))
 

@@ -942,8 +942,17 @@ async def begin_extraction(client: RoxyBot, message: Message, session: UnzipSess
         await _send_tool_missing(message, session.archive_kind, e)
         await cancel_unzip_session(session.user_id)
         return
-    except (WrongPasswordError, CorruptArchiveError) as e:
+    except (WrongPasswordError, PasswordRequiredError, CorruptArchiveError) as e:
         await status_msg.edit_text(f"\u274C {e}")
+        await cancel_unzip_session(session.user_id)
+        return
+    except Exception as e:
+        # never leave the status message spinning on an unexpected engine error
+        logger.error(f"/unzip extraction failed: {e}", exc_info=True)
+        try:
+            await status_msg.edit_text(f"\u274C Extraction failed: {e}")
+        except Exception:
+            pass
         await cancel_unzip_session(session.user_id)
         return
 
@@ -1018,6 +1027,17 @@ async def _process_next_queued(client: RoxyBot, message: Message, user_id: int, 
     if next_message:
         await next_message.reply_text("\U0001F504 <b>Starting the next queued archive...</b>")
         await start_unzip_from_message(client, next_message)
+    elif next_item.get("path"):
+        # queued from start_unzip_from_local_file (no source message to
+        # reply to) - tell the user instead of silently dropping it.
+        try:
+            await client.send_message(
+                chat_id,
+                f"\u23F8 Queued file <code>{next_item.get('name') or 'archive'}</code> was not "
+                "processed automatically - send /unzip again to extract it.",
+            )
+        except Exception as e:
+            logger.warning(f"Could not notify user about dropped queue item: {e}")
 
 
 # ======================================================================

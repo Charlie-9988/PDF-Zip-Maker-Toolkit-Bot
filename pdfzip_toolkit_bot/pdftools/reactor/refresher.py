@@ -15,6 +15,7 @@ from core.nexus import settings
 from .ops.pdf_deeplink import decode
 from user.groupdoc import gDOC
 from downloader.inline.openinbot import openInBot
+from downloader.fetcher import unified_url_handler
 from pyrogram.types import InlineKeyboardMarkup, InlineKeyboardButton
 
 
@@ -73,8 +74,9 @@ async def _refresh(bot, callbackQuery):
                 lang_code=lang_code,
                 order=2121,
             )
-            await callbackQuery.edit_message_caption(
-                caption=tTXT.format(callbackQuery.from_user.mention, myID[0].mention),
+            await render.edit_ui(
+                callbackQuery,
+                tTXT.format(callbackQuery.from_user.mention, myID[0].mention),
                 reply_markup=tBTN,
             )
             tTXT, tBTN = await util.translate(
@@ -101,7 +103,7 @@ async def _refresh(bot, callbackQuery):
 
         elif reply_msg.text:
             await callbackQuery.message.delete()
-            return await _url(bot, reply_msg)
+            return await unified_url_handler(bot, reply_msg)
 
     except Exception as Error:
         logger.debug(f"Error in refresher: {Error}")

@@ -232,7 +232,7 @@ async def _aio(bot, callbackQuery):
                 )
                 try:
                     await input_str.reply_to_message.delete()
-                except:
+                except Exception:
                     pass
                 await input_str.delete()
 
@@ -316,7 +316,7 @@ async def _aio(bot, callbackQuery):
                 )
                 try:
                     await input_str.reply_to_message.delete()
-                except:
+                except Exception:
                     pass
                 await input_str.delete()
 

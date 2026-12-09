@@ -8,7 +8,7 @@
 from . import *
 from core.nexus import settings
 from .fallback import default_ans, search
-file_name = "pdfzip_toolkit_bot/dispatch/inline/searcher.py"
+file_name = "pdfzip_toolkit_bot/downloader/inline/searcher.py"
 from pyrogram.types import (
     InlineQueryResultPhoto,
     InlineQueryResultCachedDocument,

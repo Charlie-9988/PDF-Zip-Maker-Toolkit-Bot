@@ -61,15 +61,25 @@ class DialogStream:
                 logger.error(f"Error in DialogStream.ask: {e}")
                 return None
 
-    def resolve_response(self, client, chat_id: int, message: Message) -> bool:
+    async def resolve_response(self, client, chat_id: int, message: Message) -> bool:
         if chat_id in self._conversations:
             conv = self._conversations[chat_id]
             fut = conv["future"]
             fil = conv["filters"]
-            
+
             if not fut.done():
                 try:
-                    if fil is None or fil(client, message):
+                    matched = True
+                    if fil is not None:
+                        # pyrogram filters are async callables - awaiting a
+                        # coroutine without awaiting it would always be truthy
+                        # and silently bypass the filter. Support plain sync
+                        # callables too.
+                        result = fil(client, message)
+                        if asyncio.iscoroutine(result):
+                            result = await result
+                        matched = bool(result)
+                    if matched:
                         fut.set_result(message)
                         return True
                 except Exception as e:
@@ -85,5 +95,5 @@ def setup_conversation_handler(client):
     @client.on_message(filters.private & filters.incoming, group=-100)
     async def conv_handler(bot, message):
         chat_id = message.chat.id
-        if dialog.resolve_response(bot, chat_id, message):
+        if await dialog.resolve_response(bot, chat_id, message):
             message.stop_propagation()

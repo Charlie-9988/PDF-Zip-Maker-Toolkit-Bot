@@ -63,4 +63,4 @@ async def ocrPDF(input_file: str, cDIR: str) -> (bool, str):
     
     except Exception as e:
         logger.error(f"🐞 Error: {e}", exc_info=True)
-        return False, f"OCR failed: {str(Error)}"
+        return False, f"OCR failed: {str(e)}"

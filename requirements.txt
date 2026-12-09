@@ -11,7 +11,10 @@ TgCrypto>=1.2.3
 pytelegrambotapi>=4.11.0   # used by scriptorium.py (telebot helper)
 
 # ── Bot-to-bot bridge ────────────────────────────────────────────────────────
-aiogram>=3.7.0
+# <3.33: aiogram 3.33+/3.34 fails at import on Python 3.11 (our Docker base)
+# with "TypeError: unhashable type: 'FailFast'" from pydantic's FailFast used
+# in aiogram.types.rich_text_union's typing.Annotated union.
+aiogram>=3.7.0,<3.33
 
 # ── Archive engines (rule C12 / F / Phase 2 /unzip, rule N2) ─────────────
 pyzipper>=0.3.6             # AES-256/128 + ZipCrypto ZIP encryption + extraction
@@ -51,7 +54,7 @@ werkzeug>=3.0.0
 
 # ── Database layer ────────────────────────────────────────────────────────────────────
 motor>=3.3.0
-pymongo[srv]>=4.6.0
+pymongo>=4.6.0                 # dnspython (mongodb+srv://) is a core dep of pymongo 4.x
 
 # ── Utilities ────────────────────────────────────────────────────────────────────────
 python-dotenv>=1.0.0

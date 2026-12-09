@@ -123,12 +123,16 @@ async def pdfToImages(
                     convertedPages += 1
                     if convertedPages % 5 == 0:
                         if not await work.work(callbackQuery, "check", False):
-                            return await dlMSG.edit(
+                            await dlMSG.edit(
                                 text=text["_canceledAT"].format(
                                     convertedPages, len(imageList)
                                 ),
                                 reply_markup=canceled,
                             )
+                            # must keep the (isSuccess, output_file) contract -
+                            # returning the Message here broke the unpack in
+                            # mainboard's router with a TypeError.
+                            return "finished", "finished"
                     pix.save(f"{cDIR}/pgs/{pageNo}.jpg", jpg_quality=85)
 
                 directory = f"{cDIR}/pgs"
@@ -210,7 +214,7 @@ async def pdfToImages(
                                     media[callbackQuery.message.chat.id].append(
                                         InputMediaDocument(open(file, "rb"))
                                     )
-                        except:
+                        except Exception:
                             logger.error(f"Error sending media group: {e}")
                             raise e
                 

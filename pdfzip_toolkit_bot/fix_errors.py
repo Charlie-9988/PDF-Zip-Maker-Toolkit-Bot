@@ -2,8 +2,8 @@ import os
 import re
 
 directories = [
-    'dispatch/reactor/ops',
-    'dispatch/reactor'
+    'pdftools/reactor/ops',
+    'pdftools/reactor'
 ]
 
 pattern1 = re.compile(r'logger\.error\(\s*\"1️⃣ 🐞 %s: %s\" % \(file_name, Error\),\s*exc_info=True\s*\)')

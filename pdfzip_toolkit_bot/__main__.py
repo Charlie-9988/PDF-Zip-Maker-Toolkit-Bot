@@ -160,6 +160,50 @@ class PdfZipToolkitBotApp(RoxyBot):
         setup_conversation_handler(self)
         logger.info("✅ Conversation handler setup complete")
 
+        # ── Update visibility (diagnostics) ─────────────────────────────
+        # One log line for EVERY incoming update, at group -1001 so it runs
+        # before sentinel/pipeline's global gate at -1000 (same group would
+        # be mutually exclusive with it) and before the conversation handler
+        # at -100. It never stops propagation.
+        from pyrogram.handlers import RawUpdateHandler
+
+        async def _log_incoming_update(client, update, users, chats):
+            try:
+                parts = [type(update).__name__]
+                msg = (
+                    getattr(update, "message", None)
+                    or getattr(update, "edited_message", None)
+                    or getattr(update, "editable_message", None)
+                )
+                if msg is not None:
+                    peer = getattr(msg, "peer_id", None)
+                    peer_id = (
+                        getattr(peer, "channel_id", None)
+                        or getattr(peer, "chat_id", None)
+                        or getattr(peer, "user_id", None)
+                    )
+                    text = (
+                        getattr(msg, "text", None)
+                        or getattr(msg, "caption", None)
+                        or ""
+                    ).replace("\n", " ")[:120]
+                    sender = getattr(getattr(msg, "from_id", None), "user_id", None)
+                    parts.append(f"chat={peer_id} from={sender} text={text!r}")
+                cb = getattr(update, "callback_query", None)
+                if cb is not None:
+                    parts.append(
+                        "cb_user={} data={!r}".format(
+                            getattr(getattr(cb, "from_user", None), "id", None),
+                            getattr(cb, "data", None),
+                        )
+                    )
+                logger.info("📥 " + " | ".join(parts))
+            except Exception:
+                logger.debug("update-logger failed", exc_info=True)
+
+        self.add_handler(RawUpdateHandler(_log_incoming_update), group=-1001)
+        logger.info("✅ Update logger armed (group -1001)")
+
         # Explicitly import every handler package that is NOT under the
         # "pdftools" plugin-scan root (rule G: one entry point, no feature
         # silently skipped because it lives outside the auto-scanned folder).
@@ -190,6 +234,17 @@ class PdfZipToolkitBotApp(RoxyBot):
         import user.groupdoc              # /analyse /check (groups)
         import user.groupwelcome          # group welcome
         import bridge                     # B2B bridge (aiogram nexus + webhook relay)
+
+        # Class-level @RoxyBot.on_* decorators only stash handlers on
+        # func.handlers; Pyrogram consumes that stash ONLY for plugin-root
+        # modules ("pdftools"). Wire up everything imported above - without
+        # this the bot booted cleanly but had NO /start, /lang, settings,
+        # /unzip, admin or gate handlers at all (23 vs ~116 registered).
+        from sentinel.handlerreg import register_deferred_handlers
+        _deferred = register_deferred_handlers(self)
+        logger.info(
+            f"✅ Registered {_deferred} deferred handlers from explicitly imported modules"
+        )
 
         myID.append(await self.get_me())
         await set_bot_commands(self)

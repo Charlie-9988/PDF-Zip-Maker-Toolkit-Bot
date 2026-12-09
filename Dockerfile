@@ -10,6 +10,22 @@ WORKDIR /app
 #   libmagic1           -> PDF BOT (compression / OCR / office conversion)
 #   p7zip-full, unrar, libarchive-dev, ffmpeg -> ZIP BOT archive engine +
 #                                                 Phase-2 /unzip extractor
+#
+# NOTE: `unrar` (the RAR/RAR5 + password extractor used by rarfile) is in
+# Debian's *non-free* component, which python:3.11-bookworm does not enable.
+# Without the step below apt fails with:
+#   "Package 'unrar' has no installation candidate"
+# The first RUN adds `contrib non-free` to the apt sources (bookworm uses the
+# deb822 file /etc/apt/sources.list.d/debian.sources; the sources.list branch
+# covers older/legacy base images).
+RUN if [ -f /etc/apt/sources.list.d/debian.sources ]; then \
+        sed -i 's/^Components: main$/Components: main contrib non-free/' \
+            /etc/apt/sources.list.d/debian.sources; \
+    fi && \
+    if [ -f /etc/apt/sources.list ]; then \
+        sed -i -E '/^deb / s/ main$/ main contrib non-free/' /etc/apt/sources.list; \
+    fi
+
 RUN apt-get update && \
     apt-get install -y --no-install-recommends \
         ocrmypdf \

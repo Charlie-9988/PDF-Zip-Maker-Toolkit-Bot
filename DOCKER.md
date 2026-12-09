@@ -67,6 +67,10 @@ works out of the box:
 | `p7zip-full`, `unrar`, `libarchive-dev`, `libarchive13` | Archive creation + `/unzip` extraction |
 | `ffmpeg` | `/unzip` video thumbnails/durations |
 
+> **Note:** `unrar` is in Debian's *non-free* repo, so the Dockerfile enables `contrib non-free` in the
+> apt sources (first `RUN` step) before installing packages. Without it the build fails with
+> `Package 'unrar' has no installation candidate`.
+
 ## 🚀 Deploy to cloud
 
 ### Railway

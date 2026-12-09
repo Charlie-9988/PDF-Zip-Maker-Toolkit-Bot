@@ -14,16 +14,16 @@
 
 ## 1. Project status
 
-- `python -m compileall` over the whole `ROXYBASICNEEDBOT/` package: **PASSED**, 0 errors, 155 files.
+- `python -m compileall` over the whole `pdfzip_toolkit_bot/` package: **PASSED**, 0 errors, 155 files.
 - Static local-import resolution check (every `import x.y.z` / `from x.y.z import ...` whose top
   package is one of this project's own packages, resolved against the actual file tree): **PASSED**,
   0 unresolved references.
-- A true runtime dry-import (`python -c "import ROXYBASICNEEDBOT"`) could **not** be executed in
+- A true runtime dry-import (`python -c "import pdfzip_toolkit_bot"`) could **not** be executed in
   this sandbox because third-party runtime dependencies (kurigram/pyrogram, motor, flask, PyMuPDF,
   pyzipper, py7zr, aiogram, psutil, hachoir, ...) are not installed in the authoring sandbox. The
   compileall + static-import pass is the strongest check available here; run
-  `pip install -r requirements.txt && python -m ROXYBASICNEEDBOT` (or `python __main__.py` from
-  inside `ROXYBASICNEEDBOT/`) in a real environment with the requirements installed to do the full
+  `pip install -r requirements.txt && python -m pdfzip_toolkit_bot` (or `python __main__.py` from
+  inside `pdfzip_toolkit_bot/`) in a real environment with the requirements installed to do the full
   runtime check before deploying.
 
 ---
@@ -39,7 +39,7 @@ PDF-Zip-Maker-Toolkit-Bot/
 ├── start.sh                    (merged)
 ├── .env.example                (merged, rule E)
 ├── LICENSE                     (GPL v3, copied verbatim from PDF BOT)
-└── ROXYBASICNEEDBOT/
+└── pdfzip_toolkit_bot/
     ├── __main__.py              (ONE entry point, ONE Client instance)
     ├── tracer.py, scriptorium.py, project_map.py, patcher_urls.py,
     │   fix_errors.py, formatter_blockquote.py, formatter_italic.py, syncer.py
@@ -740,8 +740,8 @@ was fixed and the script was re-run until clean:
    claimed "35 variables" not match the table's row count — fixed by adding both as explicit rows.
 6. The Python-file-count claim ("166") initially failed against a fresh count of **167** files
    because the validator was (correctly) counting `validate_readme.py` itself, which lives at the
-   project root, not inside `ROXYBASICNEEDBOT/`. Fixed by scoping both the README's claim and the
-   validator's count to `ROXYBASICNEEDBOT/` specifically (the actual bot package), which is also the
+   project root, not inside `pdfzip_toolkit_bot/`. Fixed by scoping both the README's claim and the
+   validator's count to `pdfzip_toolkit_bot/` specifically (the actual bot package), which is also the
    more precise and honest way to state that number.
 7. The first version of the feature-matrix cross-check (d) was written against an assumed
    `A1./B1./N1.` bullet-list format that does not actually exist in `FEATURE_MATRIX.md` — that
@@ -772,7 +772,7 @@ effect, in line with this phase's "documentation, assets, validation, and packag
 2. **Left unchanged, noted here instead:** `core/nexus.py`'s `BotSettings` class still has an
    inline comment reading `"/unzip Phase-2 placeholders (rule N8) — not wired up until the /unzip
    feature is built"` next to those same four settings. This is a code comment, not user-facing
-   documentation, and editing it would mean touching a file inside `ROXYBASICNEEDBOT/` during a
+   documentation, and editing it would mean touching a file inside `pdfzip_toolkit_bot/` during a
    phase explicitly scoped to avoid code changes — so it was deliberately left as-is and is flagged
    here as a cosmetic, zero-behavioural-impact inconsistency for a future pass.
 

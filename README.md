@@ -119,7 +119,7 @@ signs PDFs, and anyone who just wants a reliable way to zip/unzip files directly
 
 | 📊 Metric | 🔢 Count | Source |
 |---|---|---|
-| Python source files | **166** | counted directly in `ROXYBASICNEEDBOT/` at merge time |
+| Python source files | **166** | counted directly in `pdfzip_toolkit_bot/` at merge time |
 | Dedicated PDF-operation modules | **43** (44+ distinct operations) | `pdftools/reactor/ops/*.py` |
 | Archive formats you can **create** | **4** — ZIP, TAR, TAR.GZ, 7z | `archive/engine.py` |
 | Archive type families `/unzip` can **extract** | **11** — ZIP, 7z, RAR/RAR5, TAR, TAR.GZ, TAR.BZ2, TAR.XZ, GZ, BZ2, XZ, ISO | `archive/unzip/detect.py` |
@@ -876,7 +876,7 @@ cd PDF-Zip-Maker-Toolkit-Bot
 python -m venv venv && source venv/bin/activate
 pip install -r requirements.txt
 cp .env.example .env   # fill in your credentials
-cd ROXYBASICNEEDBOT && python __main__.py
+cd pdfzip_toolkit_bot && python __main__.py
 ```
 
 See [`QUICKSTART.md`](QUICKSTART.md) for the full 5-minute setup walkthrough.
@@ -986,7 +986,7 @@ python -m venv venv
 venv\Scripts\activate
 pip install -r requirements.txt
 copy .env.example .env
-cd ROXYBASICNEEDBOT
+cd pdfzip_toolkit_bot
 python __main__.py
 ```
 
@@ -1002,7 +1002,7 @@ cd PDF-Zip-Maker-Toolkit-Bot
 python3.11 -m venv venv && source venv/bin/activate
 pip install -r requirements.txt
 cp .env.example .env
-cd ROXYBASICNEEDBOT && python __main__.py
+cd pdfzip_toolkit_bot && python __main__.py
 ```
 
 ### macOS
@@ -1014,7 +1014,7 @@ cd PDF-Zip-Maker-Toolkit-Bot
 python3.11 -m venv venv && source venv/bin/activate
 pip install -r requirements.txt
 cp .env.example .env
-cd ROXYBASICNEEDBOT && python __main__.py
+cd pdfzip_toolkit_bot && python __main__.py
 ```
 
 <img src="assets/divider.svg" width="100%" height="8" alt="animated gradient divider" />
@@ -1033,7 +1033,7 @@ PDF-Zip-Maker-Toolkit-Bot/
 ├── LICENSE                     GPL v3 (from PDF BOT)
 ├── assets/                     SVG banner, dividers, typing, footer, workflow, architecture, icons/
 ├── docs/                       ARCHITECTURE.md, OPERATIONS_GUIDE.md, RESEARCH_GUIDE.md
-└── ROXYBASICNEEDBOT/           the single package, single entry point
+└── pdfzip_toolkit_bot/         the single package, single entry point
     ├── __main__.py             ONE Client instance (PdfZipToolkitBotApp)
     ├── core/                   config (nexus.py), i18n + 17 langs, ledger, signals, betapass
     ├── ledger/                 MongoDB safebox (Motor) + cache

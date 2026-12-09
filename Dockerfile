@@ -54,6 +54,6 @@ RUN chmod +x start.sh
 # PYTHONPATH includes the package dir itself so the flat-module imports used
 # throughout both source bots (e.g. "from core.nexus import settings",
 # "from tracer import logger") keep working unchanged after the merge.
-ENV PYTHONPATH="/app:/app/ROXYBASICNEEDBOT"
+ENV PYTHONPATH="/app:/app/pdfzip_toolkit_bot"
 
 CMD ["/bin/bash", "start.sh"]

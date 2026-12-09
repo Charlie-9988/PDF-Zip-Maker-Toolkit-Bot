@@ -16,7 +16,7 @@ merged `pdftools/`, `archive/`, and `archive/unzip/` packages.
 
 - ✅ `.env` has `API_ID`, `API_HASH`, `BOT_TOKEN`, `MONGODB_URI` filled in
 - ✅ `pip install -r requirements.txt` completed with no errors
-- ✅ `python -m compileall ROXYBASICNEEDBOT` reports no syntax errors
+- ✅ `python -m compileall pdfzip_toolkit_bot` reports no syntax errors
 - ✅ MongoDB Atlas IP allowlist includes your server (or `0.0.0.0/0` for testing)
 
 ## Common issues
@@ -53,6 +53,12 @@ Some archive families need an optional system binary:
 The Docker image already installs all of these — see [DOCKER.md](DOCKER.md). On a manual install,
 add the missing system package and restart.
 
+**Docker / Railway build fails with `Package 'unrar' has no installation candidate`?**
+`unrar` lives in Debian's *non-free* repository, which the `python:3.11-bookworm` base image does not
+enable. The `Dockerfile` in this repo already adds `contrib non-free` to the apt sources before
+installing it — if you edited or replaced the Dockerfile, keep that first `RUN` step. (On a Debian VPS
+enable `non-free` in `/etc/apt/sources.list.d/debian.sources`; on Ubuntu enable `multiverse`.)
+
 ### 4. PDF operations fail (compress/OCR/convert)
 
 - **Compress fails** → Ghostscript isn't installed or isn't on `PATH`.
@@ -71,7 +77,7 @@ add the missing system package and restart.
 
 Check the package layout is intact:
 ```
-ROXYBASICNEEDBOT/
+pdfzip_toolkit_bot/
 ├── __main__.py
 ├── core/ ledger/ sentinel/ archive/ pdftools/ downloader/ admin/ user/ bridge/ pulse/
 ```
@@ -101,7 +107,7 @@ curl http://localhost:8080/ping
 import logging
 logging.basicConfig(level=logging.DEBUG)
 ```
-Add near the top of `ROXYBASICNEEDBOT/__main__.py` to see every incoming update.
+Add near the top of `pdfzip_toolkit_bot/__main__.py` to see every incoming update.
 
 ### 10. Complete reset
 
@@ -109,7 +115,7 @@ Add near the top of `ROXYBASICNEEDBOT/__main__.py` to see every incoming update.
 rm -f *.session*
 pip uninstall -y pyrogram pyrofork kurigram
 pip install -r requirements.txt
-cd ROXYBASICNEEDBOT && python __main__.py
+cd pdfzip_toolkit_bot && python __main__.py
 ```
 
 ## Still stuck?

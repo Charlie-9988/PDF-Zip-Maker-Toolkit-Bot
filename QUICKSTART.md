@@ -46,11 +46,11 @@ OWNER_ID=your_telegram_user_id
 
 ```bash
 pip install -r requirements.txt
-cd ROXYBASICNEEDBOT
+cd pdfzip_toolkit_bot
 python __main__.py
 ```
 
-(Or, equivalently, `PYTHONPATH="$PWD:$PWD/ROXYBASICNEEDBOT" python -m ROXYBASICNEEDBOT` from the
+(Or, equivalently, `PYTHONPATH="$PWD:$PWD/pdfzip_toolkit_bot" python -m pdfzip_toolkit_bot` from the
 project root — this is exactly what the Docker image does.)
 
 ## 📱 Testing your bot

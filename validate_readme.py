@@ -47,7 +47,7 @@ def run_validation(build_dir, feature_matrix_path=None):
     warnings = []
 
     README = os.path.join(build_dir, "README.md")
-    ROX = os.path.join(build_dir, "ROXYBASICNEEDBOT")
+    ROX = os.path.join(build_dir, "pdfzip_toolkit_bot")
 
     with open(README, encoding="utf-8") as f:
         content = f.read()
@@ -207,7 +207,7 @@ def run_validation(build_dir, feature_matrix_path=None):
         ("17", real_langs, "interface languages"),
         ("36", real_cmd_keywords, "total command keywords incl. aliases"),
         ("35", real_env_vars, "documented environment variables"),
-        ("166", py_files, "Python source files in ROXYBASICNEEDBOT/"),
+        ("166", py_files, "Python source files in pdfzip_toolkit_bot/"),
     ]
     mismatch = [c for c in claims if str(c[1]) != c[0]]
     if mismatch:

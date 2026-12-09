@@ -45,6 +45,7 @@ aspose-words>=24.1.0        # optional - word2pdf fallback, degrades gracefully 
 aiohttp>=3.9.0
 aiofiles>=23.0.0
 requests>=2.31.0
+cloudscraper>=1.2.71           # LibGen search (downloader/bibliosearch/finder.py) - was missing
 flask>=3.0.0
 werkzeug>=3.0.0
 

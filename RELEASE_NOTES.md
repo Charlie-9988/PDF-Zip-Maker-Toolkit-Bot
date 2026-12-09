@@ -59,7 +59,7 @@ full feature-by-feature audit of what was kept from which bot.
 ## Verified operations inventory (43 files)
 
 ```
-ROXYBASICNEEDBOT/pdftools/reactor/ops/
+pdfzip_toolkit_bot/pdftools/reactor/ops/
 ├── pdf_2in1.py        ├── pdf_flatten.py     ├── pdf_rotate.py
 ├── pdf_2in1h.py       ├── pdf_footer.py      ├── pdf_saturate.py
 ├── pdf_3in1.py        ├── pdf_format.py      ├── pdf_sign.py
@@ -76,7 +76,7 @@ ROXYBASICNEEDBOT/pdftools/reactor/ops/
 ├── pdf_encrypt.py     ├── pdf_rename.py      └── pdf_zoom.py
 └── pdf_extract.py
 
-ROXYBASICNEEDBOT/archive/unzip/     (NEW in this merge)
+pdfzip_toolkit_bot/archive/unzip/     (NEW in this merge)
 ├── __init__.py  ├── delivery.py  ├── detect.py  ├── engine.py
 ├── handlers.py  ├── passwords.py ├── safety.py  ├── state.py
 ├── strings.py   └── tree.py
@@ -89,7 +89,7 @@ git clone https://github.com/YOUR_GITHUB_USER/YOUR_REPO.git
 cd PDF-Zip-Maker-Toolkit-Bot
 pip install -r requirements.txt
 cp .env.example .env
-cd ROXYBASICNEEDBOT && python __main__.py
+cd pdfzip_toolkit_bot && python __main__.py
 ```
 
 ## Contributors & acknowledgments

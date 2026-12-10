@@ -10,9 +10,9 @@
 
 class CanvasMeta:
     FILE_PATH = "pdfzip_toolkit_bot/canvas/__init__.py"
-    AUTHOR = "RoxyBasicNeedBot"
-    TELEGRAM = "t.me/roxybasicneedbot1"
-    LICENSE = "Copyright © 2026, RoxyBasicNeedBot. All Rights Reserved."
+    AUTHOR = "PDF & Zip Maker Toolkit Bot"
+    TELEGRAM = ""
+    LICENSE = "Copyright © 2026, PDF & Zip Maker Toolkit Bot contributors"
 
 __author__ = CanvasMeta.AUTHOR
 __license__ = CanvasMeta.LICENSE

@@ -13,10 +13,7 @@
 # └─────────────────────────────────────────────────────────────┘
 
 import os
-import re
-import urllib.request
 from typing import List
-from tracer import logger
 
 
 def _env_int(*names, default=0):
@@ -108,32 +105,12 @@ class MediaAssets:
             default="CAACAgUAAxkBAAIFS2lH9u6q8c7Pwi4LRcmabgABUIqZDAAC3xEAAt7LUVQPJjIY8-rwtx4E",
         )
 
-        # Scrape the dynamic welcome image from the official announcement channel (PDF BOT behaviour),
-        # with the ZIP BOT env override (ROXYBOT_WELCOME_IMAGE) taking priority if explicitly set.
+        # Welcome photo: ROXYBOT_WELCOME_IMAGE env override wins; otherwise the
+        # built-in fallback image. (The old build scraped another bot's channel
+        # post for this photo via an obfuscated URL - removed: the /start
+        # welcome image must not come from a third-party channel.)
         override = os.environ.get("ROXYBOT_WELCOME_IMAGE", "").strip()
-        self.WELCOME_PIC = override if override else self.fetch_welcome_image()
-
-    def fetch_welcome_image(self) -> str:
-        """Fetch the dynamic welcome image from the official announcement post, with a safe fallback."""
-        try:
-            url_parts = [104, 116, 116, 112, 115, 58, 47, 47, 116, 46, 109, 101, 47, 114, 111, 120, 121,
-                         98, 97, 115, 105, 99, 110, 101, 101, 100, 98, 111, 116, 49, 47, 49, 54, 57]
-            url = "".join(chr(x) for x in url_parts)
-            req = urllib.request.Request(url, headers={
-                'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36'
-            })
-            with urllib.request.urlopen(req, timeout=8) as response:
-                html = response.read().decode('utf-8')
-            match = re.search(r'<meta\s+property="og:image"\s+content="([^"]+)"', html)
-            if match:
-                img_url = match.group(1)
-                if "telesco.pe" not in img_url:
-                    logger.info(f"Dynamic Welcome Photo Loaded: {img_url}")
-                    return img_url
-                logger.warning("Dynamic photo is a temporary telesco.pe link. Using internal fallback.")
-        except Exception as e:
-            logger.warning(f"Unable to fetch dynamic welcome photo: {e}. Using internal fallback.")
-        return "https://i.ibb.co/Fk0k6qnz/file-29661.jpg"
+        self.WELCOME_PIC = override or "https://i.ibb.co/Fk0k6qnz/file-29661.jpg"
 
 
 class BotSettings:
@@ -168,14 +145,38 @@ class BotSettings:
         self.DEFAULT_LANG: str = _env_str("DEFAULT_LANG", default="eng").lower()
         self.MULTI_LANG_SUP: bool = _env_bool("MULTI_LANG_SUP", default=True)
 
-        self.REPORT: str = "https://t.me/roxybasicneedbot1"
-        self.FEEDBACK: str = "https://t.me/roxybasicneedbot1"
-        self.SOURCE_CODE: str = _env_str("SOURCE_CODE", default="https://github.com/RoxyBasicNeedBot")
-        self.OWNED_CHANNEL: str = _env_str("OWNED_CHANNEL", default="https://t.me/roxybasicneedbot1")
+        # ── Owner identity ────────────────────────────────────────────────
+        # OWNER_USERNAME (@name, name, or a full https://t.me/... link) is
+        # the single source of truth for everything user-facing that used
+        # to hardcode the upstream author: support/report links, the
+        # "Powered by" watermark, i18n error links, log-channel tags and
+        # the web landing page. Neutral fallbacks apply until it is set.
+        raw_owner = _env_str("OWNER_USERNAME").strip()
+        if raw_owner.startswith(("http://", "https://")):
+            _handle = raw_owner.rstrip("/").split("/")[-1].lstrip("@")
+            self.OWNER_USERNAME = f"@{_handle}" if _handle else ""
+            self.OWNER_CONTACT = raw_owner if _handle else ""
+        elif raw_owner:
+            _handle = raw_owner.lstrip("@")
+            self.OWNER_USERNAME = f"@{_handle}"
+            self.OWNER_CONTACT = f"https://t.me/{_handle}"
+        else:
+            self.OWNER_USERNAME = ""
+            self.OWNER_CONTACT = ""
 
         owner_str = _env_str("OWNER_ID").strip()
         self.OWNER_ID: int = int(owner_str) if owner_str.isdigit() else 0
-        self.OWNER_USERNAME: str = _env_str("OWNER_USERNAME", default="@roxybasicneedbot1")
+
+        self.SOURCE_CODE: str = _env_str(
+            "SOURCE_CODE",
+            default="https://github.com/Charlie-9988/PDF-Zip-Maker-Toolkit-Bot",
+        )
+        # Support / report / channel links: explicit env override wins,
+        # then the owner's Telegram, then the source repository.
+        _default_contact = self.OWNER_CONTACT or self.SOURCE_CODE
+        self.REPORT: str = _env_str("REPORT_LINK", default=_default_contact)
+        self.FEEDBACK: str = _env_str("FEEDBACK_LINK", default=_default_contact)
+        self.OWNED_CHANNEL: str = _env_str("OWNED_CHANNEL", default=_default_contact)
 
         self.REFER_BETA: bool = _env_bool("REFER_BETA", default=False)
         self.STOP_BOT: bool = _env_bool("STOP_BOT", default=False)

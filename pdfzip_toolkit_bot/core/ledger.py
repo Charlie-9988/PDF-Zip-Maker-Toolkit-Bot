@@ -17,13 +17,17 @@ from typing import Any
 from pyrogram.types import Message
 from pyrogram.enums import ChatType
 from tracer import logger
+from core.nexus import settings
 
 class EventLedger:
     def __init__(self):
         self.LOG_CHANNEL = os.environ.get("LOG_CHANNEL", False)
         self.LOG_FILE = os.environ.get("LOG_FILE", False)
-        self.LOG_TEXT = "#newUser @roxybasicneedbot1/ROXYBASICNEEDBOT\n\nID: `{}`\nView Profile: {}"
-        self.LOG_TEXT_C = "#newChat @roxybasicneedbot1/ROXYBASICNEEDBOT\n\nID: `{}`\nGroup Title: {}\nTotal Users: {}\nUserName: {}"
+        # Log-channel tag: the operator's identity when OWNER_USERNAME is
+        # configured, neutral product name otherwise (never a third party).
+        _tag = settings.OWNER_USERNAME or "PdfZipToolkitBot"
+        self.LOG_TEXT = "#newUser " + _tag + "\n\nID: `{}`\nView Profile: {}"
+        self.LOG_TEXT_C = "#newChat " + _tag + "\n\nID: `{}`\nGroup Title: {}\nTotal Users: {}\nUserName: {}"
 
     async def newUser(self, bot_client: Any, message: Message, lang_code: str, referID: int) -> None:
         try:

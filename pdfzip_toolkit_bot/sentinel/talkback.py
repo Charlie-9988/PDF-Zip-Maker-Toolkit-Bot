@@ -20,7 +20,8 @@ class TalkBack:
     @staticmethod
     async def caption(data: str, args: list = None, lang_code: str = settings.DEFAULT_LANG) -> str:
         try:
-            watermark = "\n\n🤖 **Powered by @roxybasicneedbot1**"
+            identity = settings.OWNER_USERNAME or "PDF & Zip Maker Toolkit Bot"
+            watermark = f"\n\n🤖 **Powered by {identity}**"
             
             if data == "encrypt":
                 msg, _ = await translate(text="INDEX['encrypt_caption']", lang_code=lang_code)

@@ -14,6 +14,7 @@ from flask import Flask, jsonify, request
 import os
 import threading
 from tracer import logger
+from core.nexus import settings
 
 BOT_VERSION = "2.0.0"
 
@@ -47,7 +48,7 @@ class WebKeeper:
                             <p>✅ Bot is running successfully!</p>
                             <p>Version: {BOT_VERSION}</p>
                             <hr>
-                            <p><a href="https://t.me/roxybasicneedbot1" target="_blank">📱 Telegram</a></p>
+                            <p><a href="{settings.OWNED_CHANNEL}" target="_blank">📱 Telegram</a></p>
                         </div>
                     </body>
                 </html>

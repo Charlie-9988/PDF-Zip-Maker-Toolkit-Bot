@@ -113,7 +113,7 @@ STRINGS = \
           '🐉 `कोडेक त्रुटि` 🐉\n'
           '\n'
           '<blockquote>📩 समस्या की रिपोर्ट करें: '
-          'https://t.me/roxycontactbot</blockquote>',
+          '{{OWNER_CONTACT}}</blockquote>',
  'CODEC_CB': '❌ कोडेक में त्रुटि ❌',
  'COMPLETED': '😎पूरा 😎',
  'COMPLETED_SUCC': 'सफलतापूर्वक पूरा। 😎',
@@ -148,14 +148,14 @@ STRINGS = \
           'त्रुटि: `{}`\n'
           '\n'
           '<blockquote>📩 समस्या की रिपोर्ट करें: '
-          'https://t.me/roxycontactbot</blockquote>',
+          '{{OWNER_CONTACT}}</blockquote>',
  'ERROR_': 'उफ़, ऐसा लगता है जैसे कुछ ग़लत हो गया है। कृपया बाद में पुनः '
            'प्रयास करें।\n'
            '\n'
            '`त्रुटि:` {}\n'
            '\n'
            '<blockquote>📩 समस्या की रिपोर्ट करें: '
-           'https://t.me/roxycontactbot</blockquote>',
+           '{{OWNER_CONTACT}}</blockquote>',
  'ERROR_DB': 'डेटाबेस से डेटा पुनर्प्राप्त करते समय कुछ गलत हो गया',
  'EXIT': '`प्रक्रिया रद्द..` 😏',
  'FALSE': '🔴झूठा 🔴',
@@ -450,7 +450,7 @@ STRINGS = \
  'TXT2PDF': 'टेक्स्ट पीडीएफ बनाएं',
  'UNKNOWN_ERROR': 'दुर्भाग्य से, हमें एक त्रुटि का सामना करना पड़ा 😓\n'
                   '\n'
-                  '📩 समस्या की रिपोर्ट करें: https://t.me/roxycontactbot',
+                  '📩 समस्या की रिपोर्ट करें: {{OWNER_CONTACT}}',
  'UNSUPPORT': 'असमर्थित फ़ाइल..🙄`',
  'UPLOADING': 'अपलोड हो रहा है',
  'UPLOADING_AL': '`अपलोड हो रहा है: {}/{} पेज.. 🐬`',

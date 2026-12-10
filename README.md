@@ -56,7 +56,6 @@
 
 - [📖 Overview](#overview)
 - [✨ Feature Highlights](#feature-highlights)
-- [🧩 Detailed Features](#feature-highlights)
   - [🗄️ a. Archive Creator](#a-archive-creator)
   - [📂 b. Advanced Unzip / Extractor (`/unzip`)](#b-advanced-unzip-extractor-unzip)
   - [☁️ c. Smart Downloader](#c-smart-downloader)
@@ -119,13 +118,13 @@ signs PDFs, and anyone who just wants a reliable way to zip/unzip files directly
 
 | 📊 Metric | 🔢 Count | Source |
 |---|---|---|
-| Python source files | **166** | counted directly in `pdfzip_toolkit_bot/` at merge time |
+| Python source files | **167** | counted directly in `pdfzip_toolkit_bot/` at merge time |
 | Dedicated PDF-operation modules | **43** (44+ distinct operations) | `pdftools/reactor/ops/*.py` |
 | Archive formats you can **create** | **4** — ZIP, TAR, TAR.GZ, 7z | `archive/engine.py` |
 | Archive type families `/unzip` can **extract** | **11** — ZIP, 7z, RAR/RAR5, TAR, TAR.GZ, TAR.BZ2, TAR.XZ, GZ, BZ2, XZ, ISO | `archive/unzip/detect.py` |
 | Interface languages | **17** | `core/langs/*.py` |
 | Distinct commands | **28** (36 command keywords incl. aliases) | `sentinel/cmdvault.py` / `cmdlist.py` |
-| Documented environment variables | **35** | `.env.example` |
+| Documented environment variables | **37** | `.env.example` |
 | Hand-written SVG assets shipped | **54** (icons) + 8 (banner/divider/typing/footer/workflow/architecture) | `assets/` |
 
 </div>
@@ -760,34 +759,72 @@ Generated directly from the real command vault (`sentinel/cmdvault.py`) — noth
 > [!IMPORTANT]
 > **PDF tools need no command at all.** Just send a PDF and the inline action keyboard appears automatically (`pdftools/reactor/mainboard.py`).
 
+Commands are grouped by the **same feature areas (a–q)** used in
+[Feature Highlights](#feature-highlights) — every command appears in exactly one group.
+
 ### 👤 User Commands (22)
+
+#### 🚀 Getting started (core)
 
 | Command | What it does |
 |---|---|
-| `/start` | 🚀 Start the bot |
+| `/start` | 🚀 Start the bot / show the welcome panel |
 | `/help` | ❓ How to use the bot |
-| `/lang` | 🌐 Change interface language |
+| `/stats` | 📊 Bot statistics |
 | `/cancel` | ❌ Cancel current operation (alias: /refresh /clear /reset) |
-| `/delete` | 🗑 Clear images-to-PDF queue |
+
+#### 🗄️ a. Archive Creator · 🗂️ d. Queue & Folders
+
+| Command | What it does |
+|---|---|
 | `/create` | 📦 Create a ZIP / TAR / 7z archive |
-| `/unzip` | 🗜 Extract any archive (ZIP/7z/RAR/TAR/...) |
 | `/files` | 📁 View your file queue |
 | `/folder` | 📂 Toggle folder-structure mode |
+| `/delete` | 🗑 Clear images-to-PDF queue |
+
+#### 🗜️ b. Advanced Unzip / Extractor
+
+| Command | What it does |
+|---|---|
+| `/unzip` | 🗜 Extract any archive (ZIP/7z/RAR/TAR/...) |
+| `/unzippwds` | 🔐 Manage your saved /unzip passwords |
+
+#### 🖼️ e. Thumbnails, Captions & Rename
+
+| Command | What it does |
+|---|---|
 | `/rename` | ✏️ Set a default rename pattern |
 | `/addthumb` | 🖼 Add a custom thumbnail |
 | `/delthumb` | 🗑 Delete your custom thumbnail |
 | `/viewthumb` | 👁 View your custom thumbnail |
+
+#### 🔗 f. Share Links
+
+| Command | What it does |
+|---|---|
 | `/share` | 🔗 Create an expiring share link |
 | `/mylinks` | 📋 List your active share links |
-| `/unzippwds` | 🔐 Manage your saved /unzip passwords |
+
+#### 📄 g.–j. PDF, Photo & Text tools
+
+| Command | What it does |
+|---|---|
 | `/txt2pdf` | 📝 Convert text to PDF |
 | `/hd` | 🖼 High quality photo processing |
+
+> ☁️ **c. Downloader**, **k. Security**, **l. AIO Pipeline** and **j. inline search** need **no
+> command** — paste a URL, or use the inline keyboards that appear on every PDF.
+
+#### 🌐 m. Languages · 👥 n. Groups · ☕ p. Support
+
+| Command | What it does |
+|---|---|
+| `/lang` | 🌐 Change interface language |
+| `/analyse` | 🔍 Analyse a document (groups; alias: /check) |
 | `/beta` | 🔰 Become a beta user |
 | `/donate` | ☕ Support the bot with Stars |
-| `/analyse` | 🔍 Analyse a document (groups) |
-| `/stats` | 📊 Bot statistics |
 
-### 🛠️ Admin Commands (+6 more, shown only to admins)
+### 🛠️ Admin Commands — 🛡️ o. Admin & Protection (6, shown only to admins)
 
 | Command | What it does |
 |---|---|
@@ -840,20 +877,21 @@ Bot:  📄 report.pdf  •  12 pages  •  2.1 MB
 
 | Platform | Button |
 |---|---|
-| **Render** | [![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/YOUR_GITHUB_USER/YOUR_REPO) |
-| **Koyeb** | [![Deploy to Koyeb](https://www.koyeb.com/static/images/deploy/button.svg)](https://app.koyeb.com/deploy?type=git&repository=github.com/YOUR_GITHUB_USER/YOUR_REPO&branch=main&name=pdf-zip-maker-toolkit-bot) |
-| **Railway** | [![Deploy on Railway](https://railway.app/button.svg)](https://railway.app/new/template?template=https://github.com/YOUR_GITHUB_USER/YOUR_REPO) |
-| **Heroku** | [![Deploy to Heroku](https://img.shields.io/badge/Deploy%20to%20Heroku-430098?style=for-the-badge&logo=heroku&logoColor=white)](https://heroku.com/deploy?template=https://github.com/YOUR_GITHUB_USER/YOUR_REPO) |
+| **Render** | [![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/Charlie-9988/PDF-Zip-Maker-Toolkit-Bot) |
+| **Koyeb** | [![Deploy to Koyeb](https://www.koyeb.com/static/images/deploy/button.svg)](https://app.koyeb.com/deploy?type=git&repository=github.com/Charlie-9988/PDF-Zip-Maker-Toolkit-Bot&branch=main&name=pdf-zip-maker-toolkit-bot) |
+| **Railway** | [![Deploy on Railway](https://railway.app/button.svg)](https://railway.app/new/template?template=https://github.com/Charlie-9988/PDF-Zip-Maker-Toolkit-Bot) |
+| **Heroku** | [![Deploy to Heroku](https://img.shields.io/badge/Deploy%20to%20Heroku-430098?style=for-the-badge&logo=heroku&logoColor=white)](https://heroku.com/deploy?template=https://github.com/Charlie-9988/PDF-Zip-Maker-Toolkit-Bot) |
 
 > [!NOTE]
-> Replace `YOUR_GITHUB_USER/YOUR_REPO` with your actual GitHub path after you push this project —
+> Deploy buttons and clone URLs point at this repository
+> (`Charlie-9988/PDF-Zip-Maker-Toolkit-Bot`). If you are forking, replace that path with your own.
 > the one-click buttons above will not work until then. See [MERGE_REPORT.md](MERGE_REPORT.md) for
 > the full placeholder list.
 
 ### Docker (recommended)
 
 ```bash
-git clone https://github.com/YOUR_GITHUB_USER/YOUR_REPO.git
+git clone https://github.com/Charlie-9988/PDF-Zip-Maker-Toolkit-Bot.git
 cd PDF-Zip-Maker-Toolkit-Bot
 cp .env.example .env
 # edit .env with your credentials (see Configuration below)
@@ -871,7 +909,7 @@ sudo apt-get update && sudo apt-get install -y \
     ghostscript tesseract-ocr tesseract-ocr-eng libreoffice-nogui \
     libmagic1 p7zip-full unrar libarchive-dev libarchive13 ffmpeg
 
-git clone https://github.com/YOUR_GITHUB_USER/YOUR_REPO.git
+git clone https://github.com/Charlie-9988/PDF-Zip-Maker-Toolkit-Bot.git
 cd PDF-Zip-Maker-Toolkit-Bot
 python -m venv venv && source venv/bin/activate
 pip install -r requirements.txt
@@ -885,7 +923,13 @@ See [`QUICKSTART.md`](QUICKSTART.md) for the full 5-minute setup walkthrough.
 
 ## 🔧 Configuration
 
-All 35 environment variables are documented once in [`.env.example`](.env.example) (rule E of the merge spec). Copy it to `.env` and fill in your own values.
+All 37 environment variables are documented once in [`.env.example`](.env.example) (rule E of the merge spec). Copy it to `.env` and fill in your own values.
+
+> [!TIP]
+> **Make it yours:** set `OWNER_USERNAME` (e.g. `@yourname`) and every Contact-Admin / Support /
+> Report-issue link — in all 17 languages — plus the "Powered by" watermark, generated-PDF
+> metadata, log-channel tags and the web landing page will show **your** identity. Leave it empty
+> for neutral project branding.
 
 ### Required
 
@@ -902,7 +946,7 @@ All 35 environment variables are documented once in [`.env.example`](.env.exampl
 |---|---|---|---|---|
 | `DATABASE_NAME` | string | No | `pdfziptoolkitbot` | MongoDB database name. |
 | `OWNER_ID` | int | No | `—` | Your Telegram numeric user ID. |
-| `OWNER_USERNAME` | string | No | `@yourusername` | Your Telegram @username, shown in credits/support. |
+| `OWNER_USERNAME` | string | No | `—` | **Your identity**: `@name`, `name`, or a full `https://t.me/...` link. Drives every Contact-Admin / Support / Report-issue link, the "Powered by" watermark on processed files, generated-PDF metadata, log-channel tags and the web landing page. Empty = neutral project branding (no personal handle). |
 | `ADMINS` | int list | No | `—` | Space/comma-separated admin user IDs. `ADMIN_IDS` accepted as a legacy fallback. |
 | `LOG_CHANNEL` | int | No | `—` | Channel ID the bot logs events to. |
 | `LOG_FILE` | string | No | `log.txt` | Local log file path. |
@@ -923,8 +967,10 @@ All 35 environment variables are documented once in [`.env.example`](.env.exampl
 | `COFFEE` | bool | No | `True` | Show the coffee/donate button. |
 | `BRIDGE_TOKEN` | string | No | `—` | Shared secret for the aiogram B2B webhook bridge. |
 | `RENDER_URL` | string | No | `—` | Public URL to self-ping and prevent PaaS spin-down. |
-| `SOURCE_CODE` | URL | No | `github.com/YOUR_GITHUB_USER/YOUR_REPO` | Source code link shown in /help, /about. |
-| `OWNED_CHANNEL` | URL | No | `t.me/YOUR_CHANNEL` | Your updates channel link. |
+| `SOURCE_CODE` | URL | No | `github.com/Charlie-9988/PDF-Zip-Maker-Toolkit-Bot` | Source code link shown in /help, /about. |
+| `OWNED_CHANNEL` | URL | No | owner's Telegram, else source repo | Your updates channel link (Support-Channel button). |
+| `REPORT_LINK` | URL | No | owner's Telegram, else source repo | Overrides the Contact-Admin / report-issue link everywhere. |
+| `FEEDBACK_LINK` | URL | No | owner's Telegram, else source repo | Overrides the feedback link shown in support flows. |
 
 ### Extraction limits (`/unzip`)
 
@@ -980,7 +1026,7 @@ All 35 environment variables are documented once in [`.env.example`](.env.exampl
 winget install Python.Python.3.11
 winget install --id Ghostgum.gsview -e   REM or use the official Ghostscript installer
 winget install UB-Mannheim.TesseractOCR
-git clone https://github.com/YOUR_GITHUB_USER/YOUR_REPO.git
+git clone https://github.com/Charlie-9988/PDF-Zip-Maker-Toolkit-Bot.git
 cd PDF-Zip-Maker-Toolkit-Bot
 python -m venv venv
 venv\Scripts\activate
@@ -997,7 +1043,7 @@ sudo apt-get update && sudo apt-get install -y \
     python3.11 python3.11-venv ghostscript tesseract-ocr tesseract-ocr-eng \
     libreoffice-nogui libmagic1 p7zip-full unrar libarchive-dev libarchive13 ffmpeg
 
-git clone https://github.com/YOUR_GITHUB_USER/YOUR_REPO.git
+git clone https://github.com/Charlie-9988/PDF-Zip-Maker-Toolkit-Bot.git
 cd PDF-Zip-Maker-Toolkit-Bot
 python3.11 -m venv venv && source venv/bin/activate
 pip install -r requirements.txt
@@ -1009,7 +1055,7 @@ cd pdfzip_toolkit_bot && python __main__.py
 
 ```bash
 brew install python@3.11 ghostscript tesseract libreoffice ffmpeg p7zip
-git clone https://github.com/YOUR_GITHUB_USER/YOUR_REPO.git
+git clone https://github.com/Charlie-9988/PDF-Zip-Maker-Toolkit-Bot.git
 cd PDF-Zip-Maker-Toolkit-Bot
 python3.11 -m venv venv && source venv/bin/activate
 pip install -r requirements.txt
@@ -1049,16 +1095,31 @@ PDF-Zip-Maker-Toolkit-Bot/
     └── utils/                    reserved (see "Known limitations" in MERGE_REPORT.md)
 ```
 
-### Handler order (why it matters)
+### Handler registration & order (why it matters)
 
-1. **`sentinel/pipeline.py`** — the ONE global gate: ban check → force-sub check → stop-bot filter.
-   Runs before every other handler group, including `/unzip`'s.
-2. **Commands** — `/start`, `/help`, `/create`, `/unzip`, etc. registered via the command vault.
-3. **File receivers** — PDF → PDF action keyboard; archive-looking file → Unzip button; other
-   documents/media → archive queue.
-4. **Text-input states** — the archive `/create` flow, PDF prefs, textcraft, and `/unzip`'s
-   password/filter/rename prompts, gated by `sentinel/cmdlist.py` so a real command typed mid-flow
-   is never swallowed as free text.
+Handlers are wired in **two passes** at startup (`__main__.py::start`):
+
+1. **Plugin scan** — `load_plugins()` registers everything under `pdftools/` (22 handlers).
+2. **Deferred registration** — `sentinel/handlerreg.py::register_deferred_handlers()` then walks
+   every explicitly-imported module (`user/`, `admin/`, `archive/`, `downloader/`, `sentinel/`,
+   `bridge/`) and adds the handlers stashed by the class-level `@RoxyBot.on_*` decorators. Without
+   this pass the bot boots cleanly but silently ignores `/start`, `/lang` and every non-plugin
+   command — this exact gap was the "bot answers nothing" production bug.
+
+Dispatch then runs **group by group, lowest first**:
+
+| Order | Group | What runs |
+|---|---|---|
+| 1 | `-1001` | 📥 Update logger — one log line per incoming update (diagnostics; never stops propagation) |
+| 2 | `-1000` | **`sentinel/pipeline.py`** — the ONE global gate: ban check → force-sub check → stop-bot filter |
+| 3 | `-100` | Conversation handler (`sentinel/dialogstream.py`) — resolves pending dialog prompts |
+| 4 | `-3 … -1` | Sentinel extras: stop-bot message filter, banned-user notices, non-subscriber gate |
+| 5 | `0 … 8` | Commands, file receivers, PDF/ZIP action keyboards, text-input states |
+
+Inside the command groups the practical order is: **commands** (`/start`, `/create`, `/unzip`, …) →
+**file receivers** (PDF → action keyboard, archive-looking file → Unzip button, other media →
+queue) → **text-input states** (`/create` flow, textcraft, `/unzip` prompts), all gated by
+`sentinel/cmdlist.py` so a real command typed mid-flow is never swallowed as free text.
 
 <img src="assets/divider.svg" width="100%" height="8" alt="animated gradient divider" />
 
@@ -1140,8 +1201,8 @@ sending a large PR, and keep the ONE-implementation-per-feature rule from
 [`MERGE_REPORT.md`](MERGE_REPORT.md) in mind — no duplicate handlers for the same command or
 callback pattern.
 
-- 🐛 **Report an issue:** https://github.com/YOUR_GITHUB_USER/YOUR_REPO/issues
-- 🔧 **Open a pull request:** https://github.com/YOUR_GITHUB_USER/YOUR_REPO/pulls
+- 🐛 **Report an issue:** https://github.com/Charlie-9988/PDF-Zip-Maker-Toolkit-Bot/issues
+- 🔧 **Open a pull request:** https://github.com/Charlie-9988/PDF-Zip-Maker-Toolkit-Bot/pulls
 - 💬 **Support chat:** https://t.me/YOUR_SUPPORT_USERNAME
 
 <img src="assets/divider.svg" width="100%" height="8" alt="animated gradient divider" />
@@ -1150,6 +1211,9 @@ callback pattern.
 
 This project is licensed under the **GNU General Public License v3.0 (GPL-3.0)** — see
 [`LICENSE`](LICENSE) for the full text.
+
+- **Maintained by:** [**Charlie-9988**](https://github.com/Charlie-9988) — this repository:
+  feature merges, the `/unzip` extractor, bug-fix passes, branding and deployment.
 
 > [!IMPORTANT]
 > **PDF & Zip Maker Toolkit Bot** is a merge of two source projects. Both are credited here in full,
@@ -1188,13 +1252,13 @@ PDF BOT's `assets/` folder — credit: **RoxyBasicNeedBot**.
 
 ### Thanks for using PDF & Zip Maker Toolkit Bot ⚡
 
-<a href="https://github.com/YOUR_GITHUB_USER/YOUR_REPO/stargazers"><img src="https://img.shields.io/badge/⭐_Star_this_repo-fbbf24?style=for-the-badge" alt="Star this repo" /></a>
+<a href="https://github.com/Charlie-9988/PDF-Zip-Maker-Toolkit-Bot/stargazers"><img src="https://img.shields.io/badge/⭐_Star_this_repo-fbbf24?style=for-the-badge" alt="Star this repo" /></a>
 <a href="https://t.me/YOUR_CHANNEL"><img src="https://img.shields.io/badge/📢_Join_Updates-8b5cf6?style=for-the-badge" alt="Join Updates" /></a>
 <a href="https://t.me/YOUR_SUPPORT_USERNAME"><img src="https://img.shields.io/badge/💬_Get_Support-ec4899?style=for-the-badge" alt="Get Support" /></a>
 
-[⬆️ Back to top](#) · [🐛 Report Issue](https://github.com/YOUR_GITHUB_USER/YOUR_REPO/issues) · [🔧 Pull Request](https://github.com/YOUR_GITHUB_USER/YOUR_REPO/pulls)
+[⬆️ Back to top](#) · [🐛 Report Issue](https://github.com/Charlie-9988/PDF-Zip-Maker-Toolkit-Bot/issues) · [🔧 Pull Request](https://github.com/Charlie-9988/PDF-Zip-Maker-Toolkit-Bot/pulls)
 
-Copyright © 2026 — Original work by **RoxyBasicNeedBot** · Merged & extended as **PDF & Zip Maker Toolkit Bot**
+Copyright © 2026 — Original work by **RoxyBasicNeedBot** · Merged, maintained & extended by **Charlie-9988** as **PDF & Zip Maker Toolkit Bot**
 Licensed under **GPL v3.0**
 
 <img src="https://capsule-render.vercel.app/api?type=waving&color=0:ec4899,50:8b5cf6,100:0ea5e9&height=120&section=footer" width="100%" alt="footer wave" />

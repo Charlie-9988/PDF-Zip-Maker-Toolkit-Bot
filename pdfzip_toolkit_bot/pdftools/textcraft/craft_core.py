@@ -152,12 +152,12 @@ async def text_to_pdf(bot, callbackQuery):
         pdf.add_page()
         pdf.set_text_color(*COLOR[color]["code"])
 
-        pdf.set_title("RoxyBasicNeedBot")
+        pdf.set_title("PDF & Zip Maker Toolkit Bot")
         pdf.set_subject(
-            "pdf created using roxybasicneedbot open source Telegram Pdf Bot\n\nContact RoxyBasicNeedBot: telegram.dog/roxybasicneedbot ❤"
+            f"Created with PDF & Zip Maker Toolkit Bot - open source Telegram PDF toolkit\n\nSource: {settings.SOURCE_CODE}"
         )
-        pdf.set_author("https://github.com/RoxyBasicNeedBot")
-        pdf.set_producer("by roxybasicneedbot@gmail.com")
+        pdf.set_author(settings.SOURCE_CODE)
+        pdf.set_producer("PDF & Zip Maker Toolkit Bot")
 
         pdf.add_font("headFont", "", FONT[h_font], uni=True)
         pdf.set_font("headFont", "", size=30)

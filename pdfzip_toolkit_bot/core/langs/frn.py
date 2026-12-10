@@ -113,7 +113,7 @@ STRINGS = \
           '\n'
           '🐉 `CODEC ERROR` 🐉\n'
           '\n'
-          '📩 Signaler un problème: https://t.me/roxycontactbot',
+          '📩 Signaler un problème: {{OWNER_CONTACT}}',
  'CODEC_CB': '❌ ERREUR DANS LE CODEC ❌',
  'COMPLETED': '😎 TERMINÉ 😎',
  'COMPLETED_SUCC': 'Complété avec succès. 😎',
@@ -454,7 +454,7 @@ STRINGS = \
  'TXT2PDF': 'Créer des PDF texte',
  'UNKNOWN_ERROR': 'Malheureusement, nous avons rencontré une erreur 😓\n'
                   '\n'
-                  '📩 Signaler un problème: https://t.me/roxycontactbot',
+                  '📩 Signaler un problème: {{OWNER_CONTACT}}',
  'UNSUPPORT': 'Fichier non pris en charge..🙄`',
  'UPLOADING': 'TÉLÉCHARGEMENT',
  'UPLOADING_AL': '`Téléchargement\xa0: {}/{} pages.. 🐬`',

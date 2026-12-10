@@ -104,7 +104,7 @@ async def verify_forcesub_group(bot: RoxyBot, user_id: int, lang_code: str, mess
             return False
     return True
 
-@RoxyBot.on_message(filters.group & filters.incoming & filters.command(["analyse", "check", "roxybasicneedbot"]))
+@RoxyBot.on_message(filters.group & filters.incoming & filters.command(["analyse", "check"]))
 async def gDOC(bot: RoxyBot, message: Message) -> None:
     try:
         await message.reply_chat_action(enums.ChatAction.TYPING)

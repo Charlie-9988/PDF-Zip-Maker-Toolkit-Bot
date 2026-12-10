@@ -58,10 +58,11 @@ async def openInBot(bot, message, md5: Union[str, int]) -> bool:
             )
         cDIR = await work.work(message, "create", True)
 
+        from core.nexus import settings as _settings
         markup = InlineKeyboardMarkup(
             [[
                 InlineKeyboardButton(
-                    "⚠️ DOWNLOADING ⚠️", url="https://t.me/roxybasicneedbot1")
+                    "⚠️ DOWNLOADING ⚠️", url=_settings.REPORT)
             ]]
         )
         data = await Libgen().search(

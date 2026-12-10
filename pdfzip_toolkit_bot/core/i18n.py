@@ -1,5 +1,5 @@
 import logging
-from typing import Any, Dict
+from typing import Any
 from core.langs.eng import STRINGS as eng_strings
 from core.langs.arb import STRINGS as arb_strings
 from core.langs.hnd import STRINGS as hnd_strings
@@ -42,6 +42,32 @@ LANGUAGES = {
     "ben": ben_strings,
     "tha": tha_strings,
 }
+
+
+# ── Owner branding substitution ────────────────────────────────────────────
+# The language files carry {{OWNER_CONTACT}} / {{OWNER_HANDLE}} tokens (all
+# 17 languages). They are resolved ONCE here from the operator's identity:
+# settings.OWNER_USERNAME (env OWNER_USERNAME) when configured, neutral
+# project branding otherwise - so no translation can ever show a stale
+# third-party handle again.
+_BRAND_HANDLE = settings.OWNER_USERNAME or "PDF & Zip Maker Toolkit Bot"
+_BRAND_CONTACT = settings.REPORT or settings.SOURCE_CODE
+
+
+def _apply_branding(obj: Any) -> Any:
+    if isinstance(obj, str):
+        return (
+            obj.replace("{{OWNER_CONTACT}}", _BRAND_CONTACT)
+            .replace("{{OWNER_HANDLE}}", _BRAND_HANDLE)
+        )
+    if isinstance(obj, dict):
+        return {k: _apply_branding(v) for k, v in obj.items()}
+    if isinstance(obj, list):
+        return [_apply_branding(v) for v in obj]
+    return obj
+
+
+LANGUAGES = {lang: _apply_branding(strings) for lang, strings in LANGUAGES.items()}
 
 LANG_MAP = {
     "eng": {"flag": "🇬🇧", "name": "English"},

@@ -132,7 +132,7 @@ STRINGS = \
           '\n'
           'This file codec or extension is not supported for processing.\n'
           '\n'
-          '<blockquote>📩 Support: t.me/roxybasicneedbot1</blockquote>',
+          '<blockquote>📩 Support: {{OWNER_CONTACT}}</blockquote>',
  'CODEC_CB': '❌ ERROR IN CODEC ❌',
  'COMPLETED': '😎 COMPLETED 😎',
  'COMPLETED_SUCC': 'Completed Successfully. 😎',
@@ -145,7 +145,7 @@ STRINGS = \
               '├ Compressed Size: <code>{}</code>\n'
               '└ Reduced by: <code>{}%</code>\n'
               '\n'
-              '@roxybasicneedbot1',
+              '{{OWNER_HANDLE}}',
  'CONVERTED': '<blockquote><b>✅ Successful Conversion</b></blockquote>\n'
               '\n'
               'Converted: {} to {}',
@@ -180,7 +180,7 @@ STRINGS = \
           'ERROR: `{}`\n'
           '\n'
           '<blockquote>📩 Report issue: '
-          'https://t.me/roxycontactbot</blockquote>',
+          '{{OWNER_CONTACT}}</blockquote>',
  'ERROR_': '<blockquote>Oops, it looks like something went '
            'wrong.</blockquote>\n'
            'Please try again later.\n'
@@ -188,7 +188,7 @@ STRINGS = \
            '`ERROR:` {}\n'
            '\n'
            '<blockquote>📩 Report issue: '
-           'https://t.me/roxycontactbot</blockquote>',
+           '{{OWNER_CONTACT}}</blockquote>',
  'ERROR_DB': 'Something went wrong while retrieving data from the database.',
  'EXIT': '`Process Cancelled..` 😏',
  'FALSE': '🔴 FALSE 🔴',
@@ -514,7 +514,7 @@ STRINGS = \
  'TXT2PDF': "Create text PDF's",
  'UNKNOWN_ERROR': 'Unfortunately, we encountered an error 😓\n'
                   '\n'
-                  '📩 Report issue: https://t.me/roxycontactbot',
+                  '📩 Report issue: {{OWNER_CONTACT}}',
  'UNSUPPORT': 'Unsupported file..🙄`',
  'UPLOADING': 'UPLOADING',
  'UPLOADING_AL': '`Uploading: {}/{} pages.. 🐬`',

@@ -17,7 +17,7 @@ def get_legacy_dict(var_name: str, lang_code: str):
     BAN = {
         "UCantUse" : get_text('BAN', lang_code), "UCantUseDB" : get_text('BAN', lang_code) + get_text('REASON', lang_code), "GroupCantUse" : get_text('BAN_G', lang_code), "GroupCantUseDB" : get_text('BAN_G', lang_code) + get_text('REASON', lang_code),
         "cbNotU" : get_text('BAN_CB', lang_code), "Fool" : get_text('FOOL', lang_code), "Force" : get_text('FORCE', lang_code), "ForceCB" : { get_text('JOIN_CHANNEL', lang_code) : "{0}", get_text('REFRESH', lang_code) : "refresh{1}" },
-        "banCB" : {get_text('CREATE_BOT', lang_code) : "https://t.me/roxybasicneed1", get_text('SOURCE', lang_code) : f"{settings.SOURCE_CODE}", get_text('CHANNEL', lang_code) : "https://t.me/roxybasicneedbot1"}}
+        "banCB" : {get_text('CREATE_BOT', lang_code) : f"{settings.REPORT}", get_text('SOURCE', lang_code) : f"{settings.SOURCE_CODE}", get_text('CHANNEL', lang_code) : f"{settings.OWNED_CHANNEL}"}}
     PDF_MESSAGE = {
         "pg" : get_text('PG_NUM', lang_code) , "pdf" : get_text('PDF_REPLY', lang_code), "encryptCB" : { get_text('DECRYPT', lang_code) : "#decrypt", get_text('CLOSE', lang_code) : "close|all" },
         "pdf_button" : { get_text('META', lang_code)[1:] : "#metadata", get_text('PREVIEW', lang_code)[1:] : "#preview", get_text('ENCRYPT', lang_code)[1:] : "#encrypt", get_text('DECRYPT', lang_code)[1:] : "#decrypt", get_text('SPLIT', lang_code)[1:] : "#split",

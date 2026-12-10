@@ -206,8 +206,8 @@ def run_validation(build_dir, feature_matrix_path=None):
         ("43", real_ops, "dedicated PDF-operation modules"),
         ("17", real_langs, "interface languages"),
         ("36", real_cmd_keywords, "total command keywords incl. aliases"),
-        ("35", real_env_vars, "documented environment variables"),
-        ("166", py_files, "Python source files in pdfzip_toolkit_bot/"),
+        ("37", real_env_vars, "documented environment variables"),
+        ("167", py_files, "Python source files in pdfzip_toolkit_bot/"),
     ]
     mismatch = [c for c in claims if str(c[1]) != c[0]]
     if mismatch:

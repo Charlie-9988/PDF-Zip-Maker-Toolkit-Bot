@@ -88,39 +88,43 @@ class MediaAssets:
 
     def __init__(self):
         self.PDF_THUMBNAIL: str = None
-        self.THUMBNAIL_URL: str = _env_str("THUMBNAIL_URL", default="https://i.ibb.co/Q7HwWbLB/file-29499.jpg")
-        self.BANNED_PIC: str = _env_str("ROXYBOT_BAN_STICKER", default="https://i.ibb.co/7th09cw3/file-29663.jpg")
-        self.BIG_FILE: str = _env_str("BIG_FILE_PIC", default="https://i.ibb.co/6797w47D/file-29662.jpg")
+        # Every default below points at OUR repo-local artwork in assets/ -
+        # no third-party or legacy-host media anywhere in the bot. Env vars
+        # still win so a deployment can substitute its own files.
+        self.THUMBNAIL_URL: str = _env_str("THUMBNAIL_URL", default=self._asset("thumb.jpg"))
+        self.BANNED_PIC: str = _env_str("ROXYBOT_BAN_STICKER", default=self._asset("banned.jpg"))
+        self.BIG_FILE: str = _env_str("BIG_FILE_PIC", default=self._asset("bigfile.jpg"))
 
-        # ZIP BOT legacy image/sticker overrides, now unified under one class
-        self.FORCESUB_PIC: str = _env_str("ROXYBOT_FORCESUB_IMAGE", default="https://i.ibb.co/XZthtr6f/file-29501.jpg")
-        self.HELP_PIC: str = _env_str("ROXYBOT_HELP_IMAGE", default="https://i.ibb.co/ymVJ5THL/file-29678.jpg")
-        self.STATS_PIC: str = _env_str("ROXYBOT_STATS_IMAGE", default="https://i.ibb.co/gZFnGrgB/file-29497.jpg")
+        # Legacy env overrides, unified under one class
+        self.FORCESUB_PIC: str = _env_str("ROXYBOT_FORCESUB_IMAGE", default="")
+        self.HELP_PIC: str = _env_str("ROXYBOT_HELP_IMAGE", default=self._asset("help.jpg"))
+        self.STATS_PIC: str = _env_str("ROXYBOT_STATS_IMAGE", default=self._asset("stats.jpg"))
+        # Success art: local image by default; if the env var holds a sticker
+        # file_id (CAAC...), the sender sends a sticker instead.
         self.ARCHIVE_SUCCESS_STICKER: str = _env_str(
             "ROXYBOT_ZIP_SUCCESS_STICKER",
-            default="CAACAgUAAxkBAAIFQWlHphxx_69VhcrwectJ18HShKzvAAL-EQACNA5QVFM_sWJ-N0KlHgQ",
-        )
-        self.BAN_STICKER: str = _env_str(
-            "ROXYBOT_BAN_STICKER",
-            default="CAACAgUAAxkBAAIFS2lH9u6q8c7Pwi4LRcmabgABUIqZDAAC3xEAAt7LUVQPJjIY8-rwtx4E",
+            default=self._asset("success.jpg"),
         )
 
-        # Welcome photo: ROXYBOT_WELCOME_IMAGE env override wins; otherwise the
-        # repo-local asset (assets/welcome.jpg - our own artwork, no third-party
-        # watermark); only then the original remote fallback URL.
+        # Welcome photo: ROXYBOT_WELCOME_IMAGE env override wins; otherwise
+        # our repo-local asset (assets/welcome.jpg - our own artwork).
         override = os.environ.get("ROXYBOT_WELCOME_IMAGE", "").strip()
         self.WELCOME_PIC = override or self._default_welcome_pic()
 
     @staticmethod
-    def _default_welcome_pic() -> str:
-        local = os.path.join(
+    def _asset(name: str) -> str:
+        """Absolute path of a repo-local asset inside assets/ (never remote)."""
+        return os.path.join(
             os.path.dirname(
                 os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
             ),
             "assets",
-            "welcome.jpg",
+            name,
         )
-        return local if os.path.isfile(local) else "https://i.ibb.co/Fk0k6qnz/file-29661.jpg"
+
+    @classmethod
+    def _default_welcome_pic(cls) -> str:
+        return cls._asset("welcome.jpg")
 
 
 class BotSettings:

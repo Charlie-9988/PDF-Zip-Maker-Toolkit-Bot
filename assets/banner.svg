@@ -1,77 +1,51 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" width="100%" height="300" role="img" aria-label="PDF and Zip Maker Toolkit Bot animated banner">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" width="100%" height="300" role="img" aria-label="PDF and Zip Maker Toolkit Bot banner">
 <title>PDF &amp; Zip Maker Toolkit Bot</title>
-<desc>Animated banner: shifting cyan-violet-pink gradient background, floating PDF / ZIP / gear icons, pulsing glow, bot name.</desc>
+<desc>Our banner: coral-pink to orange gradient sky with a floating document sheet, a zip archive box and a gear, soft clouds and sparkles.</desc>
 <defs>
-  <linearGradient id="bannerGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-    <stop offset="0%" stop-color="#0ea5e9">
-      <animate attributeName="stop-color" values="#0ea5e9;#8b5cf6;#ec4899;#0ea5e9" dur="10s" repeatCount="indefinite"/>
-    </stop>
-    <stop offset="50%" stop-color="#8b5cf6">
-      <animate attributeName="stop-color" values="#8b5cf6;#ec4899;#0ea5e9;#8b5cf6" dur="10s" repeatCount="indefinite"/>
-    </stop>
-    <stop offset="100%" stop-color="#ec4899">
-      <animate attributeName="stop-color" values="#ec4899;#0ea5e9;#8b5cf6;#ec4899" dur="10s" repeatCount="indefinite"/>
-    </stop>
+  <linearGradient id="bgs" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#ff6ea9"/><stop offset="0.55" stop-color="#ff9462"/><stop offset="1" stop-color="#ffa94f"/>
+    <animate attributeName="stop-color" values="#ff6ea9;#ff9462;#ffa94f;#ff6ea9" dur="14s" repeatCount="indefinite"/>
   </linearGradient>
-  <radialGradient id="glow" cx="50%" cy="50%" r="50%">
-    <stop offset="0%" stop-color="#ffffff" stop-opacity="0.55"/>
-    <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
-  </radialGradient>
+  <linearGradient id="sheet" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#ffe9f2"/></linearGradient>
   <style>
-    @keyframes floatY { 0%,100% { transform: translateY(0px); } 50% { transform: translateY(-14px); } }
-    @keyframes floatY2 { 0%,100% { transform: translateY(0px); } 50% { transform: translateY(12px); } }
-    @keyframes pulseGlow { 0%,100% { opacity: 0.25; r: 70px; } 50% { opacity: 0.55; r: 95px; } }
-    @keyframes rotateGear { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
-    @keyframes fadeInTitle { 0% { opacity: 0; } 100% { opacity: 1; } }
-    .float-a { animation: floatY 4.2s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
-    .float-b { animation: floatY2 5.1s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
-    .float-c { animation: floatY 4.7s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
-    .gear { animation: rotateGear 14s linear infinite; transform-box: fill-box; transform-origin: center; }
-    .glowpulse { animation: pulseGlow 3.6s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
-    .title { animation: fadeInTitle 1.6s ease-out 1; }
-    @media (prefers-reduced-motion: reduce) {
-      .float-a, .float-b, .float-c, .gear, .glowpulse, .title { animation: none !important; }
-    }
+    @keyframes bobA { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+    @keyframes bobB { 0%,100% { transform: translateY(0); } 50% { transform: translateY(9px); } }
+    @keyframes spinS { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    .bobA { animation: bobA 5s ease-in-out infinite; }
+    .bobB { animation: bobB 6s ease-in-out infinite; }
+    .spin { animation: spinS 16s linear infinite; transform-origin: 950px 140px; }
+    @media (prefers-reduced-motion: reduce) { .bobA,.bobB,.spin { animation: none !important; } }
   </style>
 </defs>
-
-<rect x="0" y="0" width="1200" height="300" rx="22" fill="url(#bannerGrad)"/>
-<rect x="0" y="0" width="1200" height="300" rx="22" fill="#020617" opacity="0.28"/>
-
-<circle class="glowpulse" cx="600" cy="130" r="80" fill="url(#glow)"/>
-
-<!-- floating PDF document icon -->
-<g class="float-a" transform="translate(120,70)">
-  <rect x="0" y="0" width="72" height="92" rx="8" fill="#ffffff" opacity="0.92"/>
-  <path d="M46 0 L72 26 L46 26 Z" fill="#dbeafe"/>
-  <rect x="14" y="40" width="44" height="7" rx="3" fill="#ef4444"/>
-  <rect x="14" y="56" width="44" height="7" rx="3" fill="#94a3b8"/>
-  <rect x="14" y="72" width="30" height="7" rx="3" fill="#94a3b8"/>
+<rect width="1200" height="300" fill="url(#bgs)"/>
+<circle cx="150" cy="70" r="90" fill="#ffffff" opacity="0.10"/>
+<circle cx="1080" cy="240" r="120" fill="#ffffff" opacity="0.08"/>
+<circle cx="640" cy="40" r="60" fill="#ffffff" opacity="0.07"/>
+<g class="bobA">
+  <g transform="translate(420 80) rotate(-8)">
+    <rect x="0" y="0" width="150" height="190" rx="14" fill="url(#sheet)"/>
+    <path d="M110 0v34h40" fill="none" stroke="#ffb3d0" stroke-width="6"/>
+    <rect x="22" y="66" width="104" height="12" rx="6" fill="#ff6ea9" opacity="0.85"/>
+    <rect x="22" y="94" width="86" height="12" rx="6" fill="#ffa94f" opacity="0.85"/>
+    <rect x="22" y="122" width="96" height="12" rx="6" fill="#ff9462" opacity="0.7"/>
+  </g>
 </g>
-
-<!-- floating ZIP/archive icon -->
-<g class="float-b" transform="translate(995,150)">
-  <rect x="0" y="0" width="86" height="66" rx="10" fill="#ffffff" opacity="0.92"/>
-  <rect x="0" y="0" width="86" height="18" rx="10" fill="#22d3ee"/>
-  <rect x="36" y="22" width="14" height="10" fill="#0ea5e9"/>
-  <rect x="36" y="38" width="14" height="10" fill="#0ea5e9"/>
+<g class="bobB">
+  <g transform="translate(660 110) rotate(6)">
+    <rect x="0" y="30" width="170" height="130" rx="16" fill="#f7b955"/>
+    <rect x="0" y="30" width="170" height="34" rx="14" fill="#ffd98a"/>
+    <rect x="78" y="30" width="14" height="130" fill="#ffffff" opacity="0.9"/>
+    <g stroke="#e89b3c" stroke-width="4"><path d="M78 70h14M78 92h14M78 114h14M78 136h14"/></g>
+    <rect x="72" y="86" width="26" height="34" rx="8" fill="#ffffff"/>
+  </g>
 </g>
-
-<!-- floating gear icon -->
-<g class="float-c gear" transform="translate(980,40)">
-  <path transform="translate(-24,-24)" d="M24 10a14 14 0 0 1 0 28 14 14 0 0 1 0-28zm0 8a6 6 0 1 0 0 12 6 6 0 0 0 0-12z" fill="#ffffff" opacity="0.85"/>
+<g class="spin" fill="none" stroke="#ffffff" stroke-width="12" opacity="0.85">
+  <circle cx="950" cy="140" r="42"/><circle cx="950" cy="140" r="16"/>
+  <path d="M950 84v-18M950 214v-18M894 140h-18M1024 140h-18M910 100l-13-13M1003 193l-13-13M990 100l13-13M897 193l13-13"/>
 </g>
-
-<g class="float-a" transform="translate(70,190)">
-  <circle cx="0" cy="0" r="16" fill="#fbbf24" opacity="0.85"/>
+<g fill="#ffffff">
+  <circle cx="260" cy="210" r="5" opacity="0.9"/><circle cx="330" cy="60" r="4" opacity="0.8"/>
+  <circle cx="860" cy="60" r="5" opacity="0.85"/><circle cx="1130" cy="120" r="4" opacity="0.8"/>
+  <circle cx="190" cy="150" r="3.5" opacity="0.7"/><circle cx="760" cy="250" r="4.5" opacity="0.8"/>
 </g>
-
-<text x="600" y="150" text-anchor="middle" class="title"
-      font-family="Verdana, Geneva, DejaVu Sans, sans-serif" font-size="46" font-weight="700" fill="#ffffff">
-  PDF &amp; Zip Maker Toolkit Bot
-</text>
-<text x="600" y="192" text-anchor="middle" class="title"
-      font-family="Verdana, Geneva, DejaVu Sans, sans-serif" font-size="19" fill="#e0f2fe">
-  Archive. Extract. Convert. OCR. Secure. All in one Telegram bot.
-</text>
 </svg>

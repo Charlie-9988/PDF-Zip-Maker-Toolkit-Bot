@@ -11,7 +11,7 @@ from sentinel import *
 from core.corestate import myID
 from ..inbox import documents_receiver as documents
 from core.corestate import invite_link
-from core.nexus import settings
+from core.nexus import settings, images as brand_media
 from .ops.pdf_deeplink import decode
 from user.groupdoc import gDOC
 from downloader.inline.openinbot import openInBot
@@ -82,8 +82,8 @@ async def _refresh(bot, callbackQuery):
             tTXT, tBTN = await util.translate(
                 text="HOME['search']", lang_code=lang_code
             )
-            await callbackQuery.message.reply_sticker(
-                sticker="CAACAgUAAxkBAAIDK2k6tE1vTHhIs_tYD3bIuTC5rpLzAAKdFwACZzqZVsIlT2pK1QJuHgQ",
+            await callbackQuery.message.reply_photo(
+                photo=brand_media.THUMBNAIL_URL,
                 reply_markup=InlineKeyboardMarkup(
                     [
                         [

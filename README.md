@@ -1,13 +1,13 @@
 <div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0ea5e9,50:8b5cf6,100:ec4899&height=200&section=header&text=PDF%20%26%20Zip%20Maker%20Toolkit%20Bot&fontSize=40&fontColor=ffffff&animation=twinkling&fontAlignY=38&desc=Archive%20%E2%80%A2%20Extract%20%E2%80%A2%20Convert%20%E2%80%A2%20OCR%20%E2%80%A2%20Secure&descAlignY=58&descSize=18" width="100%" alt="PDF & Zip Maker Toolkit Bot animated header" />
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:ff6ea9,50:ff9462,100:ffa94f&height=200&section=header&text=PDF%20%26%20Zip%20Maker%20Toolkit%20Bot&fontSize=40&fontColor=ffffff&animation=twinkling&fontAlignY=38&desc=Archive%20%E2%80%A2%20Extract%20%E2%80%A2%20Convert%20%E2%80%A2%20OCR%20%E2%80%A2%20Secure&descAlignY=58&descSize=18" width="100%" alt="PDF & Zip Maker Toolkit Bot animated header" />
 
 <!-- Self-hosted animated banner (hand-written SVG, SMIL/CSS only, no JS) -->
-<img src="assets/banner.svg" width="100%" alt="PDF & Zip Maker Toolkit Bot animated banner: floating PDF, ZIP and gear icons over a shifting cyan-violet-pink gradient" />
+<img src="assets/banner.svg" width="100%" alt="PDF & Zip Maker Toolkit Bot animated banner: floating PDF, ZIP and gear icons over a shifting coral-pink to orange gradient" />
 
 <!-- Typing animation: external service with a self-hosted SVG fallback -->
 <a href="#overview">
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=20&pause=1000&color=22D3EE&center=true&vCenter=true&width=600&lines=Create+ZIP%2C+TAR+and+7z+Archives;Unzip+Anything+-+Photo+or+Document+Format;44%2B+Powerful+PDF+Tools;OCR%2C+Convert%2C+Compress%2C+Watermark+and+More;Fast%2C+Secure%2C+Multi-Language" alt="Typing SVG" />
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=20&pause=1000&color=FF6EA9&center=true&vCenter=true&width=600&lines=Create+ZIP%2C+TAR+and+7z+Archives;Unzip+Anything+-+Photo+or+Document+Format;44%2B+Powerful+PDF+Tools;OCR%2C+Convert%2C+Compress%2C+Watermark+and+More;Fast%2C+Secure%2C+Multi-Language" alt="Typing SVG" />
 </a>
 
 <!--
@@ -34,9 +34,9 @@
 
 <br/>
 
-<a href="https://t.me/PDF_Zip_Maker_Toolkit_Bot"><img src="https://img.shields.io/badge/%F0%9F%A4%96_Try_the_Bot-0ea5e9?style=for-the-badge" alt="Try the Bot" /></a>
-<a href="https://t.me/YOUR_CHANNEL"><img src="https://img.shields.io/badge/%F0%9F%93%A2_Updates_Channel-8b5cf6?style=for-the-badge" alt="Updates Channel" /></a>
-<a href="https://t.me/YOUR_SUPPORT_USERNAME"><img src="https://img.shields.io/badge/%F0%9F%92%AC_Support-ec4899?style=for-the-badge" alt="Support" /></a>
+<a href="https://t.me/PDF_Zip_Maker_Toolkit_Bot"><img src="https://img.shields.io/badge/%F0%9F%A4%96_Try_the_Bot-ff6ea9?style=for-the-badge" alt="Try the Bot" /></a>
+<a href="https://t.me/YOUR_CHANNEL"><img src="https://img.shields.io/badge/%F0%9F%93%A2_Updates_Channel-ff9462?style=for-the-badge" alt="Updates Channel" /></a>
+<a href="https://t.me/YOUR_SUPPORT_USERNAME"><img src="https://img.shields.io/badge/%F0%9F%92%AC_Support-ffa94f?style=for-the-badge" alt="Support" /></a>
 <a href="#deployment"><img src="https://img.shields.io/badge/%F0%9F%9A%80_Deploy-10b981?style=for-the-badge" alt="Deploy" /></a>
 
 <br/><br/>
@@ -1246,8 +1246,8 @@ Built on top of [Kurigram](https://github.com/KurimuzonAkuma/pyrogram),
 [rarfile](https://github.com/markokr/rarfile), [Motor](https://motor.readthedocs.io/),
 [aiogram](https://aiogram.dev/), and every other library listed in [Tech Stack](#tech-stack).
 
-The original duck stickers and several icons in `assets/icons/` are reused from the original
-PDF BOT's `assets/` folder — credit: **RoxyBasicNeedBot**.
+All images, stickers, icons, dividers, banners and diagrams in `assets/` are original
+artwork made for this project - nothing is reused from the original PDF BOT.
 
 <img src="assets/divider.svg" width="100%" height="8" alt="animated gradient divider" />
 
@@ -1258,14 +1258,14 @@ PDF BOT's `assets/` folder — credit: **RoxyBasicNeedBot**.
 ### Thanks for using PDF & Zip Maker Toolkit Bot ⚡
 
 <a href="https://github.com/Charlie-9988/PDF-Zip-Maker-Toolkit-Bot/stargazers"><img src="https://img.shields.io/badge/⭐_Star_this_repo-fbbf24?style=for-the-badge" alt="Star this repo" /></a>
-<a href="https://t.me/YOUR_CHANNEL"><img src="https://img.shields.io/badge/📢_Join_Updates-8b5cf6?style=for-the-badge" alt="Join Updates" /></a>
-<a href="https://t.me/YOUR_SUPPORT_USERNAME"><img src="https://img.shields.io/badge/💬_Get_Support-ec4899?style=for-the-badge" alt="Get Support" /></a>
+<a href="https://t.me/YOUR_CHANNEL"><img src="https://img.shields.io/badge/📢_Join_Updates-ff9462?style=for-the-badge" alt="Join Updates" /></a>
+<a href="https://t.me/YOUR_SUPPORT_USERNAME"><img src="https://img.shields.io/badge/💬_Get_Support-ffa94f?style=for-the-badge" alt="Get Support" /></a>
 
 [⬆️ Back to top](#) · [🐛 Report Issue](https://github.com/Charlie-9988/PDF-Zip-Maker-Toolkit-Bot/issues) · [🔧 Pull Request](https://github.com/Charlie-9988/PDF-Zip-Maker-Toolkit-Bot/pulls)
 
 Copyright © 2026 — Original work by **RoxyBasicNeedBot** · Merged, maintained & extended by **Charlie-9988** as **PDF & Zip Maker Toolkit Bot**
 Licensed under **GPL v3.0**
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:ec4899,50:8b5cf6,100:0ea5e9&height=120&section=footer" width="100%" alt="footer wave" />
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:ffa94f,50:ff9462,100:ff6ea9&height=120&section=footer" width="100%" alt="footer wave" />
 
 </div>

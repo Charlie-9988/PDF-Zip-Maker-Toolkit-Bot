@@ -1,37 +1,81 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" width="100%" height="760" role="img" aria-label="Architecture diagram of PDF and Zip Maker Toolkit Bot">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" width="100%" height="760" role="img" aria-label="System Architecture">
 <title>System Architecture</title>
-<desc>Telegram client to PdfZipToolkitBotApp (Kurigram), fanning out to the ten internal packages, backed by MongoDB and the Flask keep-alive server, with animated moving dashes on every connector.</desc>
-<defs><style>
-@keyframes dashFlow { to { stroke-dashoffset: -40; } }
-.conn { animation: dashFlow 1.6s linear infinite; }
-@media (prefers-reduced-motion: reduce) { .conn { animation: none !important; } }
-</style></defs>
-<rect width="1200" height="760" fill="none"/>
-<g><rect x="470" y="10" width="260" height="60" rx="10" fill="#0c4a6e" stroke="#38bdf8" stroke-width="2"/><text x="600" y="40" text-anchor="middle" font-family="Verdana, Geneva, DejaVu Sans, sans-serif" font-size="14" font-weight="600" fill="#e2e8f0">Telegram Users / Groups</text></g>
-<g><rect x="470" y="110" width="260" height="60" rx="10" fill="#1e1b2e" stroke="#a78bfa" stroke-width="2"/><text x="600" y="132" text-anchor="middle" font-family="Verdana, Geneva, DejaVu Sans, sans-serif" font-size="12" font-weight="600" fill="#e2e8f0">PdfZipToolkitBotApp</text><text x="600" y="148" text-anchor="middle" font-family="Verdana, Geneva, DejaVu Sans, sans-serif" font-size="12" font-weight="600" fill="#e2e8f0">(Kurigram client, ONE instance)</text></g>
-<g><line x1="600" y1="70" x2="600" y2="110" stroke="#475569" stroke-width="2" stroke-dasharray="5 5" class="conn"/></g>
-<g><rect x="35" y="230" width="210" height="80" rx="10" fill="#111827" stroke="#22d3ee" stroke-width="2"/><text x="140" y="262" text-anchor="middle" font-family="Verdana, Geneva, DejaVu Sans, sans-serif" font-size="12" font-weight="600" fill="#e2e8f0">core</text><text x="140" y="278" text-anchor="middle" font-family="Verdana, Geneva, DejaVu Sans, sans-serif" font-size="12" font-weight="600" fill="#e2e8f0">(config, i18n, ledger)</text></g>
-<g><line x1="600" y1="170" x2="140" y2="230" stroke="#475569" stroke-width="2" stroke-dasharray="5 5" class="conn"/></g>
-<g><rect x="265" y="230" width="210" height="80" rx="10" fill="#111827" stroke="#22d3ee" stroke-width="2"/><text x="370" y="262" text-anchor="middle" font-family="Verdana, Geneva, DejaVu Sans, sans-serif" font-size="12" font-weight="600" fill="#e2e8f0">sentinel</text><text x="370" y="278" text-anchor="middle" font-family="Verdana, Geneva, DejaVu Sans, sans-serif" font-size="12" font-weight="600" fill="#e2e8f0">(ban, fsub, ramguard)</text></g>
-<g><line x1="600" y1="170" x2="370" y2="230" stroke="#475569" stroke-width="2" stroke-dasharray="5 5" class="conn"/></g>
-<g><rect x="495" y="230" width="210" height="80" rx="10" fill="#111827" stroke="#22d3ee" stroke-width="2"/><text x="600" y="262" text-anchor="middle" font-family="Verdana, Geneva, DejaVu Sans, sans-serif" font-size="12" font-weight="600" fill="#e2e8f0">archive</text><text x="600" y="278" text-anchor="middle" font-family="Verdana, Geneva, DejaVu Sans, sans-serif" font-size="12" font-weight="600" fill="#e2e8f0">(+ unzip extractor)</text></g>
-<g><line x1="600" y1="170" x2="600" y2="230" stroke="#475569" stroke-width="2" stroke-dasharray="5 5" class="conn"/></g>
-<g><rect x="725" y="230" width="210" height="80" rx="10" fill="#111827" stroke="#22d3ee" stroke-width="2"/><text x="830" y="262" text-anchor="middle" font-family="Verdana, Geneva, DejaVu Sans, sans-serif" font-size="12" font-weight="600" fill="#e2e8f0">pdftools</text><text x="830" y="278" text-anchor="middle" font-family="Verdana, Geneva, DejaVu Sans, sans-serif" font-size="12" font-weight="600" fill="#e2e8f0">(44+ PDF ops, AIO)</text></g>
-<g><line x1="600" y1="170" x2="830" y2="230" stroke="#475569" stroke-width="2" stroke-dasharray="5 5" class="conn"/></g>
-<g><rect x="955" y="230" width="210" height="80" rx="10" fill="#111827" stroke="#22d3ee" stroke-width="2"/><text x="1060" y="262" text-anchor="middle" font-family="Verdana, Geneva, DejaVu Sans, sans-serif" font-size="12" font-weight="600" fill="#e2e8f0">downloader</text><text x="1060" y="278" text-anchor="middle" font-family="Verdana, Geneva, DejaVu Sans, sans-serif" font-size="12" font-weight="600" fill="#e2e8f0">(cloud + LibGen)</text></g>
-<g><line x1="600" y1="170" x2="1060" y2="230" stroke="#475569" stroke-width="2" stroke-dasharray="5 5" class="conn"/></g>
-<g><rect x="35" y="336" width="210" height="80" rx="10" fill="#111827" stroke="#22d3ee" stroke-width="2"/><text x="140" y="368" text-anchor="middle" font-family="Verdana, Geneva, DejaVu Sans, sans-serif" font-size="12" font-weight="600" fill="#e2e8f0">admin</text><text x="140" y="384" text-anchor="middle" font-family="Verdana, Geneva, DejaVu Sans, sans-serif" font-size="12" font-weight="600" fill="#e2e8f0">(dashboard, broadcast)</text></g>
-<g><line x1="600" y1="170" x2="140" y2="336" stroke="#475569" stroke-width="2" stroke-dasharray="5 5" class="conn"/></g>
-<g><rect x="265" y="336" width="210" height="80" rx="10" fill="#111827" stroke="#22d3ee" stroke-width="2"/><text x="370" y="368" text-anchor="middle" font-family="Verdana, Geneva, DejaVu Sans, sans-serif" font-size="12" font-weight="600" fill="#e2e8f0">user</text><text x="370" y="384" text-anchor="middle" font-family="Verdana, Geneva, DejaVu Sans, sans-serif" font-size="12" font-weight="600" fill="#e2e8f0">(start, settings, lang)</text></g>
-<g><line x1="600" y1="170" x2="370" y2="336" stroke="#475569" stroke-width="2" stroke-dasharray="5 5" class="conn"/></g>
-<g><rect x="495" y="336" width="210" height="80" rx="10" fill="#111827" stroke="#22d3ee" stroke-width="2"/><text x="600" y="368" text-anchor="middle" font-family="Verdana, Geneva, DejaVu Sans, sans-serif" font-size="12" font-weight="600" fill="#e2e8f0">bridge</text><text x="600" y="384" text-anchor="middle" font-family="Verdana, Geneva, DejaVu Sans, sans-serif" font-size="12" font-weight="600" fill="#e2e8f0">(aiogram, webhook)</text></g>
-<g><line x1="600" y1="170" x2="600" y2="336" stroke="#475569" stroke-width="2" stroke-dasharray="5 5" class="conn"/></g>
-<g><rect x="725" y="336" width="210" height="80" rx="10" fill="#111827" stroke="#22d3ee" stroke-width="2"/><text x="830" y="368" text-anchor="middle" font-family="Verdana, Geneva, DejaVu Sans, sans-serif" font-size="12" font-weight="600" fill="#e2e8f0">pulse</text><text x="830" y="384" text-anchor="middle" font-family="Verdana, Geneva, DejaVu Sans, sans-serif" font-size="12" font-weight="600" fill="#e2e8f0">(Flask keep-alive)</text></g>
-<g><line x1="600" y1="170" x2="830" y2="336" stroke="#475569" stroke-width="2" stroke-dasharray="5 5" class="conn"/></g>
-<g><rect x="955" y="336" width="210" height="80" rx="10" fill="#111827" stroke="#22d3ee" stroke-width="2"/><text x="1060" y="368" text-anchor="middle" font-family="Verdana, Geneva, DejaVu Sans, sans-serif" font-size="12" font-weight="600" fill="#e2e8f0">ledger</text><text x="1060" y="384" text-anchor="middle" font-family="Verdana, Geneva, DejaVu Sans, sans-serif" font-size="12" font-weight="600" fill="#e2e8f0">(MongoDB safebox)</text></g>
-<g><line x1="600" y1="170" x2="1060" y2="336" stroke="#475569" stroke-width="2" stroke-dasharray="5 5" class="conn"/></g>
-<g><rect x="330" y="476" width="260" height="60" rx="10" fill="#052e2b" stroke="#34d399" stroke-width="2"/><text x="460" y="498" text-anchor="middle" font-family="Verdana, Geneva, DejaVu Sans, sans-serif" font-size="12" font-weight="600" fill="#e2e8f0">MongoDB (Motor)</text><text x="460" y="514" text-anchor="middle" font-family="Verdana, Geneva, DejaVu Sans, sans-serif" font-size="12" font-weight="600" fill="#e2e8f0">users / groups / passwords</text></g>
-<g><rect x="620" y="476" width="260" height="60" rx="10" fill="#2e1065" stroke="#c084fc" stroke-width="2"/><text x="750" y="498" text-anchor="middle" font-family="Verdana, Geneva, DejaVu Sans, sans-serif" font-size="12" font-weight="600" fill="#e2e8f0">Flask Keep-Alive</text><text x="750" y="514" text-anchor="middle" font-family="Verdana, Geneva, DejaVu Sans, sans-serif" font-size="12" font-weight="600" fill="#e2e8f0">/  /health  /ping</text></g>
-<g><line x1="460" y1="416" x2="460" y2="476" stroke="#475569" stroke-width="2" stroke-dasharray="5 5" class="conn"/></g>
-<g><line x1="750" y1="416" x2="750" y2="476" stroke="#475569" stroke-width="2" stroke-dasharray="5 5" class="conn"/></g>
+<defs><marker id="ar" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#ffa94f"/></marker></defs>
+<rect width="1200" height="760" rx="18" fill="#141419"/>
+<rect x="450" y="24" width="300" height="46" rx="23" fill="#1f2937" stroke="#ff6ea9" stroke-width="2"/>
+<text x="600" y="53" text-anchor="middle" font-family="Verdana, Geneva, DejaVu Sans, sans-serif" font-size="14" font-weight="700" fill="#ffffff">Telegram Users / Groups</text>
+<path d="M600 70v34" stroke="#ffa94f" stroke-width="2.5" marker-end="url(#ar)"/>
+<rect x="380" y="108" width="440" height="70" rx="14" fill="#ff6ea9" stroke="#ffa94f" stroke-width="2"/>
+<text x="600" y="138" text-anchor="middle" font-family="Verdana, Geneva, DejaVu Sans, sans-serif" font-size="15" font-weight="700" fill="#ffffff">PdfZipToolkitBotApp</text>
+<text x="600" y="160" text-anchor="middle" font-family="Verdana, Geneva, DejaVu Sans, sans-serif" font-size="11.5" fill="#fff1f7">(Kurigram client, ONE instance)</text>
+<path d="M600 178v30M140 208h920" stroke="#ffa94f" stroke-width="2.5"/>
+<path d="M140 208v22" stroke="#ffa94f" stroke-width="2.5"/>
+<g>
+<rect x="30" y="230" width="220" height="64" rx="12" fill="#1f2937" stroke="#ff6ea9" stroke-width="2"/>
+<text x="140" y="258" text-anchor="middle" font-family="Verdana, Geneva, DejaVu Sans, sans-serif" font-size="13" font-weight="700" fill="#ffffff">core</text>
+<text x="140" y="276" text-anchor="middle" font-family="Verdana, Geneva, DejaVu Sans, sans-serif" font-size="10.5" fill="#fdba74">(config, i18n, ledger)</text>
+</g>
+<path d="M370 208v22" stroke="#ffa94f" stroke-width="2.5"/>
+<g>
+<rect x="260" y="230" width="220" height="64" rx="12" fill="#1f2937" stroke="#ff6ea9" stroke-width="2"/>
+<text x="370" y="258" text-anchor="middle" font-family="Verdana, Geneva, DejaVu Sans, sans-serif" font-size="13" font-weight="700" fill="#ffffff">sentinel</text>
+<text x="370" y="276" text-anchor="middle" font-family="Verdana, Geneva, DejaVu Sans, sans-serif" font-size="10.5" fill="#fdba74">(ban, fsub, ramguard)</text>
+</g>
+<path d="M600 208v22" stroke="#ffa94f" stroke-width="2.5"/>
+<g>
+<rect x="490" y="230" width="220" height="64" rx="12" fill="#1f2937" stroke="#ff6ea9" stroke-width="2"/>
+<text x="600" y="258" text-anchor="middle" font-family="Verdana, Geneva, DejaVu Sans, sans-serif" font-size="13" font-weight="700" fill="#ffffff">archive</text>
+<text x="600" y="276" text-anchor="middle" font-family="Verdana, Geneva, DejaVu Sans, sans-serif" font-size="10.5" fill="#fdba74">(+ unzip extractor)</text>
+</g>
+<path d="M830 208v22" stroke="#ffa94f" stroke-width="2.5"/>
+<g>
+<rect x="720" y="230" width="220" height="64" rx="12" fill="#1f2937" stroke="#ff6ea9" stroke-width="2"/>
+<text x="830" y="258" text-anchor="middle" font-family="Verdana, Geneva, DejaVu Sans, sans-serif" font-size="13" font-weight="700" fill="#ffffff">pdftools</text>
+<text x="830" y="276" text-anchor="middle" font-family="Verdana, Geneva, DejaVu Sans, sans-serif" font-size="10.5" fill="#fdba74">(44+ PDF ops, AIO)</text>
+</g>
+<path d="M1060 208v22" stroke="#ffa94f" stroke-width="2.5"/>
+<g>
+<rect x="950" y="230" width="220" height="64" rx="12" fill="#1f2937" stroke="#ff6ea9" stroke-width="2"/>
+<text x="1060" y="258" text-anchor="middle" font-family="Verdana, Geneva, DejaVu Sans, sans-serif" font-size="13" font-weight="700" fill="#ffffff">downloader</text>
+<text x="1060" y="276" text-anchor="middle" font-family="Verdana, Geneva, DejaVu Sans, sans-serif" font-size="10.5" fill="#fdba74">(cloud + LibGen)</text>
+</g>
+<path d="M140 294v52" stroke="#ff6ea9" stroke-width="2" stroke-dasharray="5 5"/>
+<g>
+<rect x="30" y="346" width="220" height="64" rx="12" fill="#1f2937" stroke="#ff6ea9" stroke-width="2"/>
+<text x="140" y="374" text-anchor="middle" font-family="Verdana, Geneva, DejaVu Sans, sans-serif" font-size="13" font-weight="700" fill="#ffffff">admin</text>
+<text x="140" y="392" text-anchor="middle" font-family="Verdana, Geneva, DejaVu Sans, sans-serif" font-size="10.5" fill="#fdba74">(dashboard, broadcast)</text>
+</g>
+<path d="M370 294v52" stroke="#ff6ea9" stroke-width="2" stroke-dasharray="5 5"/>
+<g>
+<rect x="260" y="346" width="220" height="64" rx="12" fill="#1f2937" stroke="#ff6ea9" stroke-width="2"/>
+<text x="370" y="374" text-anchor="middle" font-family="Verdana, Geneva, DejaVu Sans, sans-serif" font-size="13" font-weight="700" fill="#ffffff">user</text>
+<text x="370" y="392" text-anchor="middle" font-family="Verdana, Geneva, DejaVu Sans, sans-serif" font-size="10.5" fill="#fdba74">(start, settings, lang)</text>
+</g>
+<path d="M600 294v52" stroke="#ff6ea9" stroke-width="2" stroke-dasharray="5 5"/>
+<g>
+<rect x="490" y="346" width="220" height="64" rx="12" fill="#1f2937" stroke="#ff6ea9" stroke-width="2"/>
+<text x="600" y="374" text-anchor="middle" font-family="Verdana, Geneva, DejaVu Sans, sans-serif" font-size="13" font-weight="700" fill="#ffffff">bridge</text>
+<text x="600" y="392" text-anchor="middle" font-family="Verdana, Geneva, DejaVu Sans, sans-serif" font-size="10.5" fill="#fdba74">(aiogram, webhook)</text>
+</g>
+<path d="M830 294v52" stroke="#ff6ea9" stroke-width="2" stroke-dasharray="5 5"/>
+<g>
+<rect x="720" y="346" width="220" height="64" rx="12" fill="#1f2937" stroke="#ff6ea9" stroke-width="2"/>
+<text x="830" y="374" text-anchor="middle" font-family="Verdana, Geneva, DejaVu Sans, sans-serif" font-size="13" font-weight="700" fill="#ffffff">pulse</text>
+<text x="830" y="392" text-anchor="middle" font-family="Verdana, Geneva, DejaVu Sans, sans-serif" font-size="10.5" fill="#fdba74">(Flask keep-alive)</text>
+</g>
+<path d="M1060 294v52" stroke="#ff6ea9" stroke-width="2" stroke-dasharray="5 5"/>
+<g>
+<rect x="950" y="346" width="220" height="64" rx="12" fill="#1f2937" stroke="#ff6ea9" stroke-width="2"/>
+<text x="1060" y="374" text-anchor="middle" font-family="Verdana, Geneva, DejaVu Sans, sans-serif" font-size="13" font-weight="700" fill="#ffffff">ledger</text>
+<text x="1060" y="392" text-anchor="middle" font-family="Verdana, Geneva, DejaVu Sans, sans-serif" font-size="10.5" fill="#fdba74">(MongoDB safebox)</text>
+</g>
+<path d="M600 410v56" stroke="#ffa94f" stroke-width="2.5"/>
+<rect x="330" y="466" width="540" height="76" rx="14" fill="#1f2937" stroke="#ffa94f" stroke-width="2"/>
+<text x="600" y="498" text-anchor="middle" font-family="Verdana, Geneva, DejaVu Sans, sans-serif" font-size="14" font-weight="700" fill="#ffffff">MongoDB (Motor)</text>
+<text x="600" y="522" text-anchor="middle" font-family="Verdana, Geneva, DejaVu Sans, sans-serif" font-size="11.5" fill="#fdba74">users / groups / passwords</text>
+<path d="M600 542v46" stroke="#ff6ea9" stroke-width="2" stroke-dasharray="5 5"/>
+<rect x="330" y="588" width="540" height="76" rx="14" fill="#1f2937" stroke="#ff6ea9" stroke-width="2"/>
+<text x="600" y="620" text-anchor="middle" font-family="Verdana, Geneva, DejaVu Sans, sans-serif" font-size="14" font-weight="700" fill="#ffffff">Flask Keep-Alive</text>
+<text x="600" y="644" text-anchor="middle" font-family="Verdana, Geneva, DejaVu Sans, sans-serif" font-size="11.5" fill="#fdba74">/  /health  /ping</text>
+<text x="600" y="720" text-anchor="middle" font-family="Verdana, Geneva, DejaVu Sans, sans-serif" font-size="12" fill="#9ca3af">PDF &amp; Zip Maker Toolkit Bot - system map</text>
 </svg>

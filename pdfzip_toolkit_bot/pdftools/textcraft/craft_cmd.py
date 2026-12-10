@@ -7,6 +7,7 @@
 
 from modules import *
 from sentinel import *
+from core.nexus import images as craft_art
 
 file_name = "pdfzip_toolkit_bot/pdftools/textcraft/craft_cmd.py"
 
@@ -23,7 +24,7 @@ async def text2PDF(bot, message):
             lang_code=lang_code,
         )
         await message.reply_photo(
-            photo="https://graph.org/file/3218aa8e08eb10e216552.jpg",
+            photo=craft_art._asset("textcraft-1.jpg"),
             caption=tTXT,
             reply_markup=tBTN,
         )

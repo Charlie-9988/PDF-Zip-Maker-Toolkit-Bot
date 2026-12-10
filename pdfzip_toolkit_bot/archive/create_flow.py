@@ -306,8 +306,12 @@ async def create_final_archive(client: RoxyBot, message: Message, user_id: int):
 
         try:
             from core.nexus import images
-            if images.ARCHIVE_SUCCESS_STICKER:
-                await message.reply_sticker(sticker=images.ARCHIVE_SUCCESS_STICKER)
+            art = images.ARCHIVE_SUCCESS_STICKER
+            if art:
+                if art.startswith("CAAC"):
+                    await message.reply_sticker(sticker=art)
+                else:
+                    await message.reply_photo(photo=art)
         except Exception:
             pass
 

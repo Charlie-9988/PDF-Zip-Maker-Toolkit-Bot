@@ -17,9 +17,6 @@ import aiohttp
 import urllib.parse
 
 
-FALLBACK_COVER = "https://te.legra.ph/file/8dfa3760df91a218a629c.jpg"
-
-
 async def search_internet_archive(query: str, limit: int = 25) -> list:
     """
     Search Internet Archive for books. Returns a list of dicts.

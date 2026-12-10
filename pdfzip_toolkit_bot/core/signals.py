@@ -21,7 +21,7 @@ async def trigger_startup_signals(bot):
     from core.nexus import images
     if not images.WELCOME_PIC:
          logger.warning("Welcome picture not loaded. Refreshing fallback.")
-         images.WELCOME_PIC = "https://i.ibb.co/Fk0k6qnz/file-29661.jpg"
+         images.WELCOME_PIC = images._default_welcome_pic()
 
 async def trigger_shutdown_signals(bot):
     logger.info("De-initializing system signals... Cleaning active resources.")

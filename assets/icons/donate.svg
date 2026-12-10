@@ -1,8 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="28" height="28" role="img" aria-label="Donate / Beta">
-<title>Donate / Beta</title>
-<defs><linearGradient id="bg-donate" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#a78bfa"/></linearGradient></defs>
-<rect x="0.5" y="0.5" width="23" height="23" rx="6" fill="url(#bg-donate)" opacity="0.14"/>
-<g fill="none" stroke="#fb7185" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-<path d="M12 20s-7-4.4-9-9a5 5 0 0 1 9-4 5 5 0 0 1 9 4c-2 4.6-9 9-9 9z"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="28" height="28" role="img" aria-label="Donate">
+<title>Donate</title>
+<defs><linearGradient id="g-donate" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff6ea9"/><stop offset="1" stop-color="#ffa94f"/></linearGradient></defs>
+<rect x="0" y="0" width="24" height="24" rx="6.5" fill="url(#g-donate)"/>
+<g fill="none" stroke="#ffffff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+<path d="M12 19s-7-4.5-7-9.5A4 4 0 0 1 12 7a4 4 0 0 1 7 2.5C19 14.5 12 19 12 19z"/>
 </g>
 </svg>

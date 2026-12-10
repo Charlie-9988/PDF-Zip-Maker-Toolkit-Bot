@@ -7,6 +7,7 @@
 
 from . import *
 from sentinel import *
+from core.nexus import settings
 file_name = "pdfzip_toolkit_bot/downloader/inline/fallback.py"
 from pyrogram.types import (
     InputTextMessageContent,
@@ -37,7 +38,6 @@ async def default_ans(inline_query) -> list:
 
         answer = [
             InlineQueryResultArticle(
-                thumb_url="https://i.imgur.com/NmKgTrk.png",
                 title=CHUNK["sear_t"],
                 description=CHUNK["sear_d"],
                 input_message_content=InputTextMessageContent(CHUNK["sear_d"]),
@@ -49,14 +49,12 @@ async def default_ans(inline_query) -> list:
                 ),
             ),
             InlineQueryResultArticle(
-                thumb_url="https://i.imgur.com/vXzBL0G.png",
                 title=CHUNK["lang_t"],
                 reply_markup=BUTTON,
                 description=CHUNK["lang_d"],
                 input_message_content=InputTextMessageContent(CHUNK["lang_d"]),
             ),
             InlineQueryResultArticle(
-                thumb_url="https://i.imgur.com/tRqsigZ.png",
                 title=CHUNK["refer_t"],
                 description=CHUNK["refer_d"],
                 input_message_content=InputTextMessageContent(
@@ -65,11 +63,10 @@ async def default_ans(inline_query) -> list:
                 ),
             ),
             InlineQueryResultArticle(
-                thumb_url="https://i.imgur.com/ylUGuxH.png",
                 title="🌟SOURCE CODE 🌟",
                 description="About Source Code..",
                 input_message_content=InputTextMessageContent(
-                    f"https://github.com/RoxyBasicNeedBot",
+                    f"{settings.SOURCE_CODE}",
                     disable_web_page_preview=True,
                 ),
             ),
@@ -87,7 +84,6 @@ async def search(inline_query) -> list:
 
         answer = [
             InlineQueryResultArticle(
-                thumb_url="https://i.imgur.com/NmKgTrk.png",
                 title=CHUNK["sear_t"],
                 description=CHUNK["sear_d"],
                 input_message_content=InputTextMessageContent(CHUNK["sear_d"]),

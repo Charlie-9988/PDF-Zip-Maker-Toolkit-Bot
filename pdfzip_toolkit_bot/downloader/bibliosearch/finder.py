@@ -160,7 +160,8 @@ class Libgen:
                 if re.match(cover_regex, cover):
                     item["coverurl"] = f"{self.current_url}/covers/{cover}"
                 else:
-                    item["coverurl"] = "https://cdn2.iconfinder.com/data/icons/leto-blue-online-education/64/__book_mouth_education_online-512.png"
+                    from core.nexus import images as _art
+                    item["coverurl"] = _art._asset("cover.jpg")
 
             # Mirror links resolver
             if not return_fields or "mirrors" in return_fields:

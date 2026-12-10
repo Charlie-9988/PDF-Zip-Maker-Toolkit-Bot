@@ -1,8 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="28" height="28" role="img" aria-label="MongoDB / Platform">
-<title>MongoDB / Platform</title>
-<defs><linearGradient id="bg-database" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#a78bfa"/></linearGradient></defs>
-<rect x="0.5" y="0.5" width="23" height="23" rx="6" fill="url(#bg-database)" opacity="0.14"/>
-<g fill="none" stroke="#4ade80" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-<ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="28" height="28" role="img" aria-label="Database">
+<title>Database</title>
+<defs><linearGradient id="g-database" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff6ea9"/><stop offset="1" stop-color="#ffa94f"/></linearGradient></defs>
+<rect x="0" y="0" width="24" height="24" rx="6.5" fill="url(#g-database)"/>
+<g fill="none" stroke="#ffffff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+<ellipse cx="12" cy="6.5" rx="7" ry="2.8"/><path d="M5 6.5v11c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8v-11"/><path d="M5 12c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8"/>
 </g>
 </svg>

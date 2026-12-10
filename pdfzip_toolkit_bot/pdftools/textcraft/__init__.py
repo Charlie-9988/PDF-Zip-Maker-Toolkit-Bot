@@ -38,7 +38,6 @@ TXT = {}
 
 SCALE = { 1: "Landscape", 2: "Portrait" }
 
-# FONT PREVIEW: https://graph.org/roxy-pdftool-06-15
 FONT = {
     1: f"{path}/FONT_LIBRARY/DejaVuSans.ttf",
     2: f"{path}/FONT_LIBRARY/WinterSong-owRGB.ttf",

@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0ea5e9,50:8b5cf6,100:ec4899&height=120&section=header&text=Quick%20Start%20Guide&fontSize=26&fontColor=ffffff&animation=fadeIn" width="100%" alt="Quick%20Start%20Guide header" />
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:ff6ea9,50:ff9462,100:ffa94f&height=120&section=header&text=Quick%20Start%20Guide&fontSize=26&fontColor=ffffff&animation=fadeIn" width="100%" alt="Quick%20Start%20Guide header" />
 
 <img src="assets/divider.svg" width="100%" height="6" alt="divider" />
 

@@ -2,12 +2,10 @@
 <title>Thanks for using PDF &amp; Zip Maker Toolkit Bot</title>
 <defs>
   <linearGradient id="footGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-    <stop offset="0%" stop-color="#ec4899">
-      <animate attributeName="stop-color" values="#ec4899;#8b5cf6;#0ea5e9;#ec4899" dur="12s" repeatCount="indefinite"/>
-    </stop>
-    <stop offset="100%" stop-color="#0ea5e9">
-      <animate attributeName="stop-color" values="#0ea5e9;#ec4899;#8b5cf6;#0ea5e9" dur="12s" repeatCount="indefinite"/>
-    </stop>
+    <stop offset="0%" stop-color="#ff6ea9"/>
+    <animate attributeName="stop-color" values="#ff6ea9;#ffa94f;#ff6ea9" dur="12s" repeatCount="indefinite"/>
+    <stop offset="100%" stop-color="#ffa94f"/>
+    <animate attributeName="stop-color" values="#ffa94f;#ff6ea9;#ffa94f" dur="12s" repeatCount="indefinite"/>
   </linearGradient>
   <style>
     @keyframes waveMove { from { transform: translateX(0); } to { transform: translateX(-300px); } }
@@ -17,17 +15,17 @@
     @media (prefers-reduced-motion: reduce) { .wave, .msg { animation: none !important; } }
   </style>
 </defs>
-<rect x="0" y="0" width="1200" height="140" fill="url(#footGrad)" opacity="0.18"/>
+<rect x="0" y="0" width="1200" height="140" fill="url(#footGrad)" opacity="0.16"/>
 <g class="wave">
   <path d="M0 110 Q 75 90 150 110 T 300 110 T 450 110 T 600 110 T 750 110 T 900 110 T 1050 110 T 1200 110 T 1350 110 T 1500 110"
-        fill="none" stroke="url(#footGrad)" stroke-width="3" opacity="0.6"/>
+        fill="none" stroke="url(#footGrad)" stroke-width="3" opacity="0.65"/>
 </g>
 <text x="600" y="55" text-anchor="middle" class="msg"
-      font-family="Verdana, Geneva, DejaVu Sans, sans-serif" font-size="26" font-weight="700" fill="#a78bfa">
+      font-family="Verdana, Geneva, DejaVu Sans, sans-serif" font-size="26" font-weight="700" fill="#ff6ea9">
   Thanks for using PDF &amp; Zip Maker Toolkit Bot
 </text>
 <text x="600" y="82" text-anchor="middle"
-      font-family="Verdana, Geneva, DejaVu Sans, sans-serif" font-size="15" fill="#94a3b8">
-  Star the repo - Share with friends - Report issues - Contribute
+      font-family="Verdana, Geneva, DejaVu Sans, sans-serif" font-size="15" fill="#c2410c">
+  Made for creators - Fast - Secure - Multi-language
 </text>
 </svg>

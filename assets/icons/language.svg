@@ -1,8 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="28" height="28" role="img" aria-label="Languages">
-<title>Languages</title>
-<defs><linearGradient id="bg-language" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#a78bfa"/></linearGradient></defs>
-<rect x="0.5" y="0.5" width="23" height="23" rx="6" fill="url(#bg-language)" opacity="0.14"/>
-<g fill="none" stroke="#60a5fa" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-<circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a13 13 0 0 1 0 18"/><path d="M12 3a13 13 0 0 0 0 18"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="28" height="28" role="img" aria-label="Language">
+<title>Language</title>
+<defs><linearGradient id="g-language" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff6ea9"/><stop offset="1" stop-color="#ffa94f"/></linearGradient></defs>
+<rect x="0" y="0" width="24" height="24" rx="6.5" fill="url(#g-language)"/>
+<g fill="none" stroke="#ffffff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="12" cy="12" r="8"/><path d="M4 12h16"/><path d="M12 4c2.5 2.2 3.8 5 3.8 8S14.5 17.8 12 20c-2.5-2.2-3.8-5-3.8-8S9.5 6.2 12 4z"/>
 </g>
 </svg>

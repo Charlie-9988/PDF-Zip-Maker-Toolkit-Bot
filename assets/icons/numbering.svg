@@ -1,1 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#fbbf24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="10" y1="6" x2="21" y2="6"/><line x1="10" y1="12" x2="21" y2="12"/><line x1="10" y1="18" x2="21" y2="18"/><path d="M4 6h1v4M4 10h2M6 18H4c0-1 2-2 2-3s-1-1.5-2-1"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="28" height="28" role="img" aria-label="Numbering">
+<title>Numbering</title>
+<defs><linearGradient id="g-numbering" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff6ea9"/><stop offset="1" stop-color="#ffa94f"/></linearGradient></defs>
+<rect x="0" y="0" width="24" height="24" rx="6.5" fill="url(#g-numbering)"/>
+<g fill="none" stroke="#ffffff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="4.5" cy="6" r="1.2" fill="#ffffff" stroke="none"/><circle cx="4.5" cy="12" r="1.2" fill="#ffffff" stroke="none"/><circle cx="4.5" cy="18" r="1.2" fill="#ffffff" stroke="none"/><path d="M9 6h11M9 12h11M9 18h11"/>
+</g>
+</svg>

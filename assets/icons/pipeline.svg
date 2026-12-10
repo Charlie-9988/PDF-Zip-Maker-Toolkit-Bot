@@ -1,8 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="28" height="28" role="img" aria-label="AIO Pipeline">
-<title>AIO Pipeline</title>
-<defs><linearGradient id="bg-pipeline" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#a78bfa"/></linearGradient></defs>
-<rect x="0.5" y="0.5" width="23" height="23" rx="6" fill="url(#bg-pipeline)" opacity="0.14"/>
-<g fill="none" stroke="#38bdf8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-<path d="M4 6h4v4H4zM10 6h4v4h-4zM16 6h4v4h-4z"/><path d="M8 10v2a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2v-2M12 14v4"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="28" height="28" role="img" aria-label="Pipeline">
+<title>Pipeline</title>
+<defs><linearGradient id="g-pipeline" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff6ea9"/><stop offset="1" stop-color="#ffa94f"/></linearGradient></defs>
+<rect x="0" y="0" width="24" height="24" rx="6.5" fill="url(#g-pipeline)"/>
+<g fill="none" stroke="#ffffff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="4.5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19.5" cy="12" r="2"/><path d="M6.5 12h3.5M14 12h3.5"/>
 </g>
 </svg>

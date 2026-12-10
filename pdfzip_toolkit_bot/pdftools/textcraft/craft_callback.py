@@ -6,6 +6,7 @@
 # └─────────────────────────────────────────────────────────────┘
 
 from modules import *
+from core.nexus import images as craft_art
 from sentinel import *
 from pyrogram.types import InputMediaPhoto
 
@@ -28,7 +29,7 @@ async def text_to_pdf_cb(bot, callbackQuery):
                     text="pdf2TXT['size_btn']", lang_code=lang_code
                 )
                 tTXT = await util.createBUTTON(tTXT, "121")
-                media = "https://graph.org/file/3218aa8e08eb10e216552.jpg"
+                media = craft_art._asset("textcraft-1.jpg")
             if len(callbackQuery.data.split("|")) == 2:
                 tTXT, _ = await util.translate(
                     text="pdf2TXT['fifteen']", lang_code=lang_code
@@ -40,7 +41,7 @@ async def text_to_pdf_cb(bot, callbackQuery):
                     inDir=tTXT, value=f"{callbackQuery.data}", front=front
                 )
                 tTXT = await util.createBUTTON(tTXT, "15551")
-                media = "https://graph.org/file/83c1f58d4c36b62aa92f3.jpg"
+                media = craft_art._asset("textcraft-2.jpg")
             elif len(callbackQuery.data.split("|")) == 3:
                 tTXT, _ = await util.translate(
                     text="pdf2TXT['fifteen']", lang_code=lang_code
@@ -52,7 +53,7 @@ async def text_to_pdf_cb(bot, callbackQuery):
                     inDir=tTXT, value=f"{callbackQuery.data}", front=front
                 )
                 tTXT = await util.createBUTTON(tTXT, "15551")
-                media = "https://graph.org/file/83c1f58d4c36b62aa92f3.jpg"
+                media = craft_art._asset("textcraft-2.jpg")
             elif len(callbackQuery.data.split("|")) == 4:
                 tTXT, _ = await util.translate(
                     text="pdf2TXT['six']", lang_code=lang_code
@@ -64,7 +65,7 @@ async def text_to_pdf_cb(bot, callbackQuery):
                     inDir=tTXT, value=f"{callbackQuery.data}", front=front
                 )
                 tTXT = await util.createBUTTON(tTXT, "1331")
-                media = "https://graph.org/file/055bc5df94dc7859f59fd.jpg"
+                media = craft_art._asset("textcraft-3.jpg")
             elif len(callbackQuery.data.split("|")) == 5:
                 tTXT, _ = await util.translate(
                     text="pdf2TXT['six_']", lang_code=lang_code
@@ -76,7 +77,7 @@ async def text_to_pdf_cb(bot, callbackQuery):
                     inDir=tTXT, value=f"{callbackQuery.data}", front=front
                 )
                 tTXT = await util.createBUTTON(tTXT, "1331")
-                media = "https://graph.org/file/eab296f9c761332a9bb50.jpg"
+                media = craft_art._asset("textcraft-4.jpg")
 
             if tTXT is None or media is None:
                 # callback data did not match any known step (e.g. too many parts)

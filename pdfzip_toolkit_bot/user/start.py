@@ -23,7 +23,6 @@
 import asyncio
 import os
 import shutil
-import time
 import psutil
 from core.nexus import settings, dm, images
 from core.corestate import dataBASE, myID, invite_link, works, ping_list, CUSTOM_THUMBNAIL_U, CUSTOM_THUMBNAIL_C, GROUPS, DATA
@@ -80,7 +79,7 @@ async def start_cmd(bot_client: RoxyBot, message: Message):
             tTXT, tBTN = await translate(
                 text="HOME['HomeA']",
                 lang_code=lang_code,
-                order=2121 if message.chat.id not in dm.ADMINS else 21221,
+                order=2222 if message.chat.id not in dm.ADMINS else 22221,
                 button="HOME['HomeACB']" if message.chat.id not in dm.ADMINS else "HOME['HomeAdminCB']",
             )
 
@@ -96,108 +95,12 @@ async def start_cmd(bot_client: RoxyBot, message: Message):
                 logger.warning(f"FloodWait in /start: waiting {e.value} seconds")
                 await asyncio.sleep(e.value + 1)
         
-        tTXT, tBTN = await translate(text="HOME['search']", lang_code=lang_code)
-        
-        # Contact Admin: a URL button only when there is a REAL clickable
-        # link (https://t.me/<username> or an explicit REPORT_LINK). With
-        # only OWNER_ID configured there is no username to open, so the
-        # button becomes a message-relay callback instead - the bot forwards
-        # the user's message straight to the admin's DM. (A tg://user?id=...
-        # URL button looks clickable but opens nothing - that was the
-        # "Contact Admin not working" bug.)
-        if settings.REPORT.startswith(("http://", "https://")):
-            _contact_btn = InlineKeyboardButton(
-                text="📩 Contact Admin 📩", url=settings.REPORT
-            )
-        else:
-            _contact_btn = InlineKeyboardButton(
-                text="📩 Contact Admin 📩", callback_data="contact_admin"
-            )
-
-        for retry in range(3):
-            try:
-                await message.reply_sticker(
-                    sticker="CAACAgUAAxkBAAIDK2k6tE1vTHhIs_tYD3bIuTC5rpLzAAKdFwACZzqZVsIlT2pK1QJuHgQ",
-                    reply_markup=InlineKeyboardMarkup([[_contact_btn]]),
-                )
-                break
-            except FloodWait as e:
-                logger.warning(f"FloodWait in /start sticker: waiting {e.value} seconds")
-                await asyncio.sleep(e.value + 1)
-        
         if "-" in message.text and get_pdf:
             from pdftools.reactor.ops.pdf_deeplink import decode
             await decode(bot_client, get_pdf, message, lang_code)
         return await message.delete()
     except Exception as e:
         logger.error(f"Error in start_cmd: {e}", exc_info=True)
-
-@RoxyBot.on_callback_query(filters.regex("^contact_admin$"), group=0)
-async def contact_admin_callback(bot_client: RoxyBot, callbackQuery: CallbackQuery):
-    """Contact-Admin relay: collect a message from the user and forward it
-    to the owner's DM. Used when no public username is configured (a
-    tg://user?id=... URL button opens nothing - this always works)."""
-    try:
-        if not settings.OWNER_ID:
-            return await callbackQuery.answer(
-                "Admin contact is not configured yet.", show_alert=True
-            )
-        await callbackQuery.answer()
-
-        from sentinel.dialogstream import ask
-
-        prompt = await ask(
-            bot_client,
-            chat_id=callbackQuery.from_user.id,
-            text=(
-                "✉️ <b>Message the admin</b>\n\n"
-                "Send your message now — text, photo, document or voice.\n"
-                "It will be forwarded to the admin, who can reply here.\n\n"
-                "Type /cancel to abort."
-            ),
-            timeout=300,
-        )
-        if prompt is None:
-            return  # timeout or dialog error - nothing to relay
-
-        if prompt.text and prompt.text.strip().lower() in ("/cancel", "cancel"):
-            return await bot_client.send_message(
-                callbackQuery.from_user.id, "❌ Cancelled — nothing was sent."
-            )
-
-        user = prompt.from_user
-        header = (
-            f"📩 <b>Contact Admin</b>\n"
-            f"From: {user.mention if user else 'unknown'}\n"
-            f"User ID: <code>{user.id if user else '?'}</code>"
-        )
-        try:
-            await bot_client.send_message(settings.OWNER_ID, header)
-            await bot_client.forward_messages(
-                chat_id=settings.OWNER_ID,
-                from_chat_id=prompt.chat.id,
-                message_ids=prompt.id,
-            )
-        except Exception as delivery_err:
-            logger.warning(f"Contact-Admin relay delivery failed: {delivery_err}")
-            return await bot_client.send_message(
-                callbackQuery.from_user.id,
-                "❌ I couldn't reach the admin right now — please try again later.",
-            )
-
-        await bot_client.send_message(
-            callbackQuery.from_user.id,
-            "✅ <b>Delivered!</b> The admin received your message and can reply here.",
-        )
-    except Exception as e:
-        logger.error(f"Error in contact_admin_callback: {e}", exc_info=True)
-        try:
-            await callbackQuery.answer(
-                "Something went wrong — please try again.", show_alert=True
-            )
-        except Exception:
-            pass
-
 
 @RoxyBot.on_callback_query(filters.regex("^Home"))
 async def home_callback(bot_client: RoxyBot, callbackQuery: CallbackQuery):
@@ -219,7 +122,7 @@ async def home_callback(bot_client: RoxyBot, callbackQuery: CallbackQuery):
                     )
                 tTXT, tBTN = await translate(
                     text="HOME['HomeA']",
-                    order=2121,
+                    order=2222 if callbackQuery.message.chat.id not in dm.ADMINS else 22221,
                     button="HOME['HomeACB']" if callbackQuery.message.chat.id not in dm.ADMINS else "HOME['HomeAdminCB']",
                     lang_code=lang_code,
                 )
@@ -449,3 +352,72 @@ async def start_share_download(bot_client: RoxyBot, message: Message):
     from archive.sharelinks import handle_share_download
     await handle_share_download(bot_client, message, link_id)
     raise StopPropagation
+
+
+@RoxyBot.on_callback_query(filters.regex(r"^arch"), group=0)
+async def archive_menu_callback(bot_client: RoxyBot, callbackQuery: CallbackQuery):
+    """Layer-2 /start menu for the Archives feature group. The category
+    button swaps the welcome keyboard for the Archives panel; each action
+    button invokes the REAL command handler with the welcome message, so
+    the feature runs and replies right below the menu."""
+    try:
+        lang_code = await getLang(callbackQuery.message.chat.id)
+        if await render.header(bot_client, callbackQuery, lang_code, doc=False):
+            return
+
+        data = callbackQuery.data
+        if data == "arch":
+            await callbackQuery.answer()
+            kb = InlineKeyboardMarkup(
+                [
+                    [
+                        InlineKeyboardButton("🗜 Unzip", callback_data="arch|unzip"),
+                        InlineKeyboardButton("📦 Create ZIP", callback_data="arch|create"),
+                    ],
+                    [
+                        InlineKeyboardButton("📁 File Queue", callback_data="arch|files"),
+                        InlineKeyboardButton("📂 Folder Mode", callback_data="arch|folder"),
+                    ],
+                    [
+                        InlineKeyboardButton("🔗 Share Link", callback_data="arch|share"),
+                        InlineKeyboardButton("📋 My Links", callback_data="arch|mylinks"),
+                    ],
+                    [
+                        InlineKeyboardButton("⬅️ Home", callback_data="Home|A"),
+                        InlineKeyboardButton("❌ Close", callback_data="close|mee"),
+                    ],
+                ]
+            )
+            return await callbackQuery.message.edit_reply_markup(kb)
+
+        await callbackQuery.answer()
+        action = data.split("|", 1)[1]
+        if action == "unzip":
+            from archive.unzip.handlers import unzip_command
+            return await unzip_command(bot_client, callbackQuery.message)
+        if action == "create":
+            from archive.create_flow import create_command
+            return await create_command(bot_client, callbackQuery.message)
+        if action == "files":
+            from archive.queue import files_command
+            return await files_command(bot_client, callbackQuery.message)
+        if action == "folder":
+            from archive.folders import _menu_text, _menu_keyboard
+            return await callbackQuery.message.reply_text(
+                _menu_text(callbackQuery.from_user.id),
+                reply_markup=_menu_keyboard(callbackQuery.from_user.id),
+            )
+        if action == "share":
+            from archive.sharelinks import share_command
+            return await share_command(bot_client, callbackQuery.message)
+        if action == "mylinks":
+            from archive.sharelinks import mylinks_command
+            return await mylinks_command(bot_client, callbackQuery.message)
+    except Exception as e:
+        logger.error(f"Error in archive_menu_callback: {e}", exc_info=True)
+        try:
+            await callbackQuery.answer(
+                "Something went wrong - please try again.", show_alert=True
+            )
+        except Exception:
+            pass

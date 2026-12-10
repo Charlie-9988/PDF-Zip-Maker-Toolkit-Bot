@@ -115,10 +115,20 @@ def get_legacy_dict(var_name: str, lang_code: str):
     RESTART = { "msg" : get_text('RESTART', lang_code), "btn" : { get_text('CLOSE', lang_code) : "close|mee" }}
     HOME = {
         "HomeA" : get_text('HOME_A', lang_code), "HomeB" : get_text('HOME_B', lang_code), "HomeC" : get_text('HOME_C', lang_code), "HomeD" : get_text('HOME_D', lang_code), "search" : [get_text('SEARCH_PDF', lang_code), get_text('BETA_MSG', lang_code)],
-        "HomeACB" : { get_text('SETTINGS', lang_code) : "Home|B", get_text('LANGUAGE', lang_code) : "set|lang", get_text('HELP', lang_code) : "Home|C", get_text('CHANNEL', lang_code) : f"{str(settings.OWNED_CHANNEL)}",
-                     get_text('SOURCE', lang_code) : f"{str(settings.SOURCE_CODE)}", get_text('ADD_GROUP', lang_code) : "https://t.me/{}?startgroup=True" },
-        "HomeAdminCB" : { get_text('SETTINGS', lang_code) : "Home|B", get_text('LANGUAGE', lang_code) : "set|lang", get_text('HELP', lang_code) : "Home|C",
-            "🗽 STATUS 🗽" : f"status|home", get_text('ADD_GROUP', lang_code) : "https://t.me/{}?startgroup=True", get_text('CLOSE', lang_code) : "close|mee" },
+        # /start home keyboard - grouped by feature niche. Layer 1 = these
+        # category buttons; layer 2 = Archives panel / PDF menu / Status /
+        # Help pages; layers 3-4 = the operations inside each menu.
+        # Rows (order 2222 / 22221): [Archives, PDF] [Settings, Language]
+        # [Help, Status] [Add, Close] (+ [Dashboard, ] for admins).
+        "HomeACB" : { "📦 Archives" : "arch", "📄 PDF Tools" : "pdf",
+            get_text('SETTINGS', lang_code) : "Home|B", get_text('LANGUAGE', lang_code) : "set|lang",
+            get_text('HELP', lang_code) : "Home|C", "📊 Status" : "status|home",
+            get_text('ADD_GROUP', lang_code) : "https://t.me/{}?startgroup=True", get_text('CLOSE', lang_code) : "close|mee" },
+        "HomeAdminCB" : { "📦 Archives" : "arch", "📄 PDF Tools" : "pdf",
+            get_text('SETTINGS', lang_code) : "Home|B", get_text('LANGUAGE', lang_code) : "set|lang",
+            get_text('HELP', lang_code) : "Home|C", "📊 Status" : "status|home",
+            "🛠 Dashboard" : "roxybot_dash_open", get_text('ADD_GROUP', lang_code) : "https://t.me/{}?startgroup=True",
+            get_text('CLOSE', lang_code) : "close|mee" },
         "HomeBCB" : { get_text('THUMB', lang_code) : "set|thumb", get_text('NAME', lang_code) : "set|fname", get_text('API', lang_code) : "set|api", get_text('CAPTION', lang_code) : "set|capt", get_text('BACK_HOME', lang_code) : "Home|B2A" },
         "HomeCCB" : { get_text('BACK_HOME', lang_code) : "Home|A", get_text('INSTRUCTIONS', lang_code) : "Home|D" }, "HomeDCB" : { get_text('HELP', lang_code) : "Home|C", get_text('BACK_HOME', lang_code) : "Home|A" } }
     HomeG = { "HomeACB" : { get_text('LANGUAGE', lang_code) : "set|lang", get_text('HELP', lang_code) : "Home|C", get_text('CHANNEL', lang_code) : f"{str(settings.OWNED_CHANNEL)}",

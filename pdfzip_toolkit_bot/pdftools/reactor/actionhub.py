@@ -48,6 +48,10 @@ async def _pdf(bot, callbackQuery):
             tTXT, tBTN = await util.translate(
                 button="PDF_MESSAGE['pdf_button']", order=22222221, lang_code=lang_code
             )
+            # Keep one-tap navigation back to the /start home menu.
+            tBTN.inline_keyboard.append(
+                [InlineKeyboardButton("⬅️ Home", callback_data="Home|A")]
+            )
             return await callbackQuery.message.edit_reply_markup(tBTN)
 
         data = data.split("|", 1)[1]
@@ -159,7 +163,10 @@ async def _pdf(bot, callbackQuery):
                 tTXT = await util.createBUTTON(tTXT, "122221")
                 return await callbackQuery.message.edit_reply_markup(tTXT)
 
-        # edit button
+        # edit button - keep one-tap navigation back to the /start home menu
+        tBTN.inline_keyboard.append(
+            [InlineKeyboardButton("⬅️ Home", callback_data="Home|A")]
+        )
         return await callbackQuery.message.edit_reply_markup(tBTN)
     except Exception as e:
         logger.error(f"🐞 Error: {e}", exc_info=True)

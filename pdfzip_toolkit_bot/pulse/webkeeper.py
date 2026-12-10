@@ -48,7 +48,7 @@ class WebKeeper:
                             <p>✅ Bot is running successfully!</p>
                             <p>Version: {BOT_VERSION}</p>
                             <hr>
-                            <p><a href="{settings.OWNED_CHANNEL}" target="_blank">📱 Telegram</a></p>
+                            {f'<p><a href="{settings.OWNED_CHANNEL}" target="_blank">📱 Telegram</a></p>' if settings.OWNED_CHANNEL else ''}
                         </div>
                     </body>
                 </html>

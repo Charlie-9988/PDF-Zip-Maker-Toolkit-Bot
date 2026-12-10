@@ -123,7 +123,7 @@ signs PDFs, and anyone who just wants a reliable way to zip/unzip files directly
 | Archive formats you can **create** | **4** — ZIP, TAR, TAR.GZ, 7z | `archive/engine.py` |
 | Archive type families `/unzip` can **extract** | **11** — ZIP, 7z, RAR/RAR5, TAR, TAR.GZ, TAR.BZ2, TAR.XZ, GZ, BZ2, XZ, ISO | `archive/unzip/detect.py` |
 | Interface languages | **17** | `core/langs/*.py` |
-| Distinct commands | **28** (36 command keywords incl. aliases) | `sentinel/cmdvault.py` / `cmdlist.py` |
+| Distinct commands | **31** (39 command keywords incl. aliases) | `sentinel/cmdvault.py` / `cmdlist.py` |
 | Documented environment variables | **37** | `.env.example` |
 | Hand-written SVG assets shipped | **54** (icons) + 8 (banner/divider/typing/footer/workflow/architecture) | `assets/` |
 
@@ -244,7 +244,7 @@ signs PDFs, and anyone who just wants a reliable way to zip/unzip files directly
 <td width="33%" valign="top">
 <img src="assets/icons/donate.svg" width="30" height="30" alt="p. Support icon" /><br/>
 <b>p. Support</b><br/>
-<sub>Telegram Stars donation, beta mode, credits.</sub><br/>
+<sub>Telegram Stars donation, beta mode, credits, Contact-Admin relay.</sub><br/>
 <a href="#p-support">→ details</a>
 </td>
 <td width="33%" valign="top">
@@ -616,6 +616,7 @@ Ways to support the project and try experimental features early.
 | Donate | Support the bot with real Telegram Stars payments, plus a coffee button; pre-checkout and successful-payment handlers. | `/donate` |
 | Beta mode | Opt in to beta features via a referral-gated beta pass. | `/beta` |
 | Credits | See who built the bot and the original source projects. | credits button |
+| Contact Admin relay | The 📩 Contact Admin button opens a chat-style prompt; your message is forwarded straight to the owner's DM (works without any public username). | 📩 Contact Admin button |
 
 <img src="assets/divider.svg" width="100%" height="8" alt="animated gradient divider" />
 
@@ -762,7 +763,7 @@ Generated directly from the real command vault (`sentinel/cmdvault.py`) — noth
 Commands are grouped by the **same feature areas (a–q)** used in
 [Feature Highlights](#feature-highlights) — every command appears in exactly one group.
 
-### 👤 User Commands (22)
+### 👤 User Commands (25)
 
 #### 🚀 Getting started (core)
 
@@ -772,6 +773,8 @@ Commands are grouped by the **same feature areas (a–q)** used in
 | `/help` | ❓ How to use the bot |
 | `/stats` | 📊 Bot statistics |
 | `/cancel` | ❌ Cancel current operation (alias: /refresh /clear /reset) |
+| `/id` | 🆔 Your user ID and chat ID (works in groups too) |
+| `/ping` | 🏓 Telegram latency, bot uptime and version |
 
 #### 🗄️ a. Archive Creator · 🗂️ d. Queue & Folders
 
@@ -811,6 +814,7 @@ Commands are grouped by the **same feature areas (a–q)** used in
 |---|---|
 | `/txt2pdf` | 📝 Convert text to PDF |
 | `/hd` | 🖼 High quality photo processing |
+| `/pdfinfo` | ℹ️ PDF pages, size, encryption & metadata (reply to a PDF) |
 
 > ☁️ **c. Downloader**, **k. Security**, **l. AIO Pipeline** and **j. inline search** need **no
 > command** — paste a URL, or use the inline keyboards that appear on every PDF.
@@ -836,7 +840,7 @@ Commands are grouped by the **same feature areas (a–q)** used in
 | `/set` | ⚙ Re-register bot commands |
 
 > [!NOTE]
-> Several commands are aliases of the same handler (rule C of the merge spec): `/cancel` ≡ `/refresh` ≡ `/clear` ≡ `/reset`; `/dashboard` ≡ `/admin` ≡ `/panel` ≡ `/report`; `/cast` ≡ `/send`; `/analyse` ≡ `/check`. Counting every alias separately gives **36 total command keywords** across **28 distinct commands**.
+> Several commands are aliases of the same handler (rule C of the merge spec): `/cancel` ≡ `/refresh` ≡ `/clear` ≡ `/reset`; `/dashboard` ≡ `/admin` ≡ `/panel` ≡ `/report`; `/cast` ≡ `/send`; `/analyse` ≡ `/check`. Counting every alias separately gives **39 total command keywords** across **31 distinct commands**.
 
 <img src="assets/divider.svg" width="100%" height="8" alt="animated gradient divider" />
 

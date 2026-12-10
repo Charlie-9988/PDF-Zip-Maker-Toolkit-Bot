@@ -168,13 +168,14 @@ class BotSettings:
         self.OWNER_ID: int = int(owner_str) if owner_str.isdigit() else 0
 
         # Identity fallback chain (the repository URL is NEVER shown by
-        # default): OWNER_USERNAME's t.me link > tg://user?id=OWNER_ID >
-        # empty. Explicit SOURCE_CODE / REPORT_LINK / FEEDBACK_LINK /
-        # OWNED_CHANNEL env vars always win. Works identically on Railway,
-        # Render or any host - only env vars are read.
-        _identity = self.OWNER_CONTACT or (
-            f"tg://user?id={self.OWNER_ID}" if self.OWNER_ID else ""
-        )
+        # default): OWNER_USERNAME's https://t.me/... link > empty.
+        # Explicit SOURCE_CODE / REPORT_LINK / FEEDBACK_LINK / OWNED_CHANNEL
+        # env vars always win. OWNER_ID is deliberately never rendered as a
+        # link (tg://user?id=... deep links open nothing useful in buttons or
+        # message text) - it powers the Contact-Admin message relay in
+        # user/start.py instead. Works identically on Railway, Render or any
+        # host - only env vars are read.
+        _identity = self.OWNER_CONTACT
         self.SOURCE_CODE: str = _env_str("SOURCE_CODE", default=_identity)
         _default_contact = _identity
         self.REPORT: str = _env_str("REPORT_LINK", default=_default_contact)

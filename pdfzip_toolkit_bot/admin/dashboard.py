@@ -97,6 +97,11 @@ async def dashboard_callback(client: RoxyBot, callback_query: CallbackQuery):
         return
     data = callback_query.data
 
+    if data == "roxybot_dash_open":
+        # "🛠 Dashboard" button on the /start home menu: open the dashboard
+        # by running the real /dashboard handler on the tapped message.
+        return await dashboard_command(client, callback_query.message)
+
     if data == "roxybot_dash_refresh":
         await callback_query.answer("🔄 Refreshing...")
         await callback_query.message.edit_text(await _dashboard_text(), reply_markup=_dashboard_keyboard())

@@ -106,11 +106,21 @@ class MediaAssets:
         )
 
         # Welcome photo: ROXYBOT_WELCOME_IMAGE env override wins; otherwise the
-        # built-in fallback image. (The old build scraped another bot's channel
-        # post for this photo via an obfuscated URL - removed: the /start
-        # welcome image must not come from a third-party channel.)
+        # repo-local asset (assets/welcome.jpg - our own artwork, no third-party
+        # watermark); only then the original remote fallback URL.
         override = os.environ.get("ROXYBOT_WELCOME_IMAGE", "").strip()
-        self.WELCOME_PIC = override or "https://i.ibb.co/Fk0k6qnz/file-29661.jpg"
+        self.WELCOME_PIC = override or self._default_welcome_pic()
+
+    @staticmethod
+    def _default_welcome_pic() -> str:
+        local = os.path.join(
+            os.path.dirname(
+                os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+            ),
+            "assets",
+            "welcome.jpg",
+        )
+        return local if os.path.isfile(local) else "https://i.ibb.co/Fk0k6qnz/file-29661.jpg"
 
 
 class BotSettings:

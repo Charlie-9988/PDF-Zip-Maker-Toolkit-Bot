@@ -244,7 +244,7 @@ signs PDFs, and anyone who just wants a reliable way to zip/unzip files directly
 <td width="33%" valign="top">
 <img src="assets/icons/donate.svg" width="30" height="30" alt="p. Support icon" /><br/>
 <b>p. Support</b><br/>
-<sub>Telegram Stars donation, beta mode, credits, Contact-Admin relay.</sub><br/>
+<sub>Telegram Stars donation, beta mode, credits, feedback &amp; support links.</sub><br/>
 <a href="#p-support">→ details</a>
 </td>
 <td width="33%" valign="top">
@@ -616,7 +616,6 @@ Ways to support the project and try experimental features early.
 | Donate | Support the bot with real Telegram Stars payments, plus a coffee button; pre-checkout and successful-payment handlers. | `/donate` |
 | Beta mode | Opt in to beta features via a referral-gated beta pass. | `/beta` |
 | Credits | See who built the bot and the original source projects. | credits button |
-| Contact Admin relay | The 📩 Contact Admin button opens a chat-style prompt; your message is forwarded straight to the owner's DM (works without any public username). | 📩 Contact Admin button |
 
 <img src="assets/divider.svg" width="100%" height="8" alt="animated gradient divider" />
 
@@ -931,7 +930,7 @@ All 37 environment variables are documented once in [`.env.example`](.env.exampl
 
 > [!TIP]
 > **Make it yours:** set `OWNER_USERNAME` (e.g. `@yourname`) — or just `OWNER_ID`, which the bot
-> turns into a `tg://user?id=…` deep link — and every Contact-Admin / Support / Report-issue link,
+> turns into a `tg://user?id=…` deep link — and every Support / Report-issue / Feedback link,
 > in all 17 languages, plus the "Powered by" watermark, generated-PDF metadata, log-channel tags
 > and the web landing page will show **your** identity. The bot never displays a repository URL
 > unless you explicitly set `SOURCE_CODE`. Works the same on Railway, Render or any host — it only
@@ -952,7 +951,7 @@ All 37 environment variables are documented once in [`.env.example`](.env.exampl
 |---|---|---|---|---|
 | `DATABASE_NAME` | string | No | `pdfziptoolkitbot` | MongoDB database name. |
 | `OWNER_ID` | int | No | `—` | Your Telegram numeric user ID. |
-| `OWNER_USERNAME` | string | No | `—` | **Your identity**: `@name`, `name`, or a full `https://t.me/...` link. Drives every Contact-Admin / Support / Report-issue link, the "Powered by" watermark on processed files, generated-PDF metadata, log-channel tags and the web landing page. If unset, `OWNER_ID` is used instead (`tg://user?id=…` deep link). Empty = no identity. |
+| `OWNER_USERNAME` | string | No | `—` | **Your identity**: `@name`, `name`, or a full `https://t.me/...` link. Drives every Support / Report-issue / Feedback link, the "Powered by" watermark on processed files, generated-PDF metadata, log-channel tags and the web landing page. If unset, `OWNER_ID` is used instead (`tg://user?id=…` deep link). Empty = no identity. |
 | `ADMINS` | int list | No | `—` | Space/comma-separated admin user IDs. `ADMIN_IDS` accepted as a legacy fallback. |
 | `LOG_CHANNEL` | int | No | `—` | Channel ID the bot logs events to. |
 | `LOG_FILE` | string | No | `log.txt` | Local log file path. |
@@ -975,7 +974,7 @@ All 37 environment variables are documented once in [`.env.example`](.env.exampl
 | `RENDER_URL` | string | No | `—` | Public URL to self-ping and prevent PaaS spin-down. |
 | `SOURCE_CODE` | URL | No | owner identity | Source link shown in /help, /about. Defaults to `OWNER_USERNAME`'s Telegram, else `tg://user?id=` `OWNER_ID` — **never** a repository URL unless you set this explicitly. |
 | `OWNED_CHANNEL` | URL | No | owner identity | Your updates channel link (Support-Channel button). Defaults to your Telegram identity. |
-| `REPORT_LINK` | URL | No | owner identity | Overrides the Contact-Admin / report-issue link everywhere. |
+| `REPORT_LINK` | URL | No | owner identity | Overrides the support / report-issue link everywhere. |
 | `FEEDBACK_LINK` | URL | No | owner identity | Overrides the feedback link shown in support flows. |
 
 ### Extraction limits (`/unzip`)

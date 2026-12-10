@@ -40,6 +40,9 @@ class CommandVault:
             BotCommand("donate", "☕ Support the bot with Stars"),
             BotCommand("analyse", "🔍 Analyse a document (groups)"),
             BotCommand("stats", "📊 Bot statistics"),
+            BotCommand("id", "🆔 Your user & chat IDs"),
+            BotCommand("ping", "🏓 Latency, uptime & version"),
+            BotCommand("pdfinfo", "ℹ️ PDF details (reply to a PDF)"),
         ]
 
         admin_commands = user_commands + [

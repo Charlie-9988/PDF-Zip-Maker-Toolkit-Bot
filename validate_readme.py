@@ -205,7 +205,7 @@ def run_validation(build_dir, feature_matrix_path=None):
     claims = [
         ("43", real_ops, "dedicated PDF-operation modules"),
         ("17", real_langs, "interface languages"),
-        ("36", real_cmd_keywords, "total command keywords incl. aliases"),
+        ("39", real_cmd_keywords, "total command keywords incl. aliases"),
         ("37", real_env_vars, "documented environment variables"),
         ("167", py_files, "Python source files in pdfzip_toolkit_bot/"),
     ]

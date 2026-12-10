@@ -16,11 +16,13 @@
 # └─────────────────────────────────────────────────────────────┘
 
 from datetime import datetime
+import time
 import psutil
+import fitz
 from pyrogram import Client as RoxyBot, filters
 from pyrogram.types import Message
 
-from core.nexus import images
+from core.nexus import images, dm, settings
 from core.corestate import dataBASE
 from archive.engine import engine
 from archive.create_flow import clear_archive_state
@@ -141,3 +143,113 @@ async def cancel_command(client: RoxyBot, message: Message):
         await message.reply_text("✅ <b>Operation cancelled!</b>\n\n<blockquote>" + "\n".join(parts) + "</blockquote>")
     else:
         await message.reply_text("ℹ️ No active operation to cancel.")
+
+
+# ── /id - who am I / where is this chat ─────────────────────────────────────
+
+@RoxyBot.on_message(filters.command("id"), group=0)
+async def id_command(client: RoxyBot, message: Message):
+    """Show the requester's user ID and the current chat ID (private or group)."""
+    user = message.from_user
+    if not user:
+        return
+    lines = [
+        f"🆔 <b>Your ID:</b> <code>{user.id}</code>",
+        f"💬 <b>Chat ID:</b> <code>{message.chat.id}</code>",
+    ]
+    if user.username:
+        lines.append(f"👤 <b>Username:</b> @{user.username}")
+    if message.chat.title:
+        lines.append(f"🏷 <b>Chat title:</b> {message.chat.title}")
+    if user.id in dm.ADMINS:
+        lines.append("🛡 <b>You are an admin of this bot.</b>")
+    await message.reply("\n".join(lines))
+
+
+# ── /ping - latency, uptime & version ───────────────────────────────────────
+
+@RoxyBot.on_message(filters.command("ping") & filters.private, group=0)
+async def ping_command(client: RoxyBot, message: Message):
+    """Quick health check: Telegram round-trip latency, uptime and version."""
+    started = time.monotonic()
+    me = await client.get_me()
+    latency_ms = (time.monotonic() - started) * 1000
+    from pulse.webkeeper import BOT_VERSION
+    uptime = format_uptime((datetime.now() - BOT_START_TIME).total_seconds())
+    await message.reply(
+        f"🏓 <b>Pong!</b> <code>{latency_ms:.0f} ms</code>\n"
+        f"⏱ Uptime: <b>{uptime}</b>\n"
+        f"🤖 @{me.username} · v{BOT_VERSION}"
+    )
+
+
+# ── /pdfinfo - PDF metadata at a glance ─────────────────────────────────────
+
+def _human_size(n: float) -> str:
+    for unit in ("B", "KB", "MB", "GB", "TB"):
+        if n < 1024 or unit == "TB":
+            return f"{n:.0f} {unit}" if unit == "B" else f"{n:.1f} {unit}"
+        n /= 1024
+
+
+@RoxyBot.on_message(filters.command("pdfinfo") & filters.private, group=0)
+async def pdfinfo_command(client: RoxyBot, message: Message):
+    """Reply to a PDF with /pdfinfo: pages, size, encryption, metadata, layout."""
+    src = message.reply_to_message
+    doc = src.document if src else None
+    name = (doc.file_name or "") if doc else ""
+    if not doc or not name.lower().endswith(".pdf"):
+        return await message.reply(
+            "ℹ️ <b>Usage:</b> reply to a PDF file with /pdfinfo\n\n"
+            "Shows pages, size, encryption, producer, title and page dimensions."
+        )
+    if doc.file_size and doc.file_size > settings.MAX_FILE_SIZE * 1024 * 1024:
+        return await message.reply(
+            f"⚠️ That file is larger than the {settings.MAX_FILE_SIZE} MB limit."
+        )
+    status = await message.reply("⏳ Reading PDF…")
+    try:
+        data = await client.download_media(doc, in_memory=True)
+        with fitz.open(stream=data.getvalue(), filetype="pdf") as pdf:
+            try:
+                pages = pdf.page_count
+            except Exception:
+                pages = 0
+            meta = pdf.metadata or {}
+            encrypted = bool(pdf.is_encrypted)
+            locked = bool(getattr(pdf, "needs_pass", False))
+            lines = [
+                f"ℹ️ <b>{name}</b>",
+                f"📏 Size: <code>{_human_size(doc.file_size or 0)}</code>",
+                f"📄 Pages: <b>{pages or '?'}</b>",
+            ]
+            if encrypted:
+                lines.append(
+                    "🔒 Encrypted: <b>yes</b> "
+                    + ("(password required)" if locked else "(opened with empty password)")
+                )
+            else:
+                lines.append("🔓 Encrypted: <b>no</b>")
+            if meta.get("format"):
+                lines.append(f"🧾 PDF version: <code>{meta['format']}</code>")
+            for label, key in (
+                ("Title", "title"),
+                ("Author", "author"),
+                ("Producer", "producer"),
+                ("Creator", "creator"),
+            ):
+                if meta.get(key):
+                    lines.append(f"{label}: <code>{str(meta[key])[:80]}</code>")
+            if pages and not locked:
+                rect = pdf[0].rect
+                lines.append(
+                    f"📐 Page 1: <code>{rect.width:.0f}×{rect.height:.0f} pt</code> "
+                    f"({rect.width * 25.4 / 72:.0f}×{rect.height * 25.4 / 72:.0f} mm)"
+                )
+            await status.edit("\n".join(lines))
+    except Exception as e:
+        logger.error(f"/pdfinfo failed: {e}", exc_info=True)
+        try:
+            await status.edit(f"❌ Couldn't read that PDF: <code>{str(e)[:120]}</code>")
+        except Exception:
+            pass

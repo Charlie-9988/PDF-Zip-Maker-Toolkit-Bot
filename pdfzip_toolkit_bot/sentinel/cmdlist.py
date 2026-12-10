@@ -20,6 +20,7 @@ class CommandRegistry:
         'share', 'mylinks', 'txt2pdf', 'hd', 'beta', 'donate', 'analyse', 'check',
         'stats', 'dashboard', 'admin', 'panel', 'report', 'cast', 'send',
         'ban', 'unban', 'stop', 'set',
+        'id', 'ping', 'pdfinfo',
     ]
 
     @classmethod

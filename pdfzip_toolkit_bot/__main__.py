@@ -148,14 +148,6 @@ class PdfZipToolkitBotApp(RoxyBot):
             await asyncio.sleep(e.value)
             await super().start(*args, **kwargs)
 
-        try:
-            msg = await self.get_messages("roxybasicneedbot1", 169)
-            if msg and msg.photo:
-                images.WELCOME_PIC = msg.photo.file_id
-                logger.info(f"✅ Dynamic welcome photo loaded: {images.WELCOME_PIC}")
-        except Exception as e:
-            logger.warning(f"⚠️ Failed to fetch dynamic welcome photo: {e}")
-
         logger.info("🔧 Setting up conversation message handler...")
         setup_conversation_handler(self)
         logger.info("✅ Conversation handler setup complete")

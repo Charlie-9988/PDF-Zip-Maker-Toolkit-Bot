@@ -44,7 +44,7 @@ async def stop_bot_handler(bot_client: RoxyBot, message: Message):
             reply_markup=trans_btn,
             caption=trans_txt.format(
                 message.from_user.mention if message.from_user else "User",
-                myID[0].mention if myID else "@roxybasicneedbot"
+                myID[0].mention if myID else "PdfZipToolkitBot"
             )
         )
         raise StopPropagation

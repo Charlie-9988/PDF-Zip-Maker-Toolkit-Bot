@@ -47,7 +47,7 @@ class RoxySafebox:
             try:
                 self._client = AsyncIOMotorClient(dataBASE.MONGODB_URI)
                 # Prefer the unified DATABASE_NAME, fall back to the historic PDF BOT db name
-                db_name = settings.DATABASE_NAME or "roxybasicneedbot-pdftool"
+                db_name = settings.DATABASE_NAME or "pdfziptoolkitbot-pdftool"
                 self.db = self._client[db_name]
                 self.col = self.db.users
                 self.grp = self.db.groups

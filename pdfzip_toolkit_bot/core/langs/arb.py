@@ -98,7 +98,7 @@ STRINGS = \
           '\n'
           '🐉 `خطأ الترميز` 🐉\n'
           '\n'
-          '📩 الإبلاغ عن مشكلة: https://t.me/roxycontactbot',
+          '📩 الإبلاغ عن مشكلة: {{OWNER_CONTACT}}',
  'CODEC_CB': '❌ خطأ في برنامج الترميز ❌',
  'COMPLETED': '😎 مكتمل 😎',
  'COMPLETED_SUCC': 'تم بنجاح. 😎',
@@ -127,12 +127,12 @@ STRINGS = \
           '\n'
           ' الخطأ: `{}`\n'
           '\n'
-          '📩 الإبلاغ عن مشكلة: https://t.me/roxycontactbot',
+          '📩 الإبلاغ عن مشكلة: {{OWNER_CONTACT}}',
  'ERROR_': 'للأسف ، يبدو أنه حدث خطأ ما. يرجى المحاولة لاحقًا.\n'
            '\n'
            '` الخطأ: `{}\n'
            '\n'
-           '📩 الإبلاغ عن مشكلة: https://t.me/roxycontactbot',
+           '📩 الإبلاغ عن مشكلة: {{OWNER_CONTACT}}',
  'ERROR_DB': 'حدث خطأ أثناء استرداد البيانات من قاعدة البيانات',
  'EXIT': ' تم انهاء العملية ...  😏',
  'FALSE': '🔴 خطأ 🔴',
@@ -421,7 +421,7 @@ STRINGS = \
  'TXT2PDF': 'إنشاء ملفات PDF نصية',
  'UNKNOWN_ERROR': 'للأسف ، واجهنا خطأ 😓\n'
                   '\n'
-                  '📩 الإبلاغ عن مشكلة: https://t.me/roxycontactbot',
+                  '📩 الإبلاغ عن مشكلة: {{OWNER_CONTACT}}',
  'UNSUPPORT': 'ملف غير مدعوم ..🙄`',
  'UPLOADING': 'جارِ التحميل',
  'UPLOADING_AL': ' تحميل: {} / {} صفحات .. 🐬`',

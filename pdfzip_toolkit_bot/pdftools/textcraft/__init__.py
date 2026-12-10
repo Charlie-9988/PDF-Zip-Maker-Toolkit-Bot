@@ -13,10 +13,10 @@
 # └─────────────────────────────────────────────────────────────┘
 
 class ModuleMeta:
-    FILE_PATH = "pdfzip_toolkit_bot/modules/dm/textToPdf/__init__.py"
-    AUTHOR = "roxybasicneedbot"
-    TELEGRAM = "telegram.dog/roxybasicneedbot"
-    LICENSE = "Copyright © 2026, roxybasicneedbot"
+    FILE_PATH = "pdfzip_toolkit_bot/pdftools/textcraft/__init__.py"
+    AUTHOR = "PDF & Zip Maker Toolkit Bot"
+    TELEGRAM = ""
+    LICENSE = "Copyright © 2026, PDF & Zip Maker Toolkit Bot contributors"
 
 file_name = ModuleMeta.FILE_PATH
 __author__ = ModuleMeta.AUTHOR

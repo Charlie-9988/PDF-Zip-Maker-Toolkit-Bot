@@ -10,6 +10,11 @@ import fitz
 from tracer import tracer
 from sentinel import *
 from pyrogram.errors import FloodWait
+from core.nexus import settings
+
+# Footer tag appended to every extracted-page message: the operator's
+# identity when OWNER_USERNAME is set, neutral product name otherwise.
+_PAGE_TAG = settings.OWNER_USERNAME or "PDF & Zip Maker Toolkit Bot"
 
 
 def sanitize_text(text: str) -> str:
@@ -57,7 +62,7 @@ async def messagePDF(
                 if 1 <= len(pdfText) <= 1000:
                     try:
                         await callbackQuery.message.reply(
-                            f"```🅿🅰🅶🅴 : {pageNo}\n\n{pdfText}```\n@roxybasicneedbot1",
+                            f"```🅿🅰🅶🅴 : {pageNo}\n\n{pdfText}```\n{_PAGE_TAG}",
                             quote=pageNo == 1,
                         )
                     except FloodWait as e:
@@ -72,7 +77,7 @@ async def messagePDF(
                         j = sanitize_text(j)
                         try:
                             await callbackQuery.message.reply(
-                                f"```🅿🅰🅶🅴 : {pageNo}-{i}\n\n{j}```\n\n@roxybasicneedbot1",
+                                f"```🅿🅰🅶🅴 : {pageNo}-{i}\n\n{j}```\n\n{_PAGE_TAG}",
                                 quote=pageNo == 1,
                             )
                         except FloodWait as e:

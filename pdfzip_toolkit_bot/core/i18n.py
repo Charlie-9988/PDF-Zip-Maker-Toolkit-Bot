@@ -51,7 +51,7 @@ LANGUAGES = {
 # project branding otherwise - so no translation can ever show a stale
 # third-party handle again.
 _BRAND_HANDLE = settings.OWNER_USERNAME or "PDF & Zip Maker Toolkit Bot"
-_BRAND_CONTACT = settings.REPORT or settings.SOURCE_CODE
+_BRAND_CONTACT = settings.REPORT or settings.SOURCE_CODE or "the bot admin"
 
 
 def _apply_branding(obj: Any) -> Any:
@@ -158,7 +158,11 @@ async def createBUTTON(btn: dict, order: int = deBUTTON_SPLIT) -> Any:
     try:
         button = []
         for key, value in btn.items():
-            if value.startswith(("https://", "http://")):
+            if not value:
+                # empty target (operator set no identity yet) - a button
+                # with no URL and no callback data would be dead anyway
+                continue
+            if value.startswith(("https://", "http://", "tg://")):
                 username = myID[0].username if myID else ""
                 temp = InlineKeyboardButton(key, url=value.format(username))
             else:

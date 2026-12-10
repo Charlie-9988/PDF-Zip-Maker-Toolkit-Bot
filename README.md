@@ -30,11 +30,11 @@
 [![Ghostscript](https://img.shields.io/badge/Ghostscript-10-D4AA00?style=for-the-badge)](https://www.ghostscript.com/)
 [![LibreOffice](https://img.shields.io/badge/LibreOffice-Headless-18A303?style=for-the-badge&logo=libreoffice&logoColor=white)](https://www.libreoffice.org/)
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg?style=for-the-badge)](LICENSE)
-[![Telegram Bot](https://img.shields.io/badge/Telegram-Bot-26A5E4?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/YOUR_BOT_USERNAME)
+[![Telegram Bot](https://img.shields.io/badge/Telegram-Bot-26A5E4?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/PDF_Zip_Maker_Toolkit_Bot)
 
 <br/>
 
-<a href="https://t.me/YOUR_BOT_USERNAME"><img src="https://img.shields.io/badge/%F0%9F%A4%96_Try_the_Bot-0ea5e9?style=for-the-badge" alt="Try the Bot" /></a>
+<a href="https://t.me/PDF_Zip_Maker_Toolkit_Bot"><img src="https://img.shields.io/badge/%F0%9F%A4%96_Try_the_Bot-0ea5e9?style=for-the-badge" alt="Try the Bot" /></a>
 <a href="https://t.me/YOUR_CHANNEL"><img src="https://img.shields.io/badge/%F0%9F%93%A2_Updates_Channel-8b5cf6?style=for-the-badge" alt="Updates Channel" /></a>
 <a href="https://t.me/YOUR_SUPPORT_USERNAME"><img src="https://img.shields.io/badge/%F0%9F%92%AC_Support-ec4899?style=for-the-badge" alt="Support" /></a>
 <a href="#deployment"><img src="https://img.shields.io/badge/%F0%9F%9A%80_Deploy-10b981?style=for-the-badge" alt="Deploy" /></a>
@@ -926,10 +926,12 @@ See [`QUICKSTART.md`](QUICKSTART.md) for the full 5-minute setup walkthrough.
 All 37 environment variables are documented once in [`.env.example`](.env.example) (rule E of the merge spec). Copy it to `.env` and fill in your own values.
 
 > [!TIP]
-> **Make it yours:** set `OWNER_USERNAME` (e.g. `@yourname`) and every Contact-Admin / Support /
-> Report-issue link — in all 17 languages — plus the "Powered by" watermark, generated-PDF
-> metadata, log-channel tags and the web landing page will show **your** identity. Leave it empty
-> for neutral project branding.
+> **Make it yours:** set `OWNER_USERNAME` (e.g. `@yourname`) — or just `OWNER_ID`, which the bot
+> turns into a `tg://user?id=…` deep link — and every Contact-Admin / Support / Report-issue link,
+> in all 17 languages, plus the "Powered by" watermark, generated-PDF metadata, log-channel tags
+> and the web landing page will show **your** identity. The bot never displays a repository URL
+> unless you explicitly set `SOURCE_CODE`. Works the same on Railway, Render or any host — it only
+> reads your environment variables.
 
 ### Required
 
@@ -946,7 +948,7 @@ All 37 environment variables are documented once in [`.env.example`](.env.exampl
 |---|---|---|---|---|
 | `DATABASE_NAME` | string | No | `pdfziptoolkitbot` | MongoDB database name. |
 | `OWNER_ID` | int | No | `—` | Your Telegram numeric user ID. |
-| `OWNER_USERNAME` | string | No | `—` | **Your identity**: `@name`, `name`, or a full `https://t.me/...` link. Drives every Contact-Admin / Support / Report-issue link, the "Powered by" watermark on processed files, generated-PDF metadata, log-channel tags and the web landing page. Empty = neutral project branding (no personal handle). |
+| `OWNER_USERNAME` | string | No | `—` | **Your identity**: `@name`, `name`, or a full `https://t.me/...` link. Drives every Contact-Admin / Support / Report-issue link, the "Powered by" watermark on processed files, generated-PDF metadata, log-channel tags and the web landing page. If unset, `OWNER_ID` is used instead (`tg://user?id=…` deep link). Empty = no identity. |
 | `ADMINS` | int list | No | `—` | Space/comma-separated admin user IDs. `ADMIN_IDS` accepted as a legacy fallback. |
 | `LOG_CHANNEL` | int | No | `—` | Channel ID the bot logs events to. |
 | `LOG_FILE` | string | No | `log.txt` | Local log file path. |
@@ -967,10 +969,10 @@ All 37 environment variables are documented once in [`.env.example`](.env.exampl
 | `COFFEE` | bool | No | `True` | Show the coffee/donate button. |
 | `BRIDGE_TOKEN` | string | No | `—` | Shared secret for the aiogram B2B webhook bridge. |
 | `RENDER_URL` | string | No | `—` | Public URL to self-ping and prevent PaaS spin-down. |
-| `SOURCE_CODE` | URL | No | `github.com/Charlie-9988/PDF-Zip-Maker-Toolkit-Bot` | Source code link shown in /help, /about. |
-| `OWNED_CHANNEL` | URL | No | owner's Telegram, else source repo | Your updates channel link (Support-Channel button). |
-| `REPORT_LINK` | URL | No | owner's Telegram, else source repo | Overrides the Contact-Admin / report-issue link everywhere. |
-| `FEEDBACK_LINK` | URL | No | owner's Telegram, else source repo | Overrides the feedback link shown in support flows. |
+| `SOURCE_CODE` | URL | No | owner identity | Source link shown in /help, /about. Defaults to `OWNER_USERNAME`'s Telegram, else `tg://user?id=` `OWNER_ID` — **never** a repository URL unless you set this explicitly. |
+| `OWNED_CHANNEL` | URL | No | owner identity | Your updates channel link (Support-Channel button). Defaults to your Telegram identity. |
+| `REPORT_LINK` | URL | No | owner identity | Overrides the Contact-Admin / report-issue link everywhere. |
+| `FEEDBACK_LINK` | URL | No | owner identity | Overrides the feedback link shown in support flows. |
 
 ### Extraction limits (`/unzip`)
 

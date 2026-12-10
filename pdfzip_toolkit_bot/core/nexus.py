@@ -167,13 +167,16 @@ class BotSettings:
         owner_str = _env_str("OWNER_ID").strip()
         self.OWNER_ID: int = int(owner_str) if owner_str.isdigit() else 0
 
-        self.SOURCE_CODE: str = _env_str(
-            "SOURCE_CODE",
-            default="https://github.com/Charlie-9988/PDF-Zip-Maker-Toolkit-Bot",
+        # Identity fallback chain (the repository URL is NEVER shown by
+        # default): OWNER_USERNAME's t.me link > tg://user?id=OWNER_ID >
+        # empty. Explicit SOURCE_CODE / REPORT_LINK / FEEDBACK_LINK /
+        # OWNED_CHANNEL env vars always win. Works identically on Railway,
+        # Render or any host - only env vars are read.
+        _identity = self.OWNER_CONTACT or (
+            f"tg://user?id={self.OWNER_ID}" if self.OWNER_ID else ""
         )
-        # Support / report / channel links: explicit env override wins,
-        # then the owner's Telegram, then the source repository.
-        _default_contact = self.OWNER_CONTACT or self.SOURCE_CODE
+        self.SOURCE_CODE: str = _env_str("SOURCE_CODE", default=_identity)
+        _default_contact = _identity
         self.REPORT: str = _env_str("REPORT_LINK", default=_default_contact)
         self.FEEDBACK: str = _env_str("FEEDBACK_LINK", default=_default_contact)
         self.OWNED_CHANNEL: str = _env_str("OWNED_CHANNEL", default=_default_contact)

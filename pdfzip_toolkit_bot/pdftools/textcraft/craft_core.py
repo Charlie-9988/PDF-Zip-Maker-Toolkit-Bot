@@ -152,11 +152,13 @@ async def text_to_pdf(bot, callbackQuery):
         pdf.add_page()
         pdf.set_text_color(*COLOR[color]["code"])
 
+        _src = settings.SOURCE_CODE
         pdf.set_title("PDF & Zip Maker Toolkit Bot")
         pdf.set_subject(
-            f"Created with PDF & Zip Maker Toolkit Bot - open source Telegram PDF toolkit\n\nSource: {settings.SOURCE_CODE}"
+            "Created with PDF & Zip Maker Toolkit Bot - open source Telegram PDF toolkit"
+            + (f"\n\nSource: {_src}" if _src else "")
         )
-        pdf.set_author(settings.SOURCE_CODE)
+        pdf.set_author(_src or "PDF & Zip Maker Toolkit Bot")
         pdf.set_producer("PDF & Zip Maker Toolkit Bot")
 
         pdf.add_font("headFont", "", FONT[h_font], uni=True)
